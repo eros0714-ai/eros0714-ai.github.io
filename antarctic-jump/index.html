@@ -233,14 +233,127 @@
   .clear-sub{ font-size: clamp(14px, 2.4vmin, 24px); font-weight:800; color:#d6f1ff; word-break:keep-all; }
   .clear-card .stats{ gap: clamp(10px, 2vmin, 26px); }
 
+  /* ---------- mode select (1P / 2P) ---------- */
+  .mode-row{ display:grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 1.6vmin, 18px); width:100%; max-width:820px; }
+  .mode-btn{
+    position:relative; display:flex; align-items:center; justify-content:center; gap: clamp(6px, 1.2vmin, 14px);
+    text-align:left; cursor:pointer; touch-action: manipulation;
+    padding: clamp(8px, 1.5vmin, 16px) clamp(8px, 1.6vmin, 20px);
+    border-radius: clamp(16px, 2.7vmin, 28px); border:4px solid rgba(255,255,255,.55);
+    background: rgba(10,40,88,.66); color:#eaf6ff;
+    box-shadow: 0 6px 0 rgba(0,0,0,.25), 0 12px 20px rgba(0,0,0,.25);
+    transition: transform .07s, box-shadow .07s, border-color .12s, background .12s, filter .12s;
+  }
+  .mode-btn:active{ transform: translateY(4px); box-shadow: 0 2px 0 rgba(0,0,0,.25), 0 6px 10px rgba(0,0,0,.25); }
+  .mode-icon{ font-size: clamp(30px, 5.8vmin, 62px); line-height:1; flex:none; filter: drop-shadow(0 2px 0 rgba(0,0,0,.18)); }
+  .mode-text{ display:flex; flex-direction:column; align-items:flex-start; min-width:0; }
+  .mode-name{ font-size: clamp(20px, 3.7vmin, 40px); font-weight:900; line-height:1.05; white-space:nowrap; letter-spacing:-.01em; }
+  .mode-sub{ font-size: clamp(11px, 1.9vmin, 19px); font-weight:900; opacity:.88; margin-top:.2em; white-space:nowrap; }
+  .mode-btn.selected{
+    border-color:#ffe066; color:#5a3600;
+    background: linear-gradient(180deg, #fff6bd 0%, #ffd74f 58%, #ffb52e 100%);
+    box-shadow: 0 0 0 4px rgba(255,224,102,.4), 0 7px 0 rgba(120,70,0,.35), 0 14px 24px rgba(0,0,0,.32);
+  }
+  .mode-btn.selected .mode-sub{ opacity:.82; }
+  .mode-btn.selected::after{
+    content:"✓"; position:absolute; top:-11px; right:-9px; width: clamp(24px, 3.4vmin, 36px); height: clamp(24px, 3.4vmin, 36px);
+    border-radius:50%; background:#3fc985; color:#fff; border:3px solid #fff; font-weight:900;
+    font-size: clamp(13px, 2.1vmin, 21px); display:flex; align-items:center; justify-content:center; box-shadow: 0 3px 6px rgba(0,0,0,.3);
+  }
+  body.mode-1p .how-2p, body.mode-2p .how-1p{ display:none !important; }
+
+  /* ---------- PIP split (2P) ---------- */
+  .pip-split{ display:none; position:absolute; inset:0; pointer-events:none; }
+  #pip.two .pip-split{ display:block; }
+  #pip.two .pip-arrows{ display:none; }
+  .ps-line{ position:absolute; left:50%; top:0; bottom:0; width:3px; margin-left:-1.5px; background:rgba(255,255,255,.95); box-shadow: 0 0 6px rgba(0,0,0,.55); }
+  .ps-l, .ps-r{
+    position:absolute; top:4px; padding: 1px 6px 2px; border-radius:99px; font-size: clamp(8px, 1.3vmin, 12px); font-weight:900; line-height:1.15;
+    color:#fff; transition: background .08s, transform .08s; box-shadow: 0 1px 3px rgba(0,0,0,.45);
+  }
+  .ps-l{ left:5px; background: rgba(31,111,208,.92); }
+  .ps-r{ right:5px; background: rgba(217,75,134,.92); }
+  .ps-l.on{ transform: scale(1.22); background:#3fa9ff; }
+  .ps-r.on{ transform: scale(1.22); background:#ff7eb3; }
+  #pip.two{ left:50%; right:auto; transform: translateX(-50%); width: clamp(96px, 15.5vmin, 168px); }
+  #pip.two .pip-tag{ left:50%; top:3px; transform: translateX(-50%); }
+
+  /* ---------- 2P HUD ---------- */
+  #hud2{
+    position:absolute; left:0; right:0; top:0; z-index:15; pointer-events:none;
+    padding: calc(env(safe-area-inset-top, 0px) + 6px) calc(env(safe-area-inset-right, 0px) + 8px) 0 calc(env(safe-area-inset-left, 0px) + 8px);
+    display:flex; flex-direction:column; gap:4px;
+  }
+  .h2-top{ display:flex; align-items:flex-start; justify-content:space-between; gap: clamp(4px, 1vmin, 10px); }
+  .h2-top .hud-btns{ align-self:center; }
+  #hud2 .icon-btn{ width: clamp(34px, 5vmin, 58px); height: clamp(34px, 5vmin, 58px); font-size: clamp(15px, 2.6vmin, 28px); }
+  .p-panel{
+    flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:2px;
+    padding: clamp(3px, .6vmin, 7px) clamp(5px, .9vmin, 10px);
+    border-radius: clamp(12px, 1.9vmin, 20px); border:2px solid rgba(255,255,255,.5);
+    background: rgba(6,24,58,.62); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  }
+  .p-panel.p1{ border-color: rgba(110,190,255,.85); }
+  .p-panel.p2{ border-color: rgba(255,150,195,.85); }
+  .p-head{ display:flex; align-items:center; gap: 4px; min-width:0; }
+  .p-panel.p2 .p-head{ justify-content:flex-end; }
+  .p-badge{ font-size: clamp(10px, 1.7vmin, 16px); font-weight:900; color:#fff; padding: 0 .45em .08em; border-radius:99px; line-height:1.3; flex:none; }
+  .p-panel.p1 .p-badge{ background:#1f6fd0; }
+  .p-panel.p2 .p-badge{ background:#d94b86; }
+  .p-status{ font-size: clamp(10px, 1.6vmin, 15px); font-weight:900; color:#ffe066; white-space:nowrap; }
+  .p-status.out{ color:#ffb3c2; }
+  .p-status.done{ color:#8affc1; }
+  #hud2 .hearts{ gap: clamp(0px, .3vmin, 3px); flex:0 0 auto; }
+  #hud2 .heart{ width: clamp(15px, 3.4vmin, 36px); height: clamp(15px, 3.4vmin, 36px); }
+  .p-scoreline{ display:flex; align-items:baseline; gap: .45em; white-space:nowrap; min-width:0; }
+  .p-panel.p2 .p-scoreline{ justify-content:flex-end; }
+  .p-scoreline .p-score{
+    font-size: clamp(19px, 3.9vmin, 42px); font-weight:900; line-height:1; color:#ffe066; font-variant-numeric: tabular-nums;
+    text-shadow: 0 2px 0 #7a4a00, 0 0 8px rgba(255,215,80,.35);
+  }
+  .p-fish{ font-size: clamp(11px, 2vmin, 20px); font-weight:900; color:#eaf7ff; }
+  .p-fish b{ font-weight:900; }
+  .h2-progress{ display:flex; gap: clamp(4px, 1vmin, 12px); width:100%; }
+  .h2-prog{ flex:1 1 0; min-width:0; }
+  .h2-prog .prog-track{ height: clamp(10px, 1.9vmin, 18px); }
+  .h2-prog .prog-dot{ font-size: clamp(14px, 2.5vmin, 24px); }
+  .h2-prog .prog-flag{ font-size: clamp(13px, 2.3vmin, 22px); }
+  .h2-prog.p2 .prog-fill{ background: linear-gradient(90deg, #ffb3d1 0%, #ff8fbd 45%, #ffe066 100%); }
+  .h2-info{ display:flex; justify-content:space-between; gap:4px; margin-top:2px; font-size: clamp(10px, 1.65vmin, 16px); font-weight:900; color:#fff; text-shadow: 0 1px 2px rgba(0,0,0,.5); white-space:nowrap; }
+  .h2-info span{ background: rgba(6,24,58,.66); border: 1px solid rgba(160,215,255,.32); border-radius: 999px; padding: 0 .5em .06em; line-height:1.25; }
+
+  body.two #coach{ max-width: 30vw; font-size: clamp(11px, 1.7vmin, 16px); padding: 7px 11px; }
+
+  /* ---------- 2P result cards ---------- */
+  .two-results{ display:flex; gap: clamp(8px, 1.8vmin, 20px); width:100%; justify-content:center; }
+  .res-card{
+    flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; gap: clamp(2px, .6vmin, 7px);
+    padding: clamp(8px, 1.4vmin, 16px) clamp(6px, 1.3vmin, 16px); border-radius: clamp(14px, 2.3vmin, 24px);
+    background: rgba(8,30,68,.7); border:3px solid rgba(110,190,255,.85);
+  }
+  .res-card.p2{ border-color: rgba(255,150,195,.85); }
+  .res-head{ display:flex; align-items:center; gap:.35em; font-weight:900; flex-wrap:wrap; justify-content:center; }
+  .res-badge{ font-size: clamp(12px, 2vmin, 20px); color:#fff; padding: 0 .5em .08em; border-radius:99px; }
+  .res-card.p1 .res-badge{ background:#1f6fd0; }
+  .res-card.p2 .res-badge{ background:#d94b86; }
+  .res-peng{ font-size: clamp(20px, 3.4vmin, 38px); line-height:1; }
+  .res-state{ font-size: clamp(10px, 1.6vmin, 16px); font-weight:900; color:#8affc1; }
+  .res-card.out .res-state{ color:#ffb3c2; }
+  .res-label{ font-size: clamp(10px, 1.6vmin, 15px); font-weight:900; color:#a9d8fb; }
+  .res-total{ font-size: clamp(24px, 4.6vmin, 50px); font-weight:900; color:#ffe066; line-height:1; font-variant-numeric: tabular-nums; text-shadow: 0 2px 0 #7a4a00; }
+  .res-sub{ font-size: clamp(10px, 1.7vmin, 17px); font-weight:800; color:#d6f1ff; white-space:nowrap; }
+  .res-hearts{ font-size: clamp(11px, 1.9vmin, 19px); font-weight:900; color:#ffb3c9; white-space:nowrap; }
+  .clear-praise{ font-size: clamp(13px, 2.2vmin, 22px); font-weight:900; color:#ffe066; text-align:center; word-break:keep-all; line-height:1.3; }
+
   @media (hover:hover){
     .diff-btn:hover{ filter: brightness(1.05); }
+    .mode-btn:hover{ filter: brightness(1.06); }
     .big-btn:hover{ filter: brightness(1.08); }
     .icon-btn:hover{ background: rgba(20,50,104,.82); }
   }
-</style>
+</style> 
 </head>
-<body>
+<body class="mode-2p">
 <div id="app">
   <canvas id="cv" aria-label="남극탐험 게임 화면"></canvas>
 
@@ -272,6 +385,43 @@
     </div>
   </div>
 
+  <!-- ===== 2P HUD ===== -->
+  <div id="hud2" class="hidden">
+    <div class="h2-top">
+      <div class="p-panel p1">
+        <div class="p-head"><span class="p-badge">1P</span><span class="p-status" id="h2Status1"></span><div class="hearts" id="h2Hearts1" aria-label="1P 하트"></div></div>
+        <div class="p-scoreline"><span class="p-score" id="h2Score1">0</span><span class="p-fish">🐟 <b id="h2Fish1">0</b></span></div>
+      </div>
+      <div class="hud-btns">
+        <button type="button" id="btnMute2" class="icon-btn" aria-label="소리 끄기">🔊</button>
+        <button type="button" id="btnPause2" class="icon-btn" aria-label="일시정지">⏸</button>
+        <a id="btnHome2" class="icon-btn" href="../" aria-label="게임 고르기로 돌아가기">🏠</a>
+      </div>
+      <div class="p-panel p2">
+        <div class="p-head"><div class="hearts" id="h2Hearts2" aria-label="2P 하트"></div><span class="p-status" id="h2Status2"></span><span class="p-badge">2P</span></div>
+        <div class="p-scoreline"><span class="p-score" id="h2Score2">0</span><span class="p-fish">🐟 <b id="h2Fish2">0</b></span></div>
+      </div>
+    </div>
+    <div class="h2-progress">
+      <div class="h2-prog p1">
+        <div class="prog-track">
+          <div class="prog-fill" id="h2Fill1"></div>
+          <div class="prog-dot" id="h2Dot1">🐧</div>
+          <div class="prog-flag">🏁</div>
+        </div>
+        <div class="h2-info"><span id="h2Remain1">남은 거리 300m</span><span id="h2Dist1">0 / 300m</span></div>
+      </div>
+      <div class="h2-prog p2">
+        <div class="prog-track">
+          <div class="prog-fill" id="h2Fill2"></div>
+          <div class="prog-dot" id="h2Dot2">🐧</div>
+          <div class="prog-flag">🏁</div>
+        </div>
+        <div class="h2-info"><span id="h2Remain2">남은 거리 300m</span><span id="h2Dist2">0 / 300m</span></div>
+      </div>
+    </div>
+  </div>
+
   <!-- ===== camera PIP ===== -->
   <div id="pip" class="hidden off">
     <div class="pip-frame">
@@ -282,6 +432,11 @@
         <span class="pa l" id="pipL">◀</span>
         <span class="pa r" id="pipR">▶</span>
         <span class="pa u" id="pipU">⤒</span>
+      </div>
+      <div class="pip-split" aria-hidden="true">
+        <span class="ps-l" id="pipP1">1P</span>
+        <span class="ps-r" id="pipP2">2P</span>
+        <span class="ps-line"></span>
       </div>
     </div>
     <div class="pip-meter"><i id="pipMeter"></i></div>
@@ -309,6 +464,23 @@
         <h1>남극탐험</h1>
       </div>
       <p class="tagline">몸으로 노는 얼음 대모험! <span>펭귄과 함께 300m·400m 빙판을 달려 기지에 도착해요</span></p>
+
+      <div class="mode-row" role="group" aria-label="몇 명이서 놀까요?">
+        <button type="button" class="mode-btn" data-mode="1p" id="mode1p" aria-pressed="false">
+          <span class="mode-icon" aria-hidden="true">👤</span>
+          <span class="mode-text">
+            <span class="mode-name">1인용</span>
+            <span class="mode-sub">혼자서 씽씽</span>
+          </span>
+        </button>
+        <button type="button" class="mode-btn selected" data-mode="2p" id="mode2p" aria-pressed="true">
+          <span class="mode-icon" aria-hidden="true">👯</span>
+          <span class="mode-text">
+            <span class="mode-name">2인용</span>
+            <span class="mode-sub">(둘이 같이!)</span>
+          </span>
+        </button>
+      </div>
 
       <div class="diff-row">
         <button type="button" class="diff-btn easy" data-diff="easy">
@@ -344,8 +516,10 @@
       </div>
 
       <div class="howto">
-        <div><b>카메라로 놀기</b> 좌우로 몸을 움직이면 펭귄이 따라와요 · 제자리에서 폴짝 뛰면 점프!</div>
-        <div><b>터치·키보드로 놀기</b> 화면 왼쪽/오른쪽 누르기 = 이동 · 가운데 누르기 = 점프 · 방향키 ← → / 스페이스</div>
+        <div class="how-1p"><b>카메라로 놀기</b> 좌우로 몸을 움직이면 펭귄이 따라와요 · 제자리에서 폴짝 뛰면 점프!</div>
+        <div class="how-2p"><b>2인용 카메라</b> 화면 왼쪽 아이 = 파란 목도리 1P · 오른쪽 아이 = 분홍 목도리 2P! 각자 자기 절반에서 좌우로 흔들고 폴짝 뛰어요!</div>
+        <div class="how-1p"><b>터치·키보드로 놀기</b> 화면 왼쪽/오른쪽 누르기 = 이동 · 가운데 누르기 = 점프 · 방향키 ← → / 스페이스</div>
+        <div class="how-2p"><b>2인용 터치·키보드</b> 각자 자기 화면의 왼쪽/오른쪽 누르기 = 이동 · 가운데 = 점프 · 키보드 1P A/D·W, 2P ← →·↑</div>
         <div class="privacy">🔒 카메라 영상은 이 기기 안에서만 쓰고 어디에도 보내지 않아요.</div>
       </div>
     </div>
@@ -375,11 +549,27 @@
   <!-- ===== GAME OVER ===== -->
   <div id="over" class="overlay hidden" role="dialog" aria-label="게임 끝">
     <div class="card">
-      <h2>앗! 얼음에 쿵!</h2>
-      <div class="stats">
+      <h2 id="overTitle">앗! 얼음에 쿵!</h2>
+      <div class="stats" id="overStats">
         <div class="stat"><span>점수</span><b id="overScore">0</b></div>
         <div class="stat"><span>달린 거리</span><b id="overDist">0m</b></div>
         <div class="stat"><span>빙어</span><b id="overFish">0마리</b></div>
+      </div>
+      <div class="two-results hidden" id="over2">
+        <div class="res-card p1">
+          <div class="res-head"><span class="res-badge">1P</span><span class="res-peng" aria-hidden="true">🐧</span></div>
+          <div class="res-label">점수</div>
+          <div class="res-total" id="ov2Score_1">0</div>
+          <div class="res-sub">달린 거리 <b id="ov2Dist_1">0m</b></div>
+          <div class="res-sub">빙어 <b id="ov2Fish_1">0마리</b></div>
+        </div>
+        <div class="res-card p2">
+          <div class="res-head"><span class="res-badge">2P</span><span class="res-peng" aria-hidden="true">🐧</span></div>
+          <div class="res-label">점수</div>
+          <div class="res-total" id="ov2Score_2">0</div>
+          <div class="res-sub">달린 거리 <b id="ov2Dist_2">0m</b></div>
+          <div class="res-sub">빙어 <b id="ov2Fish_2">0마리</b></div>
+        </div>
       </div>
       <div class="btn-col">
         <button type="button" id="btnRetry" class="big-btn primary">🐧 한 번 더!</button>
@@ -393,12 +583,29 @@
     <div class="card clear-card">
       <div class="clear-ribbon">🎉 기지 도착! 🎉</div>
       <div class="clear-sub" id="clearSub">빙판 완주!</div>
-      <div class="stats">
+      <div class="stats" id="clearStats">
         <div class="stat"><span>빙어 점수</span><b id="clFishScore">0</b></div>
         <div class="stat"><span>완주 보너스</span><b>+500</b></div>
         <div class="stat"><span>하트 보너스</span><b id="clHeartBonus">+0</b></div>
         <div class="stat total"><span>총점</span><b id="clTotal">0</b></div>
       </div>
+      <div class="two-results hidden" id="clear2">
+        <div class="res-card p1" id="resCard1">
+          <div class="res-head"><span class="res-badge">1P</span><span class="res-peng" aria-hidden="true">🐧</span><span class="res-state" id="cl2State_1">완주!</span></div>
+          <div class="res-label">점수</div>
+          <div class="res-total" id="cl2Total_1">0</div>
+          <div class="res-sub">빙어 <b id="cl2Fish_1">0마리</b></div>
+          <div class="res-hearts">남은 하트 <span id="cl2Hearts_1">❤ × 0</span></div>
+        </div>
+        <div class="res-card p2" id="resCard2">
+          <div class="res-head"><span class="res-badge">2P</span><span class="res-peng" aria-hidden="true">🐧</span><span class="res-state" id="cl2State_2">완주!</span></div>
+          <div class="res-label">점수</div>
+          <div class="res-total" id="cl2Total_2">0</div>
+          <div class="res-sub">빙어 <b id="cl2Fish_2">0마리</b></div>
+          <div class="res-hearts">남은 하트 <span id="cl2Hearts_2">❤ × 0</span></div>
+        </div>
+      </div>
+      <div class="clear-praise hidden" id="clearPraise">👏 1P도 2P도 정말 멋졌어요! 둘 다 기지 도착!</div>
       <div class="btn-col">
         <button type="button" id="btnAgain" class="big-btn primary">🐧 한 번 더!</button>
         <button type="button" id="btnMenuC" class="big-btn">🏠 난이도 바꾸기</button>
@@ -469,6 +676,21 @@
   var btnMuteEl = $('btnMute'), btnPauseEl = $('btnPause');
   var overScoreEl = $('overScore'), overDistEl = $('overDist'), overFishEl = $('overFish');
   var clearSubEl = $('clearSub'), clFishScoreEl = $('clFishScore'), clHeartBonusEl = $('clHeartBonus'), clTotalEl = $('clTotal');
+  var hud2El = $('hud2');
+  var btnMute2El = $('btnMute2'), btnPause2El = $('btnPause2');
+  var clearStatsEl = $('clearStats'), twoResEl = $('clear2'), clearPraiseEl = $('clearPraise');
+  var overTitleEl = $('overTitle'), overStatsEl = $('overStats'), over2El = $('over2');
+  var pipP1El = $('pipP1'), pipP2El = $('pipP2');
+  var H2 = {
+    hearts: [$('h2Hearts1'), $('h2Hearts2')],
+    score: [$('h2Score1'), $('h2Score2')],
+    fish: [$('h2Fish1'), $('h2Fish2')],
+    status: [$('h2Status1'), $('h2Status2')],
+    fill: [$('h2Fill1'), $('h2Fill2')],
+    dot: [$('h2Dot1'), $('h2Dot2')],
+    remain: [$('h2Remain1'), $('h2Remain2')],
+    dist: [$('h2Dist1'), $('h2Dist2')]
+  };
 
   /* ============================================================
      constants / difficulty
@@ -590,25 +812,54 @@
   /* ============================================================
      state
   ============================================================ */
-  var S = {
-    state: 'menu', diffKey: 'easy', cfg: null, runId: 0,
-    d: 0, time: 0, stateT: 0,
-    score: 0, fish: 0, hearts: 5, maxHearts: 5,
-    obstacles: [], fishes: [],
-    trackX: 0.5, targetX: 0.5, jumpY: 0, vy: 0, onGround: true,
-    invuln: 0, shake: 0, hitFlash: 0,
-    particles: [], floaters: [],
-    bonus: 0, finalScore: 0, fwT: 0
+  function makePlayerState(idx){
+    return {
+      idx: idx, cfg: null,
+      d: 0, time: 0, score: 0, fish: 0, hearts: 5, maxHearts: 5,
+      obstacles: [], fishes: [],
+      trackX: 0.5, targetX: 0.5, jumpY: 0, vy: 0, onGround: true,
+      invuln: 0, shake: 0, hitFlash: 0,
+      particles: [], floaters: [],
+      bonus: 0, finalScore: 0, finished: false, out: false,
+      _lastProg: -1, _lastRemain: -1
+    };
+  }
+  // GS = shared session, players[] = active tracks (1 in 1P, 2 in 2P), S = player being updated/drawn right now
+  var GS = { state: 'menu', diffKey: 'easy', cfg: null, runId: 0, mode: '2p', stateT: 0, fwT: 0 };
+  var P1 = makePlayerState(0), P2 = makePlayerState(1);
+  var players = [P1];
+  var S = P1;
+  var SCARF = [
+    { main: '#3fa9ff', dark: '#1f6fd0', light: '#9fd4ff' },
+    { main: '#ff7eb3', dark: '#d94b86', light: '#ffc2dc' }
+  ];
+  var DECOR = {
+    mtnBack: makePeaks(11, 9, 0.085, 0.15, 0.085, 0.13),
+    mtnFront: makePeaks(23, 11, 0.045, 0.085, 0.06, 0.10),
+    clouds: [
+      { x: 0.05, y: 0.16, s: 1.05, v: 0.55, drift: 4.0 },
+      { x: 0.30, y: 0.085, s: 0.72, v: 0.42, drift: 3.0 },
+      { x: 0.58, y: 0.24, s: 1.25, v: 0.62, drift: 5.0 },
+      { x: 0.86, y: 0.12, s: 0.9, v: 0.5, drift: 3.6 }
+    ]
   };
-  var L = {
-    horizonY: 0, groundY: 0, halfBottom: 0, persp: 0.04, pengH: 130, jumpPeak: 185, grav: 2900, jumpV: 1040, unit: 1,
-    mtnBack: [], mtnFront: [], clouds: [], floes: [], snow: []
-  };
-  var G = { sky: null, sea: null, track: null, wall: null, sun: null };
+  function makeLayout(){
+    return {
+      horizonY: 0, groundY: 0, halfBottom: 0, persp: 0.04, pengH: 130, jumpPeak: 185, grav: 2900, jumpV: 1040, unit: 1,
+      mtnBack: DECOR.mtnBack, mtnFront: DECOR.mtnFront, clouds: DECOR.clouds, floes: [], snow: []
+    };
+  }
+  function makeView(){ return { VW: 1000, VH: 750, scale: 1, offX: 0, L: makeLayout(), G: { sky: null, sea: null, track: null, wall: null, sun: null } }; }
+  var VIEW_POOL = [makeView(), makeView()];
+  var VIEWS = [VIEW_POOL[0]];
+  var L = VIEW_POOL[0].L;
+  var G = VIEW_POOL[0].G;
   var amb = { t: 0 };
   var VW = 1000, VH = 750, scale = 1, cssW = 0, cssH = 0, dpr = 1;
   var keys = { left: false, right: false };
+  var keys2 = { left: false, right: false };
   var touch = { left: false, right: false, pointers: new Map() };
+  var touch2 = { left: false, right: false };
 
   /* ============================================================
      camera state
@@ -627,6 +878,12 @@
   cam.pctx = cam.pcv.getContext('2d', { willReadFrequently: true });
   cam.gray = new Float32Array(cam.PW * cam.PH);
   cam.prev = new Float32Array(cam.PW * cam.PH);
+  // second motion region for 2P (right half of the mirrored camera frame = 2P)
+  var camB = {
+    stats: { ratio: 0, cx: 0.5, top: 0, jumps: 0, left: 0, right: 0, frames: 0 },
+    flash: { l: 0, r: 0, u: 0 },
+    baselineCy: 0.6, baselineInit: false, lastJumpAt: -9
+  };
 
   // prefs load
   cam.on = store.get('camOn', '1') === '1';
@@ -644,15 +901,6 @@
     }
     return arr;
   }
-  L.mtnBack = makePeaks(11, 9, 0.085, 0.15, 0.085, 0.13);
-  L.mtnFront = makePeaks(23, 11, 0.045, 0.085, 0.06, 0.10);
-  L.clouds = [
-    { x: 0.05, y: 0.16, s: 1.05, v: 0.55, drift: 4.0 },
-    { x: 0.30, y: 0.085, s: 0.72, v: 0.42, drift: 3.0 },
-    { x: 0.58, y: 0.24, s: 1.25, v: 0.62, drift: 5.0 },
-    { x: 0.86, y: 0.12, s: 0.9, v: 0.5, drift: 3.6 }
-  ];
-
   function makeFloes(){
     var arr = [];
     for (var i = 0; i < 18; i++){
@@ -660,51 +908,81 @@
     }
     return arr;
   }
-  function initSnow(){
-    L.snow = [];
-    var n = Math.round(38 * clamp(VW / 1000, 0.75, 1.2));
+  function initSnow(view){
+    var Lv = view.L, vw = view.VW, vh = view.VH;
+    Lv.snow = [];
+    var n = Math.round(38 * clamp(vw / 1000, 0.75, 1.2));
     for (var i = 0; i < n; i++){
-      L.snow.push({ x: Math.random() * VW, y: Math.random() * VH, r: 1.1 + Math.random() * 2.6, sp: 18 + Math.random() * 40, ph: Math.random() * TAU, a: 0.3 + Math.random() * 0.5, dr: 8 + Math.random() * 16 });
+      Lv.snow.push({ x: Math.random() * vw, y: Math.random() * vh, r: 1.1 + Math.random() * 2.6, sp: 18 + Math.random() * 40, ph: Math.random() * TAU, a: 0.3 + Math.random() * 0.5, dr: 8 + Math.random() * 16 });
     }
   }
 
-  function resize(){
+  function setupViewGeom(view, offX, wCss, hCss){
+    view.offX = offX;
+    var aspect = wCss / hCss;
+    view.VW = aspect >= 0.9 ? 1000 : 760;
+    view.scale = wCss / view.VW;
+    view.VH = hCss / view.scale;
+    var Lv = view.L, Gv = view.G, vw = view.VW, vh = view.VH;
+
+    Lv.horizonY = vh * 0.36;
+    Lv.groundY = vh * 0.855;
+    Lv.halfBottom = vw * 0.50;
+    Lv.persp = 0.04;
+    Lv.pengH = Math.min(vh * 0.175, vw * 0.20);
+    Lv.jumpPeak = vh * 0.25;
+    Lv.grav = 8 * Lv.jumpPeak / (0.72 * 0.72);
+    Lv.jumpV = Lv.grav * 0.36;
+    Lv.unit = clamp(vw / 1000, 0.82, 1.12);
+
+    // cached gradients
+    Gv.sky = ctx.createLinearGradient(0, 0, 0, Lv.horizonY + 2);
+    Gv.sky.addColorStop(0, '#2b7bd5'); Gv.sky.addColorStop(0.45, '#5cb0ee'); Gv.sky.addColorStop(0.82, '#b4e3ff'); Gv.sky.addColorStop(1, '#e7f7ff');
+    Gv.sea = ctx.createLinearGradient(0, Lv.horizonY, 0, vh);
+    Gv.sea.addColorStop(0, '#bfe9fb'); Gv.sea.addColorStop(0.16, '#68b6e7'); Gv.sea.addColorStop(0.55, '#2c7ec6'); Gv.sea.addColorStop(1, '#184e92');
+    Gv.track = ctx.createLinearGradient(0, Lv.horizonY, 0, vh);
+    Gv.track.addColorStop(0, '#bfe4fb'); Gv.track.addColorStop(0.45, '#d6efff'); Gv.track.addColorStop(1, '#f5fcff');
+    Gv.wall = ctx.createLinearGradient(0, Lv.horizonY, 0, vh);
+    Gv.wall.addColorStop(0, '#a6dcf7'); Gv.wall.addColorStop(0.45, '#529cd9'); Gv.wall.addColorStop(1, '#2a6cb0');
+    var sx = vw * 0.82, sy = Lv.horizonY * 0.34;
+    Gv.sun = ctx.createRadialGradient(sx, sy, 0, sx, sy, Lv.horizonY * 0.62);
+    Gv.sun.addColorStop(0, 'rgba(255,247,205,.95)'); Gv.sun.addColorStop(0.25, 'rgba(255,236,160,.5)'); Gv.sun.addColorStop(1, 'rgba(255,236,160,0)');
+
+    Lv.floes = makeFloes();
+    initSnow(view);
+  }
+
+  // switch the module-level geometry globals to view i (no canvas transform)
+  function setGeom(i){
+    var v = VIEWS[i] || VIEWS[0]; if (!v) return;
+    VW = v.VW; VH = v.VH; scale = v.scale; L = v.L; G = v.G;
+  }
+  // switch geometry globals and point the canvas transform + clip at view i
+  function useView(i){
+    var v = VIEWS[i] || VIEWS[0];
+    setGeom(i);
+    ctx.setTransform(dpr * v.scale, 0, 0, dpr * v.scale, dpr * v.offX, 0);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(0, 0, VW, VH); ctx.clip();
+  }
+  // (re)compute canvas + active views for the current mode/state
+  function buildViews(){
     cssW = app.clientWidth || window.innerWidth;
     cssH = app.clientHeight || window.innerHeight;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     cv.width = Math.max(1, Math.round(cssW * dpr));
     cv.height = Math.max(1, Math.round(cssH * dpr));
-    var aspect = cssW / cssH;
-    VW = aspect >= 0.9 ? 1000 : 760;
-    scale = cssW / VW;
-    VH = cssH / scale;
-    ctx.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0);
-
-    L.horizonY = VH * 0.36;
-    L.groundY = VH * 0.855;
-    L.halfBottom = VW * 0.50;
-    L.persp = 0.04;
-    L.pengH = Math.min(VH * 0.175, VW * 0.20);
-    L.jumpPeak = VH * 0.25;
-    L.grav = 8 * L.jumpPeak / (0.72 * 0.72);
-    L.jumpV = L.grav * 0.36;
-    L.unit = clamp(VW / 1000, 0.82, 1.12);
-
-    // cached gradients
-    G.sky = ctx.createLinearGradient(0, 0, 0, L.horizonY + 2);
-    G.sky.addColorStop(0, '#2b7bd5'); G.sky.addColorStop(0.45, '#5cb0ee'); G.sky.addColorStop(0.82, '#b4e3ff'); G.sky.addColorStop(1, '#e7f7ff');
-    G.sea = ctx.createLinearGradient(0, L.horizonY, 0, VH);
-    G.sea.addColorStop(0, '#bfe9fb'); G.sea.addColorStop(0.16, '#68b6e7'); G.sea.addColorStop(0.55, '#2c7ec6'); G.sea.addColorStop(1, '#184e92');
-    G.track = ctx.createLinearGradient(0, L.horizonY, 0, VH);
-    G.track.addColorStop(0, '#bfe4fb'); G.track.addColorStop(0.45, '#d6efff'); G.track.addColorStop(1, '#f5fcff');
-    G.wall = ctx.createLinearGradient(0, L.horizonY, 0, VH);
-    G.wall.addColorStop(0, '#a6dcf7'); G.wall.addColorStop(0.45, '#529cd9'); G.wall.addColorStop(1, '#2a6cb0');
-    var sx = VW * 0.82, sy = L.horizonY * 0.34;
-    G.sun = ctx.createRadialGradient(sx, sy, 0, sx, sy, L.horizonY * 0.62);
-    G.sun.addColorStop(0, 'rgba(255,247,205,.95)'); G.sun.addColorStop(0.25, 'rgba(255,236,160,.5)'); G.sun.addColorStop(1, 'rgba(255,236,160,0)');
-
-    L.floes = makeFloes();
-    initSnow();
+    var two = players.length > 1 && GS.state !== 'menu';
+    if (!two){
+      VIEWS = [VIEW_POOL[0]];
+      setupViewGeom(VIEW_POOL[0], 0, cssW, cssH);
+    } else {
+      var hw = cssW / 2;
+      VIEWS = [VIEW_POOL[0], VIEW_POOL[1]];
+      setupViewGeom(VIEW_POOL[0], 0, hw, cssH);
+      setupViewGeom(VIEW_POOL[1], hw, hw, cssH);
+    }
+    setGeom(0);
   }
 
   function proj(z){
@@ -766,27 +1044,59 @@
       }
       fpos += rand(cfg.fishGap[0], cfg.fishGap[1]);
     }
-    S.obstacles = obs;
-    S.fishes = fish;
+    return { obstacles: obs, fishes: fish };
   }
 
   /* ============================================================
      HUD helpers
   ============================================================ */
   var lastProg = -1, lastRemain = -1;
-  function renderHearts(){
+  function heartsHtml(hearts, maxHearts){
     var arr = [];
-    for (var i = 0; i < S.maxHearts; i++){
-      arr.push('<svg class="heart' + (i < S.hearts ? '' : ' lost') + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + HEART_PATH + '"/></svg>');
+    for (var i = 0; i < maxHearts; i++){
+      arr.push('<svg class="heart' + (i < hearts ? '' : ' lost') + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + HEART_PATH + '"/></svg>');
     }
-    heartsEl.innerHTML = arr.join('');
+    return arr.join('');
+  }
+  function renderHearts(){
+    if (players.length > 1){
+      for (var i = 0; i < players.length; i++) H2.hearts[i].innerHTML = heartsHtml(players[i].hearts, players[i].maxHearts);
+    } else {
+      heartsEl.innerHTML = heartsHtml(S.hearts, S.maxHearts);
+    }
   }
   function updateScoreHud(){
-    scoreEl.textContent = String(S.score);
-    fishCountEl.textContent = String(S.fish);
+    if (players.length > 1){
+      for (var i = 0; i < players.length; i++){
+        H2.score[i].textContent = String(players[i].score);
+        H2.fish[i].textContent = String(players[i].fish);
+      }
+    } else {
+      scoreEl.textContent = String(S.score);
+      fishCountEl.textContent = String(S.fish);
+    }
   }
   function updateHud(force){
-    var goal = S.cfg ? S.cfg.goal : GOAL_DEFAULT;
+    var goal = GS.cfg ? GS.cfg.goal : GOAL_DEFAULT;
+    if (players.length > 1){
+      for (var i = 0; i < players.length; i++){
+        var P = players[i];
+        var pg = clamp(P.d / goal, 0, 1);
+        if (force || Math.abs(pg - P._lastProg) > 0.0004){
+          var pct2 = (pg * 100).toFixed(2) + '%';
+          H2.fill[i].style.width = pct2;
+          H2.dot[i].style.left = pct2;
+          P._lastProg = pg;
+        }
+        var rem2 = Math.max(0, Math.ceil(goal - P.d));
+        if (force || rem2 !== P._lastRemain){
+          H2.remain[i].textContent = '남은 거리 ' + rem2 + 'm';
+          H2.dist[i].textContent = Math.min(goal, Math.floor(P.d)) + ' / ' + goal + 'm';
+          P._lastRemain = rem2;
+        }
+      }
+      return;
+    }
     var prog = clamp(S.d / goal, 0, 1);
     if (force || Math.abs(prog - lastProg) > 0.0004){
       var pct = (prog * 100).toFixed(2) + '%';
@@ -799,6 +1109,16 @@
       remainTextEl.textContent = '남은 거리 ' + remain + 'm';
       distTextEl.textContent = Math.min(goal, Math.floor(S.d)) + ' / ' + goal + 'm';
       lastRemain = remain;
+    }
+  }
+  function updateStatusLabels(){
+    if (players.length < 2) return;
+    for (var i = 0; i < players.length; i++){
+      var P = players[i], el = H2.status[i];
+      if (!el) continue;
+      el.textContent = P.finished ? '완주!' : (P.out ? '아웃' : '');
+      el.classList.toggle('out', !!P.out);
+      el.classList.toggle('done', !!P.finished);
     }
   }
 
@@ -842,8 +1162,18 @@
   }
   function setPipOn(){
     pipEl.classList.remove('off');
-    pipMsgEl.textContent = '좌우 흔들기 · 폴짝 점프!';
+    pipMsgEl.textContent = players.length > 1 ? '왼쪽=1P · 오른쪽=2P!' : '좌우 흔들기 · 폴짝 점프!';
     pipTagEl.textContent = '모션';
+  }
+  function coachMsg(camOn){
+    if (players.length > 1){
+      return camOn
+        ? '화면 왼쪽 아이는 1P, 오른쪽 아이는 2P! 각자 좌우로 흔들고 제자리에서 폴짝 뛰어보세요!'
+        : '각자 자기 화면을 눌러요: 왼쪽·오른쪽 누르기 = 이동, 가운데 = 점프! (키보드 1P A/D·W, 2P ← →·↑)';
+    }
+    return camOn
+      ? '카메라 앞에서 좌우로 몸을 움직이고, 제자리에서 폴짝 뛰어보세요!'
+      : '화면 왼쪽·오른쪽을 누르면 이동, 가운데를 누르면 점프! (키보드 ← → / 스페이스)';
   }
   function camErrText(err){
     var n = err && err.name;
@@ -858,7 +1188,7 @@
     if (!cam.on){ setPipOff('카메라 꺼짐 · 터치로 놀기'); return Promise.resolve(); }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
       setPipOff('카메라 못 씀 · 터치로 놀기');
-      showCoach('카메라를 쓸 수 없어요(HTTPS에서만 열려요). 화면 왼쪽·오른쪽을 누르면 이동, 가운데를 누르면 점프! (키보드 ← → / 스페이스)', 5200);
+      showCoach('카메라를 쓸 수 없어요(HTTPS에서만 열려요). ' + coachMsg(false), 5200);
       return Promise.resolve();
     }
     setPipOff('카메라 켜는 중…');
@@ -880,12 +1210,12 @@
       if (pr && pr.catch) pr.catch(function(){});
       cam.ready = true; cam.hasPrev = false; cam.lastProc = -1; cam.baselineInit = false;
       setPipOn();
-      if (S.state === 'playing' || S.state === 'paused') pipEl.classList.remove('hidden');
+      if (GS.state === 'playing' || GS.state === 'paused') pipEl.classList.remove('hidden');
     }).catch(function(err){
       if (gen !== camGen) return;
       cam.denied = true; cam.err = String((err && err.name) || err);
       setPipOff(camErrText(err));
-      showCoach('카메라를 켜지 못했어요. 화면 왼쪽·오른쪽을 누르면 이동, 가운데를 누르면 점프! (방향키 ← → / 스페이스도 돼요)', 5600);
+      showCoach('카메라를 켜지 못했어요. ' + coachMsg(false), 5600);
     });
   }
 
@@ -897,7 +1227,10 @@
     cam.lastProc = nowSec;
     var w = cam.PW, h = cam.PH;
     var p = cam.pctx;
-    try { p.drawImage(v, 0, 0, w, h); } catch (e){ return; }
+    // draw the camera frame mirrored, so preview-left = 1P and preview-right = 2P
+    try {
+      p.save(); p.translate(w, 0); p.scale(-1, 1); p.drawImage(v, 0, 0, w, h); p.restore();
+    } catch (e){ return; }
     var d;
     try { d = p.getImageData(0, 0, w, h).data; } catch (e){ return; }
     var gray = cam.gray;
@@ -911,62 +1244,79 @@
     var dz = 0.10 - sens * 0.006;
     var topH = Math.round(h * 0.42);
     var rowL = Math.round(h * 0.25);
-    var total = 0, wx = 0, wy = 0, cnt = 0, topCnt = 0, lWt = 0, lWx = 0, lCnt = 0;
+    var twoUp = players.length > 1 && GS.state === 'playing';
+    var nReg = twoUp ? 2 : 1;
+    var halfW = w >> 1;
+    var acc = [];
+    for (var r = 0; r < nReg; r++) acc.push({ total: 0, wy: 0, cnt: 0, topCnt: 0, lWt: 0, lWx: 0, lCnt: 0 });
     for (var y = 0; y < h; y++){
-      var base = y * w;
+      var base = y * w, inTop = y < topH, inLow = y >= rowL;
       for (var x = 0; x < w; x++){
         var idx = base + x;
         var df = gray[idx] - prev[idx]; if (df < 0) df = -df;
         if (df > pixT){
-          total += df; wx += (x + 0.5) * df; wy += (y + 0.5) * df; cnt++;
-          if (y < topH) topCnt++;
-          if (y >= rowL){ lWt += df; lWx += (x + 0.5) * df; lCnt++; }
+          var rg = (twoUp && x >= halfW) ? 1 : 0;
+          var a = acc[rg];
+          a.total += df; a.wy += (y + 0.5) * df; a.cnt++;
+          if (inTop) a.topCnt++;
+          if (inLow){
+            a.lWt += df;
+            a.lWx += (twoUp ? ((x + 0.5 - (rg ? halfW : 0)) / halfW) : ((x + 0.5) / w)) * df;
+            a.lCnt++;
+          }
         }
       }
     }
     prev.set(gray);
-    var n = w * h;
-    var ratio = cnt / n;
-    var topRatio = topCnt / (topH * w);
-    var lRatio = lCnt / ((h - rowL) * w);
-    var cy = total > 0 ? (wy / total) / h : 0.5;
-    var cxRaw = lWt > 0 ? (lWx / lWt) / w : 0.5;
-    var cx = 1 - cxRaw; // mirrored preview: child's right = screen right
-    cam.stats.ratio = ratio; cam.stats.top = topRatio; cam.stats.cx = cx; cam.stats.frames++;
-    pipMeterEl.style.width = Math.min(100, Math.round(ratio * 700)) + '%';
-
-    // --- left / right tracking by motion centroid ---
-    if (lRatio > 0.012 && lCnt > 20 && Math.abs(cx - 0.5) > dz){
-      cam.stats.target = clamp(0.5 + (cx - 0.5) * 1.75, 0.05, 0.95);
-      if (S.state === 'playing') S.targetX = cam.stats.target;
-      if (cx < 0.5){ cam.stats.left++; cam.flash.l = nowSec + 0.16; }
-      else { cam.stats.right++; cam.flash.r = nowSec + 0.16; }
-    }
-
-    // --- jump: top-zone motion ratio OR rising motion centroid ---
+    var regW = twoUp ? halfW : w;
+    var area = regW * h, topArea = topH * regW, lowArea = (h - rowL) * regW;
     var topThr = 0.215 - sens * 0.014;
     var riseThr = 0.17 - sens * 0.009;
-    var doJump = false;
-    if (nowSec - cam.lastJumpAt > 0.5){
-      if (topRatio > topThr && ratio > 0.010) doJump = true;
-      else if (cam.baselineInit && (cam.baselineCy - cy) > riseThr && cy < 0.5 && ratio > 0.018) doJump = true;
+    var meterMax = 0;
+    for (var r2 = 0; r2 < nReg; r2++){
+      var aa = acc[r2], reg = (r2 === 0) ? cam : camB;
+      var ratio = aa.cnt / area;
+      var topRatio = aa.topCnt / topArea;
+      var lRatio = aa.lCnt / lowArea;
+      var cy = aa.total > 0 ? (aa.wy / aa.total) / h : 0.5;
+      var cx = aa.lWt > 0 ? (aa.lWx / aa.lWt) : 0.5;   // region-local, already mirrored (0 = left)
+      reg.stats.ratio = ratio; reg.stats.top = topRatio; reg.stats.cx = cx; reg.stats.frames++;
+      if (ratio > meterMax) meterMax = ratio;
+
+      // --- left / right tracking by motion centroid ---
+      if (lRatio > 0.012 && aa.lCnt > 20 && Math.abs(cx - 0.5) > dz){
+        reg.stats.target = clamp(0.5 + (cx - 0.5) * 1.75, 0.05, 0.95);
+        if (GS.state === 'playing' && players[r2]) players[r2].targetX = reg.stats.target;
+        if (cx < 0.5){ reg.stats.left++; reg.flash.l = nowSec + 0.16; }
+        else { reg.stats.right++; reg.flash.r = nowSec + 0.16; }
+      }
+
+      // --- jump: top-zone motion ratio OR rising motion centroid ---
+      var doJump = false;
+      if (nowSec - reg.lastJumpAt > 0.5){
+        if (topRatio > topThr && ratio > 0.010) doJump = true;
+        else if (reg.baselineInit && (reg.baselineCy - cy) > riseThr && cy < 0.5 && ratio > 0.018) doJump = true;
+      }
+      if (doJump){
+        reg.lastJumpAt = nowSec;
+        reg.stats.jumps++;
+        reg.flash.u = nowSec + 0.22;
+        jumpPlayer(r2, 'cam');
+      }
+      // --- baseline (slow EMA of the motion centroid when standing/wiggling) ---
+      if (nowSec - reg.lastJumpAt > 0.8 && ratio > 0.005 && cy > 0.45){
+        if (!reg.baselineInit){ reg.baselineCy = cy; reg.baselineInit = true; }
+        else reg.baselineCy = reg.baselineCy + (cy - reg.baselineCy) * 0.06;
+      }
     }
-    if (doJump){
-      cam.lastJumpAt = nowSec;
-      cam.stats.jumps++;
-      cam.flash.u = nowSec + 0.22;
-      tryJump('cam');
-    }
-    // --- baseline (slow EMA of the motion centroid when standing/wiggling) ---
-    if (nowSec - cam.lastJumpAt > 0.8 && ratio > 0.005 && cy > 0.45){
-      if (!cam.baselineInit){ cam.baselineCy = cy; cam.baselineInit = true; }
-      else cam.baselineCy = cam.baselineCy + (cy - cam.baselineCy) * 0.06;
-    }
+    pipMeterEl.style.width = Math.min(100, Math.round(meterMax * 700)) + '%';
   }
   function updatePipFlash(nowSec){
     pipLEl.classList.toggle('on', nowSec < cam.flash.l);
     pipREl.classList.toggle('on', nowSec < cam.flash.r);
     pipUEl.classList.toggle('on', nowSec < cam.flash.u);
+    pipP1El.classList.toggle('on', nowSec < cam.flash.l || nowSec < cam.flash.r || nowSec < cam.flash.u);
+    pipP2El.classList.toggle('on', nowSec < camB.flash.l || nowSec < camB.flash.r || nowSec < camB.flash.u);
   }
 
   /* ============================================================
@@ -1031,7 +1381,8 @@
      game actions
   ============================================================ */
   function tryJump(src){
-    if (S.state !== 'playing') return false;
+    if (GS.state !== 'playing') return false;
+    if (S.finished || S.out) return false;
     if (!S.onGround) return false;
     S.onGround = false; S.vy = L.jumpV; S.jumpY = 0.01;
     sfx.jump();
@@ -1040,6 +1391,14 @@
       addParticle({ x: x + rand(-L.pengH * 0.28, L.pengH * 0.28), y: L.groundY + 2, vx: rand(-90, 90), vy: rand(-70, -10), life: rand(0.25, 0.45), size: rand(3, 7) * L.unit, color: 'rgba(255,255,255,.95)', shape: 'dot', grav: 200, drag: 1.5 });
     }
     return true;
+  }
+  function jumpPlayer(idx, src){
+    var p = players[idx] || players[0];
+    var keep = S;
+    S = p; setGeom(p.idx);
+    var ok = tryJump(src);
+    S = keep; setGeom(keep.idx);
+    return ok;
   }
 
   function eatFish(f, z){
@@ -1059,7 +1418,7 @@
   }
 
   function hurt(kind){
-    if (S.invuln > 0 || S.state !== 'playing') return false;
+    if (S.invuln > 0 || GS.state !== 'playing' || S.finished || S.out) return false;
     S.hearts = Math.max(0, S.hearts - 1);
     S.invuln = (S.cfg && S.cfg.invuln) || 1.7; S.shake = 22; S.hitFlash = 1;
     sfx.hit();
@@ -1070,8 +1429,29 @@
       addParticle({ x: gx, y: L.groundY - L.pengH * 0.5, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 80, life: rand(0.35, 0.7), size: rand(4, 9) * L.unit, color: (i % 3 === 0) ? '#ff6b7f' : ((i % 3 === 1) ? '#ffe066' : '#ffffff'), shape: 'star', rot: Math.random() * TAU, vr: rand(-8, 8), grav: 300, drag: 1.0 });
     }
     addFloater(gx, L.groundY - L.pengH * 1.2, kind === 'seal' ? '앗!' : '쿵!', '#ff8a9a');
-    if (S.hearts <= 0) gameOver();
+    if (S.hearts <= 0) playerOut(S);
     return true;
+  }
+
+  function allPlayersDone(){
+    for (var i = 0; i < players.length; i++){ var p = players[i]; if (!p.finished && !p.out) return false; }
+    return true;
+  }
+  function playerOut(P){
+    P.out = true;
+    renderHearts(); updateStatusLabels();
+    if (players.length === 1){ gameOver(); return; }
+    if (!allPlayersDone()) return;
+    var anyFin = false;
+    for (var i = 0; i < players.length; i++) if (players[i].finished) anyFin = true;
+    if (anyFin) finishGame(); else gameOver();
+  }
+  function playerFinished(P){
+    P.finished = true;
+    if (P.cfg) P.d = P.cfg.goal;
+    updateStatusLabels(); updateHud(true);
+    if (players.length === 1){ finishGame(); return; }
+    if (allPlayersDone()) finishGame();
   }
 
   function burstConfetti(){
@@ -1111,102 +1491,179 @@
     try { if (wakeLock){ wakeLock.release(); wakeLock = null; } } catch (e){ wakeLock = null; }
   }
 
+  function clearInputs(){
+    keys.left = false; keys.right = false; keys2.left = false; keys2.right = false;
+    touch.pointers.clear(); recomputeTouch();
+  }
   function startGame(key){
     var cfg = DIFFS[key]; if (!cfg) return;
     AudioSys.init(); AudioSys.resume();
-    S.runId++;
-    S.diffKey = key; S.cfg = cfg; S.state = 'playing';
-    S.d = 0; S.time = 0; S.stateT = 0; S.score = 0; S.fish = 0;
-    S.hearts = cfg.hearts; S.maxHearts = cfg.hearts;
-    S.trackX = 0.5; S.targetX = 0.5; S.jumpY = 0; S.vy = 0; S.onGround = true;
-    S.invuln = 0; S.shake = 0; S.hitFlash = 0; S.bonus = 0; S.finalScore = 0; S.fwT = 0;
-    S.particles.length = 0; S.floaters.length = 0;
-    buildLevel(cfg);
-    keys.left = false; keys.right = false; touch.pointers.clear(); recomputeTouch();
+    GS.runId++;
+    GS.diffKey = key; GS.cfg = cfg; GS.state = 'playing';
+    GS.stateT = 0; GS.fwT = 0;
+    var two = (GS.mode === '2p');
+    players = two ? [P1, P2] : [P1];
+    for (var i = 0; i < players.length; i++){
+      var P = players[i];
+      P.cfg = cfg;
+      P.d = 0; P.time = 0; P.score = 0; P.fish = 0;
+      P.hearts = cfg.hearts; P.maxHearts = cfg.hearts;
+      P.trackX = 0.5; P.targetX = 0.5; P.jumpY = 0; P.vy = 0; P.onGround = true;
+      P.invuln = 0; P.shake = 0; P.hitFlash = 0; P.bonus = 0; P.finalScore = 0;
+      P.finished = false; P.out = false; P._lastProg = -1; P._lastRemain = -1;
+      P.particles.length = 0; P.floaters.length = 0;
+      var lv = buildLevel(cfg);
+      P.obstacles = lv.obstacles; P.fishes = lv.fishes;
+    }
+    S = players[0];
+    lastProg = -1; lastRemain = -1;
+    clearInputs();
     if (document.activeElement && document.activeElement.blur) { try { document.activeElement.blur(); } catch (e){} }
     hideOverlays();
-    hudEl.classList.remove('hidden');
+    buildViews();
+    document.body.classList.toggle('two', two);
+    hudEl.classList.toggle('hidden', two);
+    hud2El.classList.toggle('hidden', !two);
     pipEl.classList.remove('hidden');
+    pipEl.classList.toggle('two', two);
     pipMeterEl.style.width = '0%';
     cam.flash.l = cam.flash.r = cam.flash.u = 0;
-    renderHearts(); updateScoreHud(); updateHud(true);
+    camB.flash.l = camB.flash.r = camB.flash.u = 0;
+    renderHearts(); updateScoreHud(); updateHud(true); updateStatusLabels();
     requestWake();
     cam.lastJumpAt = -9; cam.baselineInit = false; cam.hasPrev = false; cam.lastProc = -1;
-    showCoach(cam.on
-      ? '카메라 앞에서 좌우로 몸을 움직이고, 제자리에서 폴짝 뛰어보세요!'
-      : '화면 왼쪽·오른쪽을 누르면 이동, 가운데를 누르면 점프! (키보드 ← → / 스페이스)', 4500);
+    camB.lastJumpAt = -9; camB.baselineInit = false;
+    showCoach(coachMsg(cam.on), 4500);
     startCamera();
     sfx.click();
   }
 
   function goMenu(){
-    S.runId++;
+    GS.runId++;
     stopCamera();
     releaseWake();
-    keys.left = false; keys.right = false; touch.pointers.clear(); recomputeTouch();
-    S.state = 'menu'; S.cfg = null; S.d = 0; S.jumpY = 0; S.vy = 0; S.onGround = true;
-    S.particles.length = 0; S.floaters.length = 0;
+    clearInputs();
+    GS.state = 'menu'; GS.cfg = null;
+    players = [P1]; P1.cfg = null; S = P1;
+    P1.d = 0; P1.jumpY = 0; P1.vy = 0; P1.onGround = true;
+    P1.finished = false; P1.out = false;
+    P1.particles.length = 0; P1.floaters.length = 0;
+    buildViews();
     showOverlay('menu');
-    hudEl.classList.add('hidden'); pipEl.classList.add('hidden'); coachEl.classList.add('hidden');
+    document.body.classList.remove('two');
+    hudEl.classList.add('hidden'); hud2El.classList.add('hidden');
+    pipEl.classList.add('hidden'); pipEl.classList.remove('two');
+    coachEl.classList.add('hidden');
     clearTimeout(coachTimer); clearTimeout(coachTimer2);
     sfx.click();
   }
 
   function pauseGame(){
-    if (S.state !== 'playing') return;
-    S.state = 'paused';
-    keys.left = false; keys.right = false; touch.pointers.clear(); recomputeTouch();
+    if (GS.state !== 'playing') return;
+    GS.state = 'paused';
+    clearInputs();
     releaseWake();
     syncSensUI();
     showOverlay('pause');
     sfx.click();
   }
   function resumeGame(){
-    if (S.state !== 'paused') return;
-    S.state = 'playing';
+    if (GS.state !== 'paused') return;
+    GS.state = 'playing';
     hideOverlays();
     cam.hasPrev = false; cam.lastProc = -1; cam.baselineInit = false; cam.lastJumpAt = -9;
+    camB.baselineInit = false; camB.lastJumpAt = -9;
     requestWake();
     AudioSys.init(); AudioSys.resume();
     sfx.click();
   }
 
   function gameOver(){
-    if (S.state !== 'playing') return;
-    S.state = 'over'; S.stateT = 0;
-    var rid = S.runId;
+    if (GS.state !== 'playing') return;
+    GS.state = 'over'; GS.stateT = 0;
+    var rid = GS.runId;
     releaseWake(); stopCamera();
     pipEl.classList.add('hidden'); coachEl.classList.add('hidden');
     clearTimeout(coachTimer); clearTimeout(coachTimer2);
     sfx.over();
-    overScoreEl.textContent = String(S.score);
-    overDistEl.textContent = Math.floor(S.d) + 'm';
-    overFishEl.textContent = S.fish + '마리';
+    fillOverResults();
     setTimeout(function(){
-      if (S.runId === rid && S.state === 'over') showOverlay('over');
+      if (GS.runId === rid && GS.state === 'over') showOverlay('over');
     }, 600);
+  }
+  function fillOverResults(){
+    var two = players.length > 1;
+    overStatsEl.classList.toggle('hidden', two);
+    over2El.classList.toggle('hidden', !two);
+    overTitleEl.textContent = two ? '앗! 둘 다 얼음에 쿵!' : '앗! 얼음에 쿵!';
+    if (!two){
+      var A = players[0];
+      overScoreEl.textContent = String(A.score);
+      overDistEl.textContent = Math.floor(A.d) + 'm';
+      overFishEl.textContent = A.fish + '마리';
+      return;
+    }
+    for (var i = 0; i < players.length; i++){
+      var P = players[i], k = i === 0 ? '_1' : '_2';
+      $('ov2Score' + k).textContent = String(P.score);
+      $('ov2Dist' + k).textContent = Math.floor(P.d) + 'm';
+      $('ov2Fish' + k).textContent = P.fish + '마리';
+    }
   }
 
   function finishGame(){
-    if (S.state !== 'playing') return;
-    S.state = 'clear'; S.stateT = 0; S.d = S.cfg.goal;
-    var rid = S.runId;
-    S.bonus = 500 + S.hearts * 100;
-    S.finalScore = S.score + S.bonus;
+    if (GS.state !== 'playing') return;
+    GS.state = 'clear'; GS.stateT = 0;
+    var rid = GS.runId;
+    for (var i = 0; i < players.length; i++){
+      var P = players[i];
+      if (P.finished) P.d = P.cfg.goal;
+      P.bonus = P.finished ? (500 + P.hearts * 100) : 0;
+      P.finalScore = P.score + P.bonus;
+    }
     releaseWake(); stopCamera();
     pipEl.classList.add('hidden'); coachEl.classList.add('hidden');
     clearTimeout(coachTimer); clearTimeout(coachTimer2);
-    S.fwT = 0.25;
-    burstConfetti(); spawnFirework(); spawnFirework(); spawnFirework();
+    GS.fwT = 0.25;
+    for (var j = 0; j < players.length; j++){
+      S = players[j]; setGeom(j);
+      burstConfetti(); spawnFirework(); spawnFirework(); spawnFirework();
+    }
+    S = players[0]; setGeom(0);
     sfx.clear();
-    clearSubEl.textContent = S.cfg.goal + 'm 빙판 완주! 빙어 ' + S.fish + '마리!';
-    clFishScoreEl.textContent = String(S.score);
-    clHeartBonusEl.textContent = '+' + (S.hearts * 100);
-    clTotalEl.textContent = String(S.finalScore);
+    fillClearResults();
     updateHud(true);
     setTimeout(function(){
-      if (S.runId === rid && S.state === 'clear') showOverlay('clear');
+      if (GS.runId === rid && GS.state === 'clear') showOverlay('clear');
     }, 650);
+  }
+  function fillClearResults(){
+    var two = players.length > 1;
+    clearStatsEl.classList.toggle('hidden', two);
+    twoResEl.classList.toggle('hidden', !two);
+    clearPraiseEl.classList.toggle('hidden', !two);
+    var goal = GS.cfg ? GS.cfg.goal : GOAL_DEFAULT;
+    if (!two){
+      var A = players[0];
+      clearSubEl.textContent = goal + 'm 빙판 완주! 빙어 ' + A.fish + '마리!';
+      clFishScoreEl.textContent = String(A.score);
+      clHeartBonusEl.textContent = '+' + (A.hearts * 100);
+      clTotalEl.textContent = String(A.finalScore);
+      return;
+    }
+    var anyOut = false;
+    for (var i = 0; i < players.length; i++){
+      var P = players[i], k = i === 0 ? '_1' : '_2';
+      if (P.out) anyOut = true;
+      $('cl2Total' + k).textContent = String(P.finalScore);
+      $('cl2Fish' + k).textContent = P.fish + '마리';
+      $('cl2Hearts' + k).textContent = P.out ? '0개 😵' : ('❤ × ' + P.hearts);
+      $('cl2State' + k).textContent = P.out ? '끝까지 달렸어요!' : '완주!';
+      var card = $('resCard' + (i + 1));
+      if (card) card.classList.toggle('out', !!P.out);
+    }
+    clearSubEl.textContent = anyOut ? (goal + 'm 빙판 도착! 끝까지 달린 둘 다 멋졌어요!') : (goal + 'm 빙판을 둘 다 완주!');
+    clearPraiseEl.textContent = anyOut ? '👏 1P도 2P도 최고였어요! 다음엔 둘 다 완주해요!' : '👏 1P도 2P도 정말 멋졌어요! 둘 다 기지 도착!';
   }
 
   function setSens(v){
@@ -1220,8 +1677,10 @@
   }
   function updateMuteUI(){
     var label = AudioSys.muted ? '🔇' : '🔊';
+    var aria = AudioSys.muted ? '소리 켜기' : '소리 끄기';
     btnMuteEl.textContent = label;
-    btnMuteEl.setAttribute('aria-label', AudioSys.muted ? '소리 켜기' : '소리 끄기');
+    btnMuteEl.setAttribute('aria-label', aria);
+    if (btnMute2El){ btnMute2El.textContent = label; btnMute2El.setAttribute('aria-label', aria); }
   }
   function toggleMute(){
     AudioSys.init();
@@ -1282,7 +1741,13 @@
     }
   }
 
-  function updateGame(dt, now){
+  function updatePlayer(dt, now){
+    if (GS.state !== 'playing') return;
+    if (S.finished || S.out){
+      if (S.shake > 0) S.shake = Math.max(0, S.shake - dt * 70);
+      if (S.hitFlash > 0) S.hitFlash = Math.max(0, S.hitFlash - dt * 2.4);
+      return;
+    }
     S.time += dt;
     S.d += S.cfg.speed * dt;
 
@@ -1291,9 +1756,11 @@
       if (so.type === 'snowball' && !so.dead){ so.at -= so.roll * dt; so.rot += dt * so.roll * 1.5; }
     }
 
+    var kx = (S.idx === 0) ? keys : keys2;
+    var tx = (S.idx === 0) ? touch : touch2;
     var mv = 1.3;
-    if (keys.left || touch.left) S.targetX -= mv * dt;
-    if (keys.right || touch.right) S.targetX += mv * dt;
+    if (kx.left || tx.left) S.targetX -= mv * dt;
+    if (kx.right || tx.right) S.targetX += mv * dt;
     S.targetX = clamp(S.targetX, 0.06, 0.94);
     S.trackX += (S.targetX - S.trackX) * Math.min(1, dt * 11);
 
@@ -1313,33 +1780,40 @@
     if (S.shake > 0) S.shake = Math.max(0, S.shake - dt * 70);
     if (S.hitFlash > 0) S.hitFlash = Math.max(0, S.hitFlash - dt * 2.4);
 
-    updateParticles(dt);
     checkPickups();
     checkCollisions();
-    if (S.state !== 'playing'){ updateHud(false); return; }
+    if (GS.state !== 'playing'){ updateHud(false); return; }
+    if (S.out || S.finished){ updateHud(false); return; }
 
     S.fishes = S.fishes.filter(function(f){ return !f.dead; });
     S.obstacles = S.obstacles.filter(function(o){ return !o.dead && o.at > S.d - 15; });
     updateHud(false);
-    if (S.d >= S.cfg.goal) finishGame();
+    if (!S.out && S.d >= S.cfg.goal){ S.d = S.cfg.goal; playerFinished(S); }
   }
 
   function updateSnow(dt){
-    var sn = L.snow;
-    for (var i = 0; i < sn.length; i++){
-      var s = sn[i];
-      s.y += s.sp * dt;
-      s.x += Math.sin(amb.t * 0.9 + s.ph) * s.dr * dt - 14 * dt;
-      if (s.y > VH + 4){ s.y = -4; s.x = Math.random() * VW; }
-      if (s.x < -4) s.x += VW + 8; else if (s.x > VW + 4) s.x -= VW + 8;
+    for (var v = 0; v < VIEWS.length; v++){
+      var vw = VIEWS[v].VW, vh = VIEWS[v].VH;
+      var sn = VIEWS[v].L.snow;
+      for (var i = 0; i < sn.length; i++){
+        var s = sn[i];
+        s.y += s.sp * dt;
+        s.x += Math.sin(amb.t * 0.9 + s.ph) * s.dr * dt - 14 * dt;
+        if (s.y > vh + 4){ s.y = -4; s.x = Math.random() * vw; }
+        if (s.x < -4) s.x += vw + 8; else if (s.x > vw + 4) s.x -= vw + 8;
+      }
     }
   }
 
   function updateFireworks(dt){
-    S.fwT -= dt;
-    if (S.fwT <= 0 && S.stateT < 12){
-      S.fwT = S.stateT < 3.5 ? 0.22 : 0.6;
-      spawnFirework();
+    GS.fwT -= dt;
+    if (GS.fwT <= 0 && GS.stateT < 12){
+      GS.fwT = GS.stateT < 3.5 ? 0.22 : 0.6;
+      for (var i = 0; i < players.length; i++){
+        S = players[i]; setGeom(i);
+        spawnFirework();
+      }
+      S = players[0]; setGeom(0);
     }
   }
 
@@ -1566,7 +2040,7 @@
   }
 
   function drawScenery(now, worldD){
-    var goal = S.cfg ? S.cfg.goal : GOAL_DEFAULT;
+    var goal = GS.cfg ? GS.cfg.goal : GOAL_DEFAULT;
     var cx = VW / 2;
     for (var m = 50; m < goal; m += 50){
       var z = m - worldD;
@@ -1858,6 +2332,27 @@
     g.fillStyle = 'rgba(255,120,145,.55)';
     g.beginPath(); g.arc(-h * 0.155, -h * 0.595, h * 0.042, 0, TAU); g.fill();
     g.beginPath(); g.arc(h * 0.155, -h * 0.595, h * 0.042, 0, TAU); g.fill();
+    // scarf (1P blue / 2P pink)
+    if (o.scarf){
+      var sc = o.scarf;
+      g.save();
+      g.fillStyle = sc.main; g.strokeStyle = sc.dark; g.lineWidth = h * 0.012;
+      g.beginPath(); g.ellipse(0, -h * 0.475, h * 0.295, h * 0.062, 0, 0, TAU); g.fill(); g.stroke();
+      g.fillStyle = sc.light;
+      g.beginPath(); g.ellipse(-h * 0.08, -h * 0.497, h * 0.13, h * 0.017, -0.08, 0, TAU); g.fill();
+      var scSway = Math.sin((o.t || 0) * 6 + (o.air ? 1 : 0)) * h * 0.02;
+      g.fillStyle = sc.main; g.strokeStyle = sc.dark;
+      g.beginPath();
+      g.moveTo(h * 0.17, -h * 0.47);
+      g.quadraticCurveTo(h * 0.30, -h * 0.42, h * 0.27 + scSway, -h * 0.27);
+      g.lineTo(h * 0.165 + scSway, -h * 0.29);
+      g.quadraticCurveTo(h * 0.19, -h * 0.40, h * 0.10, -h * 0.44);
+      g.closePath(); g.fill(); g.stroke();
+      g.strokeStyle = sc.light; g.lineWidth = h * 0.012;
+      g.beginPath(); g.moveTo(h * 0.185, -h * 0.31); g.lineTo(h * 0.24 + scSway, -h * 0.30); g.stroke();
+      g.beginPath(); g.moveTo(h * 0.18, -h * 0.345); g.lineTo(h * 0.25 + scSway, -h * 0.335); g.stroke();
+      g.restore();
+    }
     // eyes
     var ey = -h * 0.655, ex = h * 0.082, er = h * 0.036;
     if (o.dizzy){
@@ -1887,20 +2382,22 @@
   }
 
   function drawPlayer(now){
-    var st = S.state;
+    var st = GS.state;
     var jy = S.jumpY;
     var air = (!S.onGround) && (jy > 0.5 || S.vy > 0);
-    var walking = (st === 'playing') && S.onGround;
-    var dizzy = (st === 'over');
+    var walking = (st === 'playing') && S.onGround && !S.out && !S.finished;
+    var dizzy = (st === 'over') || !!S.out;
     var tilt = 0;
     var animT = S.time;
-    if (st === 'clear'){
-      jy = Math.abs(Math.sin(S.stateT * 5.6)) * L.jumpPeak * 0.24;
+    if (st === 'clear' && !S.out){
+      jy = Math.abs(Math.sin(GS.stateT * 5.6)) * L.jumpPeak * 0.24;
       air = jy > 2;
       walking = false;
-      animT = S.stateT + 0.4;
+      animT = GS.stateT + 0.4;
+    } else if (st === 'clear' && S.out){
+      jy = 0; air = false; walking = false; tilt = 0.18; animT = 0;
     }
-    if (st === 'over'){ tilt = 0.18; animT = 0; }
+    if (st === 'over' || (st === 'playing' && S.out)){ tilt = 0.18; animT = 0; air = false; walking = false; }
     if (st === 'paused'){ walking = false; }
     var gx = txToX(S.trackX, L.halfBottom);
     var gy = L.groundY;
@@ -1914,7 +2411,7 @@
     // invulnerability blink
     var alpha = 1;
     if (S.invuln > 0 && st === 'playing') alpha = 0.45 + 0.55 * Math.abs(Math.sin(now * 22));
-    drawPenguin(ctx, gx, gy - jy + 2, L.pengH, { t: animT, air: air, jump01: j01, walking: walking, tilt: tilt, alpha: alpha, dizzy: dizzy });
+    drawPenguin(ctx, gx, gy - jy + 2, L.pengH, { t: animT, air: air, jump01: j01, walking: walking, tilt: tilt, alpha: alpha, dizzy: dizzy, scarf: SCARF[S.idx] || SCARF[0] });
   }
 
   function drawSnow(){
@@ -1927,48 +2424,93 @@
     ctx.restore();
   }
 
+  function drawBanner(P){
+    if (players.length < 2) return;
+    if (!P.out && !P.finished) return;
+    var txt = P.out ? '😵 아웃! 친구를 응원해요' : '🎉 기지 도착!';
+    var fs = Math.max(16, VW * 0.055);
+    ctx.save();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '900 ' + fs + 'px ' + FONT;
+    var wtxt = ctx.measureText(txt).width;
+    var bw = Math.min(VW * 0.92, wtxt + fs * 1.1), bh = fs * 1.65;
+    ctx.fillStyle = 'rgba(6,24,58,.8)';
+    rr(ctx, VW / 2 - bw / 2, VH * 0.40, bw, bh, bh / 2); ctx.fill();
+    ctx.strokeStyle = P.out ? 'rgba(255,150,175,.9)' : 'rgba(255,224,102,.95)'; ctx.lineWidth = Math.max(2, fs * 0.12); ctx.stroke();
+    ctx.fillStyle = P.out ? '#ffd0d8' : '#ffe066';
+    ctx.fillText(txt, VW / 2, VH * 0.40 + bh * 0.55);
+    ctx.restore();
+  }
+  function drawSplitDivider(){
+    ctx.save();
+    ctx.fillStyle = 'rgba(8,30,70,.55)'; ctx.fillRect(cssW / 2 - 5, 0, 10, cssH);
+    ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.fillRect(cssW / 2 - 2, 0, 4, cssH);
+    ctx.restore();
+  }
+
   function render(now){
-    var g = ctx;
-    g.save();
-    if (S.shake > 0.5) g.translate((Math.random() * 2 - 1) * S.shake, (Math.random() * 2 - 1) * S.shake);
-    var worldD = (S.state === 'menu') ? ((amb.t * 3.2) % 600) : S.d;
-    drawSky(now, worldD);
-    drawSea(now, worldD);
-    drawTrack(worldD);
-    drawScenery(now, worldD);
-    if (S.state !== 'menu'){
-      drawCrevasses(worldD);
-      drawObjects(worldD, S.time, 'far');
-      drawPlayer(now);
-      drawObjects(worldD, S.time, 'near');
+    var nv = VIEWS.length;
+    if (nv > players.length) nv = players.length;
+    for (var vi = 0; vi < nv; vi++){
+      S = players[vi] || players[0];
+      useView(vi);
+      var g = ctx;
+      g.save();
+      if (S.shake > 0.5) g.translate((Math.random() * 2 - 1) * S.shake, (Math.random() * 2 - 1) * S.shake);
+      var worldD = (GS.state === 'menu') ? ((amb.t * 3.2) % 600) : S.d;
+      drawSky(now, worldD);
+      drawSea(now, worldD);
+      drawTrack(worldD);
+      drawScenery(now, worldD);
+      if (GS.state !== 'menu'){
+        drawCrevasses(worldD);
+        drawObjects(worldD, S.time, 'far');
+        drawPlayer(now);
+        drawObjects(worldD, S.time, 'near');
+        if (GS.state === 'playing') drawBanner(S);
+      }
+      drawParticles();
+      drawFloaters();
+      drawSnow();
+      if (S.hitFlash > 0){
+        g.fillStyle = 'rgba(255,70,90,' + (S.hitFlash * 0.30).toFixed(3) + ')';
+        g.fillRect(-60, -60, VW + 120, VH + 120);
+      }
+      g.restore();
+      ctx.restore();
     }
-    drawParticles();
-    drawFloaters();
-    drawSnow();
-    if (S.hitFlash > 0){
-      g.fillStyle = 'rgba(255,70,90,' + (S.hitFlash * 0.30).toFixed(3) + ')';
-      g.fillRect(-60, -60, VW + 120, VH + 120);
-    }
-    g.restore();
+    S = players[0];
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (nv > 1) drawSplitDivider();
+    if (nv > 1) setGeom(0);
   }
 
   /* ============================================================
      input: pointer (screen left/right, center tap) + keyboard
   ============================================================ */
   function recomputeTouch(){
-    var l = false, r = false;
-    touch.pointers.forEach(function(v){ if (v === 'left') l = true; else if (v === 'right') r = true; });
-    touch.left = l; touch.right = r;
+    var l0 = false, r0 = false, l1 = false, r1 = false;
+    touch.pointers.forEach(function(v){
+      if (v === 'left') l0 = true; else if (v === 'right') r0 = true;
+      else if (v === 'left2') l1 = true; else if (v === 'right2') r1 = true;
+    });
+    touch.left = l0; touch.right = r0; touch2.left = l1; touch2.right = r1;
   }
   function onPointerDown(e){
-    if (S.state !== 'playing') return;
+    if (GS.state !== 'playing') return;
     e.preventDefault();
     AudioSys.init(); AudioSys.resume();
     var r = cv.getBoundingClientRect();
     var fx_ = (e.clientX - r.left) / Math.max(1, r.width);
-    if (fx_ < 0.32) touch.pointers.set(e.pointerId, 'left');
-    else if (fx_ > 0.68) touch.pointers.set(e.pointerId, 'right');
-    else { touch.pointers.set(e.pointerId, 'tap'); tryJump('touch'); }
+    var two = players.length > 1;
+    var pIdx = 0, local = fx_;
+    if (two){
+      if (fx_ >= 0.5){ pIdx = 1; local = (fx_ - 0.5) * 2; }
+      else { pIdx = 0; local = fx_ * 2; }
+    }
+    if (local < 0.32) touch.pointers.set(e.pointerId, pIdx === 0 ? 'left' : 'left2');
+    else if (local > 0.68) touch.pointers.set(e.pointerId, pIdx === 0 ? 'right' : 'right2');
+    else { touch.pointers.set(e.pointerId, 'tap'); jumpPlayer(pIdx, 'touch'); }
     recomputeTouch();
     try { cv.setPointerCapture(e.pointerId); } catch (err){}
   }
@@ -1982,31 +2524,44 @@
 
   window.addEventListener('keydown', function(e){
     var k = e.key;
-    if (S.state === 'playing'){
-      if (k === 'ArrowLeft' || k === 'a' || k === 'A'){ keys.left = true; e.preventDefault(); }
-      else if (k === 'ArrowRight' || k === 'd' || k === 'D'){ keys.right = true; e.preventDefault(); }
-      else if (k === ' ' || k === 'Spacebar' || k === 'ArrowUp' || k === 'w' || k === 'W'){
-        if (!e.repeat) tryJump('key');
-        e.preventDefault();
-      } else if (k === 'Escape' || k === 'p' || k === 'P'){ pauseGame(); }
-    } else if (S.state === 'paused'){
+    if (GS.state === 'playing'){
+      var two = players.length > 1;
+      if (!two){
+        if (k === 'ArrowLeft' || k === 'a' || k === 'A'){ keys.left = true; e.preventDefault(); }
+        else if (k === 'ArrowRight' || k === 'd' || k === 'D'){ keys.right = true; e.preventDefault(); }
+        else if (k === ' ' || k === 'Spacebar' || k === 'ArrowUp' || k === 'w' || k === 'W'){
+          if (!e.repeat) jumpPlayer(0, 'key');
+          e.preventDefault();
+        } else if (k === 'Escape' || k === 'p' || k === 'P'){ pauseGame(); }
+      } else {
+        if (k === 'a' || k === 'A'){ keys.left = true; e.preventDefault(); }
+        else if (k === 'd' || k === 'D'){ keys.right = true; e.preventDefault(); }
+        else if (k === 'w' || k === 'W'){ if (!e.repeat) jumpPlayer(0, 'key'); e.preventDefault(); }
+        else if (k === 'ArrowLeft'){ keys2.left = true; e.preventDefault(); }
+        else if (k === 'ArrowRight'){ keys2.right = true; e.preventDefault(); }
+        else if (k === 'ArrowUp'){ if (!e.repeat) jumpPlayer(1, 'key'); e.preventDefault(); }
+        else if (k === ' ' || k === 'Spacebar'){ if (!e.repeat){ jumpPlayer(0, 'key'); jumpPlayer(1, 'key'); } e.preventDefault(); }
+        else if (k === 'Escape' || k === 'p' || k === 'P'){ pauseGame(); }
+      }
+    } else if (GS.state === 'paused'){
       if (k === 'Escape' || k === 'p' || k === 'P' || k === ' ' || k === 'Enter'){ e.preventDefault(); resumeGame(); }
     }
   });
   window.addEventListener('keyup', function(e){
     var k = e.key;
-    if (k === 'ArrowLeft' || k === 'a' || k === 'A') keys.left = false;
-    else if (k === 'ArrowRight' || k === 'd' || k === 'D') keys.right = false;
+    if (k === 'ArrowLeft'){ keys.left = false; keys2.left = false; }
+    else if (k === 'ArrowRight'){ keys.right = false; keys2.right = false; }
+    else if (k === 'a' || k === 'A') keys.left = false;
+    else if (k === 'd' || k === 'D') keys.right = false;
   });
   window.addEventListener('blur', function(){
-    keys.left = false; keys.right = false;
-    touch.pointers.clear(); recomputeTouch();
+    clearInputs();
   });
   document.addEventListener('visibilitychange', function(){
     if (document.hidden){
-      keys.left = false; keys.right = false; touch.pointers.clear(); recomputeTouch();
-      if (S.state === 'playing') pauseGame();
-    } else if (S.state === 'playing'){
+      clearInputs();
+      if (GS.state === 'playing') pauseGame();
+    } else if (GS.state === 'playing'){
       requestWake();
     }
   });
@@ -2026,6 +2581,27 @@
       });
     })(diffBtns[di]);
   }
+  var modeBtns = document.querySelectorAll('.mode-btn');
+  function setMode(mode){
+    GS.mode = (mode === '1p') ? '1p' : '2p';
+    for (var i = 0; i < modeBtns.length; i++){
+      var b = modeBtns[i], on = b.getAttribute('data-mode') === GS.mode;
+      b.classList.toggle('selected', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    document.body.classList.toggle('mode-1p', GS.mode === '1p');
+    document.body.classList.toggle('mode-2p', GS.mode === '2p');
+  }
+  for (var mi = 0; mi < modeBtns.length; mi++){
+    (function(btn){
+      btn.addEventListener('click', function(){
+        AudioSys.init(); AudioSys.resume();
+        setMode(btn.getAttribute('data-mode'));
+        sfx.click();
+      });
+    })(modeBtns[mi]);
+  }
+  setMode('2p');   // default selection: 2인용
   camOnEl.checked = cam.on;
   camOnEl.addEventListener('change', function(){
     cam.on = !!camOnEl.checked;
@@ -2038,12 +2614,14 @@
   sens2El.addEventListener('input', function(e){ setSens(e.target.value); });
   btnMuteEl.addEventListener('click', toggleMute);
   btnPauseEl.addEventListener('click', pauseGame);
+  if (btnMute2El) btnMute2El.addEventListener('click', toggleMute);
+  if (btnPause2El) btnPause2El.addEventListener('click', pauseGame);
   $('btnResume').addEventListener('click', resumeGame);
-  $('btnRestartP').addEventListener('click', function(){ startGame(S.diffKey); });
+  $('btnRestartP').addEventListener('click', function(){ startGame(GS.diffKey); });
   $('btnMenuP').addEventListener('click', goMenu);
-  $('btnRetry').addEventListener('click', function(){ startGame(S.diffKey); });
+  $('btnRetry').addEventListener('click', function(){ startGame(GS.diffKey); });
   $('btnMenuO').addEventListener('click', goMenu);
-  $('btnAgain').addEventListener('click', function(){ startGame(S.diffKey); });
+  $('btnAgain').addEventListener('click', function(){ startGame(GS.diffKey); });
   $('btnMenuC').addEventListener('click', goMenu);
   updateMuteUI();
 
@@ -2052,8 +2630,8 @@
     try { var pr = cam.video.play(); if (pr && pr.catch) pr.catch(function(){}); } catch (e){}
   });
 
-  window.addEventListener('resize', function(){ resize(); });
-  window.addEventListener('orientationchange', function(){ setTimeout(resize, 120); setTimeout(resize, 500); });
+  window.addEventListener('resize', function(){ buildViews(); });
+  window.addEventListener('orientationchange', function(){ setTimeout(buildViews, 120); setTimeout(buildViews, 500); });
 
   /* ============================================================
      main loop
@@ -2066,22 +2644,29 @@
     lastTs = nowSec;
     dt = clamp(dt, 0.001, 0.05);
     amb.t += dt;
-    if (S.state === 'playing'){
-      updateGame(dt, nowSec);
+    var i;
+    if (GS.state === 'playing'){
+      for (i = 0; i < players.length; i++){ S = players[i]; setGeom(i); updateParticles(dt); }
+      for (i = 0; i < players.length; i++){ S = players[i]; setGeom(i); updatePlayer(dt, nowSec); }
+      S = players[0]; setGeom(0);
       processCamera(nowSec);
-    } else if (S.state === 'clear' || S.state === 'over'){
-      S.stateT += dt;
-      updateParticles(dt);
-      if (S.state === 'clear') updateFireworks(dt);
-      if (S.shake > 0) S.shake = Math.max(0, S.shake - dt * 70);
-      if (S.hitFlash > 0) S.hitFlash = Math.max(0, S.hitFlash - dt * 1.6);
+    } else if (GS.state === 'clear' || GS.state === 'over'){
+      GS.stateT += dt;
+      for (i = 0; i < players.length; i++){
+        S = players[i]; setGeom(i);
+        updateParticles(dt);
+        if (S.shake > 0) S.shake = Math.max(0, S.shake - dt * 70);
+        if (S.hitFlash > 0) S.hitFlash = Math.max(0, S.hitFlash - dt * 1.6);
+      }
+      S = players[0];
+      if (GS.state === 'clear') updateFireworks(dt);
     }
     updateSnow(dt);
     render(nowSec);
     updatePipFlash(nowSec);
   }
 
-  resize();
+  buildViews();
   render(0);
   requestAnimationFrame(frame);
 
@@ -2089,54 +2674,85 @@
      debug / verification hook (not shown to players)
   ============================================================ */
   window.__antarctic = {
-    version: 1,
+    version: 2,
     state: function(){
+      var P = players[0];
       return {
-        state: S.state, diff: S.diffKey, d: +S.d.toFixed(2), goal: S.cfg ? S.cfg.goal : GOAL_DEFAULT,
-        score: S.score, fish: S.fish, hearts: S.hearts, maxHearts: S.maxHearts,
-        trackX: +S.trackX.toFixed(3), targetX: +S.targetX.toFixed(3),
-        jumpY: +S.jumpY.toFixed(1), onGround: S.onGround, invuln: +S.invuln.toFixed(2),
-        obstacles: S.obstacles.length, fishes: S.fishes.length,
-        view: { VW: +VW.toFixed(1), VH: +VH.toFixed(1), cssW: cssW, cssH: cssH, pengH: +L.pengH.toFixed(1), jumpPeak: +L.jumpPeak.toFixed(1) },
+        state: GS.state, mode: GS.mode, two: players.length > 1, diff: GS.diffKey,
+        d: +P.d.toFixed(2), goal: GS.cfg ? GS.cfg.goal : GOAL_DEFAULT,
+        score: P.score, fish: P.fish, hearts: P.hearts, maxHearts: P.maxHearts,
+        trackX: +P.trackX.toFixed(3), targetX: +P.targetX.toFixed(3),
+        jumpY: +P.jumpY.toFixed(1), onGround: P.onGround, invuln: +P.invuln.toFixed(2),
+        obstacles: P.obstacles.length, fishes: P.fishes.length,
+        players: players.map(function(p){
+          return { idx: p.idx, d: +p.d.toFixed(2), score: p.score, fish: p.fish, hearts: p.hearts, maxHearts: p.maxHearts,
+            trackX: +p.trackX.toFixed(3), targetX: +p.targetX.toFixed(3), jumpY: +p.jumpY.toFixed(1), onGround: p.onGround,
+            invuln: +p.invuln.toFixed(2), finished: p.finished, out: p.out, obstacles: p.obstacles.length, fishes: p.fishes.length,
+            finalScore: p.finalScore, bonus: p.bonus };
+        }),
+        view: { VW: +VIEWS[0].VW.toFixed(1), VH: +VIEWS[0].VH.toFixed(1), cssW: cssW, cssH: cssH, pengH: +VIEWS[0].L.pengH.toFixed(1), jumpPeak: +VIEWS[0].L.jumpPeak.toFixed(1), views: VIEWS.length },
         camera: {
           on: cam.on, ready: cam.ready, denied: cam.denied, err: cam.err, hasStream: !!cam.stream,
           videoW: cam.video ? cam.video.videoWidth : 0, sens: cam.sens, baselineInit: cam.baselineInit,
-          stats: { ratio: +cam.stats.ratio.toFixed(4), cx: +cam.stats.cx.toFixed(3), top: +cam.stats.top.toFixed(4), jumps: cam.stats.jumps, left: cam.stats.left, right: cam.stats.right, frames: cam.stats.frames }
+          stats: { ratio: +cam.stats.ratio.toFixed(4), cx: +cam.stats.cx.toFixed(3), top: +cam.stats.top.toFixed(4), jumps: cam.stats.jumps, left: cam.stats.left, right: cam.stats.right, frames: cam.stats.frames },
+          stats2: { ratio: +camB.stats.ratio.toFixed(4), cx: +camB.stats.cx.toFixed(3), top: +camB.stats.top.toFixed(4), jumps: camB.stats.jumps, left: camB.stats.left, right: camB.stats.right, frames: camB.stats.frames }
         },
         audio: { created: !!AudioSys.ctx, state: AudioSys.ctx ? AudioSys.ctx.state : 'none', muted: AudioSys.muted },
         pipOff: pipEl.classList.contains('off'),
         pipHidden: pipEl.classList.contains('hidden'),
+        pipTwo: pipEl.classList.contains('two'),
         overlay: (function(){ for (var k in overlays) if (!overlays[k].classList.contains('hidden')) return k; return null; })()
       };
     },
-    ahead: function(){
-      var f = S.fishes.filter(function(x){ return !x.dead && x.at > S.d - 0.3; }).slice(0, 6).map(function(x){ return { at: +x.at.toFixed(2), x: +x.x.toFixed(3), h: +x.h.toFixed(2), color: x.color }; });
-      var o = S.obstacles.filter(function(x){ return !x.dead && !x.hit && x.at > S.d - 0.5; }).slice(0, 6).map(function(x){ return { type: x.type, at: +x.at.toFixed(2), x: x.x == null ? null : +x.x.toFixed(3), x0: x.x0 == null ? null : +x.x0.toFixed(3), x1: x.x1 == null ? null : +x.x1.toFixed(3), len: x.len == null ? null : +x.len.toFixed(2) }; });
+    ahead: function(idx){
+      var P = players[idx || 0] || players[0];
+      var f = P.fishes.filter(function(x){ return !x.dead && x.at > P.d - 0.3; }).slice(0, 6).map(function(x){ return { at: +x.at.toFixed(2), x: +x.x.toFixed(3), h: +x.h.toFixed(2), color: x.color }; });
+      var o = P.obstacles.filter(function(x){ return !x.dead && !x.hit && x.at > P.d - 0.5; }).slice(0, 6).map(function(x){ return { type: x.type, at: +x.at.toFixed(2), x: x.x == null ? null : +x.x.toFixed(3), x0: x.x0 == null ? null : +x.x0.toFixed(3), x1: x.x1 == null ? null : +x.x1.toFixed(3), len: x.len == null ? null : +x.len.toFixed(2) }; });
       return { fish: f, obs: o };
     },
-    teleport: function(m){
-      if (S.state !== 'playing') return false;
-      S.d = clamp(m, 0, S.cfg.goal - 0.2);
-      S.obstacles.forEach(function(o){ if (o.at < S.d + 1.5){ if (o.type === 'snowball') o.dead = true; else o.hit = true; } });
-      S.fishes.forEach(function(f){ if (f.at < S.d - 0.3) f.dead = true; });
+    teleport: function(m, idx){
+      if (GS.state !== 'playing') return false;
+      var P = players[idx || 0]; if (!P) return false;
+      var goal = P.cfg ? P.cfg.goal : GOAL_DEFAULT;
+      P.d = clamp(m, 0, goal - 0.2);
+      P.obstacles.forEach(function(o){ if (o.at < P.d + 1.5){ if (o.type === 'snowball') o.dead = true; else o.hit = true; } });
+      P.fishes.forEach(function(f){ if (f.at < P.d - 0.3) f.dead = true; });
       updateHud(true);
       return true;
     },
-    setX: function(x){ S.trackX = clamp(x, 0.06, 0.94); S.targetX = S.trackX; return true; },
-    hurt: function(n){
+    setX: function(x, idx){
+      var P = players[idx || 0]; if (!P) return false;
+      P.trackX = clamp(x, 0.06, 0.94); P.targetX = P.trackX; return true;
+    },
+    hurt: function(n, idx){
+      var P = players[idx || 0]; if (!P) return 0;
+      var keep = S; S = P; setGeom(P.idx);
       var c = 0; n = n || 1;
       for (var i = 0; i < n; i++){
-        S.invuln = 0;
+        P.invuln = 0;
         if (hurt('debug')) c++;
-        if (S.state !== 'playing') break;
+        if (GS.state !== 'playing') break;
       }
+      S = keep; setGeom(keep.idx);
       return c;
     },
-    jump: function(){ return tryJump('debug'); },
-    invuln: function(sec){ S.invuln = Math.max(0, Number(sec) || 0); return true; },
-    key: function(name, down){ if (name === 'left' || name === 'right') keys[name] = !!down; return true; },
+    jump: function(idx){ return jumpPlayer(typeof idx === 'number' ? idx : 0, 'debug'); },
+    invuln: function(sec, idx){
+      var P = players[idx || 0]; if (!P) return false;
+      P.invuln = Math.max(0, Number(sec) || 0); return true;
+    },
+    key: function(name, down, idx){
+      var o = (idx === 1) ? keys2 : keys;
+      if (name === 'left' || name === 'right') o[name] = !!down; return true;
+    },
     setSens: function(v){ setSens(v); },
-    resetCamStats: function(){ cam.stats = { ratio: 0, cx: 0.5, top: 0, jumps: 0, left: 0, right: 0, frames: 0 }; cam.flash.l = cam.flash.r = cam.flash.u = 0; },
+    setMode: function(mode){ setMode(mode); return GS.mode; },
+    resetCamStats: function(){
+      cam.stats = { ratio: 0, cx: 0.5, top: 0, jumps: 0, left: 0, right: 0, frames: 0 };
+      camB.stats = { ratio: 0, cx: 0.5, top: 0, jumps: 0, left: 0, right: 0, frames: 0 };
+      cam.flash.l = cam.flash.r = cam.flash.u = 0;
+      camB.flash.l = camB.flash.r = camB.flash.u = 0;
+    },
     pause: pauseGame, resume: resumeGame, menu: goMenu
   };
 })();

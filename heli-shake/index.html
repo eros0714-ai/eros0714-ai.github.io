@@ -119,6 +119,14 @@
   @media (max-height: 480px){
     #coach{ max-width: 44vw; font-size: clamp(11px, 1.7vmin, 16px); padding: 6px 12px; border-radius:12px; bottom: 8px; right: 84px; }
   }
+  /* 좁은 화면에서는 안내 글이 카메라 창(왼쪽 아래)을 가리지 않게 위로 올림 */
+  @media (max-width: 640px) and (min-height: 480px){
+    #coach{
+      left: calc(env(safe-area-inset-left, 0px) + 10px); right: calc(env(safe-area-inset-right, 0px) + 10px);
+      max-width: none; bottom: calc(env(safe-area-inset-bottom, 0px) + 190px); text-align: center;
+      font-size: clamp(12px, 3.3vw, 17px); padding: 8px 12px; border-radius: 14px;
+    }
+  }
 
   /* ---------- overlays ---------- */
   .overlay{
@@ -216,6 +224,88 @@
   .big-btn.primary{ background: linear-gradient(180deg, #fff6bd 0%, #ffd74f 58%, #ffb52e 100%); color:#5a3600; }
   .big-btn.ghost{ background: rgba(6,24,58,.55); }
 
+  /* 가로로 짧은 화면(폰 가로모드): 메뉴가 스크롤 없이 다 보이게 */
+  @media (max-height: 560px){
+    .menu-inner{ gap: 5px; }
+    .logo{ font-size: clamp(24px, 7vmin, 52px); }
+    h1{ font-size: clamp(19px, 5.2vmin, 40px); }
+    .tagline{ font-size: clamp(10px, 2vmin, 16px); }
+    .mode-btn{ min-height: 38px; font-size: clamp(12px, 2.4vmin, 20px); padding: .26em .5em; }
+    .mode-row{ max-width: 520px; }
+    .start-btn{ min-height: 48px; font-size: clamp(18px, 3.4vmin, 32px); padding: .3em 1em .36em; }
+    .opts{ font-size: clamp(11px, 1.8vmin, 15px); gap: 6px; }
+    .hint{ font-size: clamp(9.5px, 1.55vmin, 13px); line-height: 1.28; padding: 4px 10px; }
+    .badges{ display: none; }
+    .home-link{ font-size: 12px; padding: .18em .9em .22em; }
+  }
+
+  /* ---------- 1P / 2P mode toggle ---------- */
+  .mode-row{ display:flex; gap: clamp(7px, 1.5vmin, 16px); width:min(100%, 660px); }
+  .mode-btn{
+    flex:1 1 0; display:flex; align-items:center; justify-content:center; gap:.3em;
+    font-size: clamp(15px, 2.5vmin, 26px); font-weight:900; padding: .46em .5em; min-height: clamp(48px, 8.2vmin, 76px);
+    border-radius:999px; border:3px solid rgba(255,255,255,.8); cursor:pointer; touch-action:manipulation;
+    background: rgba(7,28,64,.72); color:#dcefff; box-shadow: 0 5px 0 rgba(0,0,0,.26);
+    transition: transform .07s, box-shadow .07s, background .15s, color .15s;
+  }
+  .mode-btn small{ font-size:.62em; font-weight:900; opacity:.92; }
+  .mode-btn[aria-pressed="true"]{ background: linear-gradient(180deg, #fff8c6 0%, #ffd74f 58%, #ffb52e 100%); color:#5a3600; border-color:#fff; }
+  .mode-btn:active{ transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.26); }
+
+  /* ---------- 2P HUD ---------- */
+  #hud2{
+    position:absolute; left:0; right:0; top:0; z-index:15; pointer-events:none;
+    padding: calc(env(safe-area-inset-top, 0px) + 8px) calc(env(safe-area-inset-right, 0px) + 10px) 0 calc(env(safe-area-inset-left, 0px) + 10px);
+    display:flex; flex-direction:column; gap:5px;
+  }
+  .h2row{ display:flex; justify-content:space-between; align-items:flex-start; gap:6px; }
+  .pcard{
+    display:flex; flex-direction:column; gap:2px; min-width:0; max-width:47%;
+    background: rgba(6,24,58,.58); border:2px solid rgba(160,215,255,.42); border-radius:16px;
+    padding: .12em .55em .3em; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  }
+  .pcard.p1{ border-color: rgba(150,205,255,.8); }
+  .pcard.p2{ border-color: rgba(255,170,215,.8); align-items:flex-end; text-align:right; }
+  .plabel{ font-size: clamp(10px, 1.7vmin, 17px); font-weight:900; color:#bfe4ff; letter-spacing:.06em; }
+  .pcard.p2 .plabel{ color:#ffc6e6; }
+  .palt{ display:flex; align-items:baseline; gap:.16em; font-weight:900; color:#ffe066; }
+  .palt b{ font-size: clamp(19px, 4.1vmin, 44px); line-height:1; font-variant-numeric: tabular-nums; text-shadow: 0 2px 0 #7a4a00; }
+  .palt small{ font-size: clamp(10px, 1.7vmin, 17px); }
+  .pbar{ display:block; width: clamp(60px, 13vmin, 150px); height:6px; border-radius:99px; background: rgba(3,14,34,.72); border:1px solid rgba(255,255,255,.34); overflow:hidden; }
+  .pbar i{ display:block; height:100%; width:0%; border-radius:99px; background: linear-gradient(90deg, #7be0ff, #ffe066); }
+  .pcard.p2 .pbar i{ background: linear-gradient(90deg, #8ef0d0, #ff9ad5); }
+  .psub{ font-size: clamp(10px, 1.75vmin, 18px); font-weight:900; color:#eaf7ff; white-space:nowrap; }
+  .psub b{ color:#ffe066; }
+  .h2btns{ display:flex; gap: clamp(4px, .9vmin, 10px); justify-content:center; pointer-events:auto; }
+  .h2btns .icon-btn{ width: clamp(30px, 4.4vmin, 48px); height: clamp(30px, 4.4vmin, 48px); font-size: clamp(14px, 2.4vmin, 24px); }
+
+  /* ---------- camera PIP split (2P) ---------- */
+  .pip-split{ position:absolute; inset:0; pointer-events:none; display:none; }
+  #pip.two .pip-split{ display:block; }
+  .pip-split::before{ content:""; position:absolute; left:50%; top:0; bottom:0; border-left:2px dashed rgba(255,255,255,.9); }
+  .pip-split .tags{ position:absolute; left:0; right:0; bottom:2px; display:flex; justify-content:space-between; padding:0 3px; }
+  .pip-split .tags span{ font-size: clamp(7px, 1.2vmin, 11px); font-weight:900; border-radius:99px; padding:1px 5px; background: rgba(6,24,58,.82); border:1px solid rgba(255,255,255,.55); }
+  .pip-split .tags .t1{ color:#bfe4ff; }
+  .pip-split .tags .t2{ color:#ffc6e6; }
+  #pipMeters2{ display:none; gap:4px; }
+  #pipMeters2 .pip-meter{ flex:1 1 0; }
+  #pip.two #pipMeters2{ display:flex; }
+  #pip.two #pipMeter{ display:none; }
+  #pip.two #pipMeterL{ background: linear-gradient(90deg, #6fb8ff, #a8e0ff); }
+  #pip.two #pipMeterR{ background: linear-gradient(90deg, #8ef0d0, #ff9ad5); }
+
+  /* ---------- 2P result columns ---------- */
+  .twocol{ display:flex; gap: clamp(8px, 1.6vmin, 16px); width:100%; }
+  .pcol{ flex:1 1 0; display:flex; flex-direction:column; align-items:center; gap:3px;
+    padding: clamp(6px, 1.2vmin, 14px) 8px; border-radius:18px;
+    border:2px solid rgba(150,205,255,.55); background: rgba(6,24,58,.5); }
+  .pcol.p2{ border-color: rgba(255,170,215,.65); }
+  .pcol .pname{ font-size: clamp(13px, 2.2vmin, 22px); font-weight:900; color:#bfe4ff; }
+  .pcol.p2 .pname{ color:#ffc6e6; }
+  .pcol .crown{ font-size: clamp(10px, 1.6vmin, 15px); font-weight:900; color:#ffe066; }
+  .pcol .row{ display:flex; justify-content:space-between; gap:8px; width:100%; font-size: clamp(11px, 1.9vmin, 18px); font-weight:800; color:#d6f1ff; }
+  .pcol .row b{ color:#ffe066; font-variant-numeric: tabular-nums; }
+
   @media (hover:hover){
     .big-btn:hover{ filter: brightness(1.06); }
     .icon-btn:hover{ background: rgba(20,50,104,.82); }
@@ -259,9 +349,37 @@
       <div class="pip-off"><span aria-hidden="true">📷</span><div id="pipOffMsg">카메라 준비 중…</div></div>
       <div class="pip-tag" id="pipTag">모션</div>
       <div class="pip-wind" id="pipWind" aria-hidden="true">🌀</div>
+      <div class="pip-split" aria-hidden="true"><div class="tags"><span class="t1">1P</span><span class="t2">2P</span></div></div>
     </div>
     <div class="pip-meter"><i id="pipMeter"></i></div>
+    <div id="pipMeters2" aria-hidden="true">
+      <div class="pip-meter"><i id="pipMeterL"></i></div>
+      <div class="pip-meter"><i id="pipMeterR"></i></div>
+    </div>
     <div class="pip-msg" id="pipMsg">몸을 흔들면 프로펠러가 돌아요!</div>
+  </div>
+
+  <!-- ===== 2P HUD ===== -->
+  <div id="hud2" class="hidden">
+    <div class="h2row">
+      <div class="pcard p1">
+        <span class="plabel">1P</span>
+        <span class="palt"><b id="alt1">0</b><small>m</small></span>
+        <span class="pbar"><i id="bar1"></i></span>
+        <span class="psub">⭐<b id="star1">0</b> ✨<b id="score1">0</b></span>
+      </div>
+      <div class="pcard p2">
+        <span class="plabel">2P</span>
+        <span class="palt"><b id="alt2">0</b><small>m</small></span>
+        <span class="pbar"><i id="bar2"></i></span>
+        <span class="psub">⭐<b id="star2">0</b> ✨<b id="score2">0</b></span>
+      </div>
+    </div>
+    <div class="h2btns">
+      <button type="button" id="btnMute2" class="icon-btn" aria-label="소리 끄기">🔊</button>
+      <button type="button" id="btnPause2" class="icon-btn" aria-label="잠깐 쉬기">⏸</button>
+      <a id="btnHome2" class="icon-btn" href="../" aria-label="게임 고르기로 돌아가기">🏠</a>
+    </div>
   </div>
 
   <div id="banner" aria-live="polite"></div>
@@ -270,6 +388,10 @@
   <!-- ===== MENU ===== -->
   <div id="menu" class="overlay">
     <div class="menu-inner">
+      <div class="mode-row" role="group" aria-label="인원 고르기">
+        <button type="button" class="mode-btn" data-mode="1p" aria-pressed="false"><span aria-hidden="true">👤</span><span>1인용</span></button>
+        <button type="button" class="mode-btn" data-mode="2p" aria-pressed="true"><span aria-hidden="true">👯</span><span>2인용</span><small>둘이 같이!</small></button>
+      </div>
       <div class="title-row">
         <span class="logo" aria-hidden="true">🚁</span>
         <div>
@@ -289,7 +411,7 @@
           <output id="sensVal">7</output>
         </div>
       </div>
-      <p class="hint"><b>카메라가 없어도 괜찮아요!</b> 화면을 탭탭탭 하거나 스페이스바를 눌러도 헬기가 하늘로 올라가요.</p>
+      <p class="hint"><b>카메라가 없어도 괜찮아요!</b> 화면을 탭탭탭 하거나 스페이스바를 눌러도 헬기가 하늘로 올라가요.<br><b>2인용</b>에서는 자기 자리에서 몸을 흔들면 자기 헬기가 올라가요 · 터치로는 화면 왼쪽 반 = 1P, 오른쪽 반 = 2P!</p>
       <div class="badges">
         <span class="badge warm">4세 추천</span>
         <span class="badge">온 가족 함께</span>
@@ -316,12 +438,26 @@
   <div id="arrive" class="overlay hidden">
     <div class="card">
       <div class="big-emoji" aria-hidden="true">🌕</div>
-      <h2>달나라 도착!</h2>
-      <p>500m 하늘 끝까지 올라왔어요. 정말 대단해요!</p>
-      <div class="stats">
+      <h2 id="arTitle">달나라 도착!</h2>
+      <p id="arMsg">500m 하늘 끝까지 올라왔어요. 정말 대단해요!</p>
+      <div class="stats" id="arStats">
         <div class="stat"><span>최고 고도</span><b id="arAlt">500m</b></div>
         <div class="stat"><span>모은 별</span><b id="arStar">0</b></div>
         <div class="stat"><span>점수</span><b id="arScore">0</b></div>
+      </div>
+      <div class="twocol hidden" id="arStats2">
+        <div class="pcol p1">
+          <div class="pname">1P <span class="crown hidden" id="arWin1">🥇 먼저 도착</span></div>
+          <div class="row"><span>고도</span><b id="a2alt1">0m</b></div>
+          <div class="row"><span>별</span><b id="a2star1">0</b></div>
+          <div class="row"><span>점수</span><b id="a2score1">0</b></div>
+        </div>
+        <div class="pcol p2">
+          <div class="pname">2P <span class="crown hidden" id="arWin2">🥇 먼저 도착</span></div>
+          <div class="row"><span>고도</span><b id="a2alt2">0m</b></div>
+          <div class="row"><span>별</span><b id="a2star2">0</b></div>
+          <div class="row"><span>점수</span><b id="a2score2">0</b></div>
+        </div>
       </div>
       <div class="btn-col">
         <button id="btnAgain" class="big-btn primary" type="button">🚁 다시 타기</button>
@@ -366,6 +502,8 @@
   var altNumEl = $('altNum'), starNumEl = $('starNum'), scoreNumEl = $('scoreNum');
   var gaugeEl = $('gauge'), gaugeFillEl = $('gaugeFill'), gaugeMarksEl = $('gaugeMarks');
   var pipEl = $('pip'), pipMeterEl = $('pipMeter'), pipMsgEl = $('pipMsg'), pipTagEl = $('pipTag'), pipWindEl = $('pipWind'), pipOffMsgEl = $('pipOffMsg');
+  var pipMeterLEl = $('pipMeterL'), pipMeterREl = $('pipMeterR');
+  var hud2El = $('hud2');
   var bannerEl = $('banner'), coachEl = $('coach');
   var menuEl = $('menu'), pauseEl = $('pause'), arriveEl = $('arrive');
   var camOnEl = $('camOn'), sensEl = $('sens'), sensValEl = $('sensVal');
@@ -545,12 +683,35 @@
   };
 
   /* ============================================================
+     mode (1인용 / 2인용) · 2P player state
+  ============================================================ */
+  var MODE = '2p';                       // 기본은 2인용
+  function is2P(){ return MODE === '2p'; }
+
+  function newPlayer(i){
+    return {
+      i: i, alt: 0, maxAlt: 0, energy: 0, tapPower: 0, rotor: 0, rotorV: 4.5,
+      stars: 0, score: 0, mile: 0, arrived: false, spawnT: 1.6, hintAt: -99
+    };
+  }
+  var P2 = [newPlayer(0), newPlayer(1)];
+
+  var THEMES = [
+    { name: '1P', body: ['#a6dcff', '#4a9df5', '#2b6fc4'], belly: '#eef9ff', tail: '#ffd23e',
+      scarf: '#ffe066', scarfLine: '#c99400', glass: ['#f2fdff', '#7fd0f5'], isPink: false },
+    { name: '2P', body: ['#ffd6ec', '#ff86c8', '#d1549b'], belly: '#fff3fa', tail: '#8ef0d0',
+      scarf: '#8ef0d0', scarfLine: '#2fa88a', glass: ['#f4fffb', '#87e8cf'], isPink: true }
+  ];
+  var THEME_1P = { name: '1P', body: ['#ff7b85', '#ff5d6c', '#e03d51'], belly: '#fff6f7', tail: '#ff5d6c',
+    scarf: '#ffd23e', scarfLine: '#c99400', glass: ['#e9fbff', '#79cdf5'], isPink: true };
+
+  /* ============================================================
      camera (motion energy)
   ============================================================ */
   var cam = {
     on: true, sens: 7, stream: null, ready: false, denied: false, err: '',
     video: $('cam'), PW: 80, PH: 60, pc: null, pctx: null, gray: null, prev: null,
-    hasPrev: false, lastProc: -1, energy: 0,
+    hasPrev: false, lastProc: -1, energy: 0, energyL: 0, energyR: 0,
     stats: { score: 0, ratio: 0, meanAbs: 0, frames: 0, peak: 0 }
   };
 
@@ -569,7 +730,7 @@
   function setPipOn(){
     pipEl.classList.remove('off');
     pipTagEl.textContent = '모션';
-    pipMsgEl.textContent = '몸을 흔들면 프로펠러가 돌아요!';
+    pipMsgEl.textContent = is2P() ? '1P는 왼쪽 반 · 2P는 오른쪽 반!' : '몸을 흔들면 프로펠러가 돌아요!';
   }
   var camGen = 0;
   function stopCamera(){
@@ -584,7 +745,9 @@
     if (!cam.on){ setPipOff('카메라 꺼짐 · 탭탭탭'); return Promise.resolve(); }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
       setPipOff('카메라를 못 써요 · 탭탭탭');
-      showCoach('카메라를 쓸 수 없어요(HTTPS에서만 열려요). 화면을 탭탭탭 하면 헬기가 올라가요! (스페이스바도 돼요)', 5200);
+      showCoach(is2P()
+        ? '카메라를 쓸 수 없어요. 화면 왼쪽 반을 탭하면 1P, 오른쪽 반을 탭하면 2P 헬기가 올라가요!'
+        : '카메라를 쓸 수 없어요(HTTPS에서만 열려요). 화면을 탭탭탭 하면 헬기가 올라가요! (스페이스바도 돼요)', 5200);
       return Promise.resolve();
     }
     setPipOff('카메라 켜는 중…');
@@ -610,7 +773,9 @@
       if (gen !== camGen) return;
       cam.denied = true; cam.err = String((err && err.name) || err);
       setPipOff(camErrText(err) + ' · 탭탭탭');
-      showCoach('카메라를 켜지 못했어요. 화면을 탭탭탭 하면 헬기가 올라가요! (스페이스바도 돼요)', 5600);
+      showCoach(is2P()
+        ? '카메라를 켜지 못했어요. 화면 왼쪽 반을 탭하면 1P, 오른쪽 반을 탭하면 2P 헬기가 올라가요!'
+        : '카메라를 켜지 못했어요. 화면을 탭탭탭 하면 헬기가 올라가요! (스페이스바도 돼요)', 5600);
     });
   }
 
@@ -632,10 +797,14 @@
     if (!cam.hasPrev){ cam.prev.set(gray); cam.hasPrev = true; return; }
     var prev = cam.prev;
     var sum = 0, cnt = 0;
+    var hw = w >> 1;
+    var sumP1 = 0, sumP2 = 0, qP1 = 0, qP2 = 0;   // raw 오른반→화면 왼반=1P, raw 왼반→화면 오른반=2P
     for (var k = 0, np = w * h; k < np; k++){
       var df = gray[k] - prev[k]; if (df < 0) df = -df;
       sum += df;
       if (df > 10) cnt++;
+      if ((k % w) >= hw){ sumP1 += df; if (df > 10) qP1++; }
+      else { sumP2 += df; if (df > 10) qP2++; }
     }
     prev.set(gray);
 
@@ -650,8 +819,23 @@
     cam.stats.score = score; cam.stats.ratio = ratio; cam.stats.meanAbs = meanAbs;
     cam.stats.frames++;
     if (cam.energy > cam.stats.peak) cam.stats.peak = cam.energy;
-    pipMeterEl.style.width = Math.round(cam.energy * 100) + '%';
-    pipWindEl.classList.toggle('on', cam.energy > 0.45);
+
+    // 반쪽별 모션 에너지 (2인용: 각자 자기 반쪽만)
+    var halfN = Math.max(1, hw * h);
+    var eP1 = clamp(((qP1 / halfN) * 1.9 + (sumP1 / halfN / 255) * 3.4) * 3.0 * sensFactor, 0, 1);
+    var eP2 = clamp(((qP2 / halfN) * 1.9 + (sumP2 / halfN / 255) * 3.4) * 3.0 * sensFactor, 0, 1);
+    cam.energyL += (eP1 - cam.energyL) * 0.45;
+    cam.energyR += (eP2 - cam.energyR) * 0.45;
+    cam.stats.energyL = cam.energyL; cam.stats.energyR = cam.energyR;
+
+    if (is2P()){
+      pipMeterLEl.style.width = Math.round(cam.energyL * 100) + '%';
+      pipMeterREl.style.width = Math.round(cam.energyR * 100) + '%';
+      pipWindEl.classList.toggle('on', Math.max(cam.energyL, cam.energyR) > 0.45);
+    } else {
+      pipMeterEl.style.width = Math.round(cam.energy * 100) + '%';
+      pipWindEl.classList.toggle('on', cam.energy > 0.45);
+    }
   }
 
   /* ============================================================
@@ -697,9 +881,9 @@
     W = w; H = h;
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     PPM = H / 70;
-    heliX = W * 0.5;
+    heliX = is2P() ? W * 0.25 : W * 0.5;
     heliY = H * 0.60;
-    SC = clamp(Math.min(W, H) * 0.34, 140, 300);
+    SC = is2P() ? clamp(Math.min(W * 0.52, H) * 0.32, 96, 232) : clamp(Math.min(W, H) * 0.34, 140, 300);
     if (!clouds.length) buildWorld();
   }
 
@@ -719,8 +903,8 @@
   /* ============================================================
      drawing: sky & scenery
   ============================================================ */
-  function drawSky(){
-    var c = skyAt(S.alt);
+  function drawSky(alt){
+    var c = skyAt(alt);
     var g = ctx.createLinearGradient(0, 0, 0, H);
     g.addColorStop(0, c[0]);
     g.addColorStop(0.55, c[1]);
@@ -729,10 +913,10 @@
     ctx.fillRect(0, 0, W, H);
   }
 
-  function drawStars(){
-    var a = smoothstep(340, 450, S.alt);
+  function drawStars(alt){
+    var a = smoothstep(340, 450, alt);
     if (a <= 0.01) return;
-    var par = (S.alt - 400) * PPM * 0.04;
+    var par = (alt - 400) * PPM * 0.04;
     for (var i = 0; i < stars.length; i++){
       var s = stars[i];
       var y = (s.y * H + par) % (H + 40) - 20;
@@ -744,9 +928,9 @@
     ctx.globalAlpha = 1;
   }
 
-  function drawSun(){
-    if (S.alt > 445) return;
-    var t = clamp((S.alt - 240) / 170, 0, 1);
+  function drawSun(alt){
+    if (alt > 445) return;
+    var t = clamp((alt - 240) / 170, 0, 1);
     var x = lerp(W * 0.80, W * 0.34, t);
     var y = lerp(H * 0.16, heliY - H * 0.05, t);
     var r = lerp(Math.min(W, H) * 0.045, Math.min(W, H) * 0.085, t);
@@ -760,9 +944,9 @@
     ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
   }
 
-  function drawCloud(c, sx, sy){
+  function drawCloud(c, sx, sy, x0, w){
     var s = c.s * Math.min(W, H) * 0.11;
-    var x = c.x * (W + s * 3) - s * 1.5;
+    var x = (x0 || 0) + c.x * ((w || W) + s * 3) - s * 1.5;
     var a = c.a * clamp(smoothstep(-H * 0.5, -H * 0.05, sy), 0, 1);
     if (a <= 0.01) return;
     ctx.save();
@@ -785,20 +969,22 @@
     ctx.restore();
   }
 
-  function drawClouds(){
+  function drawClouds(alt, x0, w, move){
     for (var i = 0; i < clouds.length; i++){
       var c = clouds[i];
-      var sy = worldToScreen(c.alt);
+      var sy = heliY - (c.alt - alt) * PPM;
       if (sy < -H * 0.6 || sy > H * 1.6) continue;
-      c.x += c.spd * 0.01;
-      if (c.x > 1.2) c.x = -0.2;
-      if (c.x < -0.2) c.x = 1.2;
-      drawCloud(c, 0, sy);
+      if (move !== false){
+        c.x += c.spd * 0.01;
+        if (c.x > 1.2) c.x = -0.2;
+        if (c.x < -0.2) c.x = 1.2;
+      }
+      drawCloud(c, 0, sy, x0, w);
     }
   }
 
-  function drawRainbow(){
-    var d = Math.abs(S.alt - 300);
+  function drawRainbow(alt){
+    var d = Math.abs(alt - 300);
     if (d > 120) return;
     var a = (1 - d / 120) * 0.78;
     var base = Math.min(W, H);
@@ -817,8 +1003,8 @@
     ctx.restore();
   }
 
-  function drawPlane(){
-    var sy = worldToScreen(272);
+  function drawPlane(alt){
+    var sy = heliY - (272 - alt) * PPM;
     if (sy < -120 || sy > H + 120) return;
     var span = W + 460;
     var x = ((S.time * 62) % span) - 230;
@@ -860,8 +1046,8 @@
     ctx.restore();
   }
 
-  function drawEarth(){
-    var a = smoothstep(400, 470, S.alt) * 0.95;
+  function drawEarth(alt){
+    var a = smoothstep(400, 470, alt) * 0.95;
     if (a <= 0.01) return;
     var x = W * 0.17, y = H * 0.20, r = Math.min(W, H) * 0.075;
     ctx.save();
@@ -880,11 +1066,11 @@
     ctx.restore();
   }
 
-  function drawSnowGround(){
-    var sy = snowSurfaceY();
+  function drawSnowGround(alt, x0, w){
+    var sy = heliY + 0.30 * SC + alt * PPM;
     if (sy > H + 60) return;
-    if (S.alt > 60) return;
-    var alpha = 1 - smoothstep(20, 60, S.alt) * 0.7;
+    if (alt > 60) return;
+    var alpha = 1 - smoothstep(20, 60, alt) * 0.7;
     ctx.save();
     ctx.globalAlpha = alpha;
     // distant hills
@@ -892,7 +1078,7 @@
     for (var i = 0; i < farHills.length; i++){
       var fh = farHills[i];
       ctx.beginPath();
-      ctx.ellipse(fh.x * W, sy + H * 0.02, fh.w * W, fh.hh * H, 0, Math.PI, TAU);
+      ctx.ellipse(x0 + fh.x * w, sy + H * 0.02, fh.w * w, fh.hh * H, 0, Math.PI, TAU);
       ctx.fill();
     }
     // ground
@@ -901,19 +1087,19 @@
     g.addColorStop(0.35, '#f3faff');
     g.addColorStop(1, '#dcecfa');
     ctx.fillStyle = g;
-    ctx.fillRect(0, sy, W, H - sy + 2);
+    ctx.fillRect(x0, sy, w, H - sy + 2);
     // sparkles
     ctx.fillStyle = 'rgba(150,200,235,.55)';
     for (var k = 0; k < 26; k++){
-      var px = ((k * 137.5) % W);
+      var px = x0 + ((k * 137.5) % w);
       var py = sy + ((k * 53) % Math.max(20, (H - sy)));
       ctx.beginPath(); ctx.arc(px, py, 1.6, 0, TAU); ctx.fill();
     }
     // pine trees
-    var sc = Math.min(W, H);
+    var sc = Math.min(is2P() ? w * 2 : w, H);
     var trees = [0.10, 0.17, 0.80, 0.90, 0.95];
     for (var t = 0; t < trees.length; t++){
-      var tx = trees[t] * W;
+      var tx = x0 + trees[t] * w;
       var th = sc * (0.10 + (t % 3) * 0.018);
       ctx.fillStyle = '#2f7d5b';
       for (var lay = 0; lay < 3; lay++){
@@ -931,7 +1117,7 @@
       ctx.fillRect(tx - th * 0.03, sy + th * 0.18, th * 0.06, th * 0.12);
     }
     // start flag
-    var fx = W * 0.30, fh2 = sc * 0.13;
+    var fx = x0 + w * 0.30, fh2 = sc * 0.13;
     ctx.strokeStyle = '#9aa8bd'; ctx.lineWidth = Math.max(2, sc * 0.006);
     ctx.beginPath(); ctx.moveTo(fx, sy); ctx.lineTo(fx, sy - fh2); ctx.stroke();
     ctx.fillStyle = '#ff5d6c';
@@ -939,36 +1125,38 @@
     ctx.restore();
   }
 
-  function drawMoonSurface(){
-    var sy = moonSurfaceY();
-    if (sy > H + 120 || S.alt < 452) return;
-    var a = smoothstep(458, 480, S.alt);
+  function drawMoonSurface(alt, x0, w){
+    var sy = heliY + 0.30 * SC - (GOAL - alt) * PPM;
+    if (sy > H + 120 || alt < 452) return;
+    var a = smoothstep(458, 480, alt);
     if (a <= 0.01) return;
     ctx.save();
     ctx.globalAlpha = a;
     var R = Math.max(W, H) * 1.35;
+    var cx0 = x0 + w / 2;
     var cy = sy + R;
-    var g = ctx.createRadialGradient(W * 0.5, sy + R * 0.06, R * 0.2, W * 0.5, cy, R);
+    var g = ctx.createRadialGradient(cx0, sy + R * 0.06, R * 0.2, cx0, cy, R);
     g.addColorStop(0, '#f2f4fb');
     g.addColorStop(0.06, '#e3e7f3');
     g.addColorStop(1, '#c3cadf');
     ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(W * 0.5, cy, R, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx0, cy, R, 0, TAU); ctx.fill();
     // craters
     var craters = [[-0.26, 0.05, 0.055], [0.18, 0.10, 0.075], [0.34, 0.03, 0.04], [-0.06, 0.16, 0.05], [0.02, 0.035, 0.03]];
     for (var i = 0; i < craters.length; i++){
       var c = craters[i];
-      var cx = W * 0.5 + c[0] * W, cyy = sy + c[1] * H;
+      var cw = c[2] * w * (is2P() ? 1.7 : 1);
+      var cx = cx0 + c[0] * w, cyy = sy + c[1] * H;
       if (cyy > H + 60) continue;
       ctx.fillStyle = 'rgba(160,172,200,.55)';
-      ctx.beginPath(); ctx.ellipse(cx, cyy, c[2] * W, c[2] * W * 0.42, 0, 0, TAU); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(cx, cyy, cw, cw * 0.42, 0, 0, TAU); ctx.fill();
       ctx.fillStyle = 'rgba(255,255,255,.5)';
-      ctx.beginPath(); ctx.ellipse(cx - c[2] * W * 0.1, cyy - c[2] * W * 0.12, c[2] * W * 0.75, c[2] * W * 0.3, 0, 0, TAU); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(cx - cw * 0.1, cyy - cw * 0.12, cw * 0.75, cw * 0.3, 0, 0, TAU); ctx.fill();
     }
     // arrival flag (지면 곡선을 따라)
-    var sc2 = Math.min(W, H);
-    var fx = W * 0.74, fh = sc2 * 0.19;
-    var dxf = fx - W * 0.5;
+    var sc2 = Math.min(is2P() ? w * 2 : w, H);
+    var fx = x0 + w * 0.74, fh = sc2 * 0.19;
+    var dxf = fx - cx0;
     var flagBaseY = cy - Math.sqrt(Math.max(0, R * R - dxf * dxf));
     ctx.strokeStyle = '#d8dff0'; ctx.lineWidth = Math.max(3, sc2 * 0.008);
     ctx.beginPath(); ctx.moveTo(fx, flagBaseY); ctx.lineTo(fx, flagBaseY - fh); ctx.stroke();
@@ -984,14 +1172,14 @@
     ctx.restore();
   }
 
-  function drawSnowfall(dt){
-    if (S.alt > 200) return;
-    var a = (1 - smoothstep(60, 200, S.alt)) * 0.9;
+  function drawSnowfall(alt, energy, dt){
+    if (alt > 200) return;
+    var a = (1 - smoothstep(60, 200, alt)) * 0.9;
     ctx.save();
     ctx.fillStyle = '#ffffff';
     for (var i = 0; i < flakes.length; i++){
       var f = flakes[i];
-      f.y += (f.sp + (S.state === 'playing' ? Math.max(0, S.energy) * 60 : 0)) * dt / H;
+      f.y += (f.sp + (S.state === 'playing' ? Math.max(0, energy) * 60 : 0)) * dt / H;
       f.x += Math.sin(S.time * 1.4 + f.ph) * f.sw * dt / W * 0.02;
       if (f.y > 1.05){ f.y = -0.05; f.x = Math.random(); }
       if (f.x < -0.05) f.x = 1.05;
@@ -1002,9 +1190,9 @@
     ctx.restore();
   }
 
-  function drawSpeedLines(){
-    if (S.energy < 0.45) return;
-    var a = (S.energy - 0.45) * 0.9;
+  function drawSpeedLines(energy){
+    if (energy < 0.45) return;
+    var a = (energy - 0.45) * 0.9;
     ctx.save();
     ctx.strokeStyle = 'rgba(255,255,255,' + Math.min(0.55, a) + ')';
     ctx.lineWidth = 3;
@@ -1034,15 +1222,14 @@
     ctx.closePath();
   }
 
-  function drawHeli(){
-    var u = SC;
+  function drawHeliView(x, y, u, energy, rotor, alt, th){
     var sc = u / 220;   // 기준 크기 220px로 그린 뒤 확대/축소
-    var hover = (S.alt <= 0.4 && (S.state === 'playing' || S.state === 'paused')) ? Math.sin(S.time * 2.1) * 2.4 : 0;
-    var bob = Math.sin(S.time * 2.7) * 4 + hover - Math.min(6, S.energy * 5);
-    var tilt = Math.sin(S.time * 1.6) * 0.015 + S.energy * 0.05 * Math.sin(S.time * 8.5);
+    var hover = (alt <= 0.4 && (S.state === 'playing' || S.state === 'paused')) ? Math.sin(S.time * 2.1) * 2.4 : 0;
+    var bob = Math.sin(S.time * 2.7) * 4 + hover - Math.min(6, energy * 5);
+    var tilt = Math.sin(S.time * 1.6) * 0.015 + energy * 0.05 * Math.sin(S.time * 8.5);
 
     ctx.save();
-    ctx.translate(heliX, heliY + bob);
+    ctx.translate(x, y + bob);
     ctx.rotate(tilt);
     ctx.scale(sc, sc);
 
@@ -1075,12 +1262,12 @@
     ctx.lineTo(-0.78 * u, -0.34 * u);
     ctx.lineTo(-0.64 * u, -0.14 * u);
     ctx.closePath();
-    ctx.fillStyle = '#ff5d6c'; ctx.fill(); ctx.stroke();
+    ctx.fillStyle = th.tail; ctx.fill(); ctx.stroke();
 
     // 꼬리 프로펠러
     ctx.save();
     ctx.translate(-0.78 * u, -0.22 * u);
-    ctx.rotate(S.rotor * 1.9);
+    ctx.rotate(rotor * 1.9);
     ctx.fillStyle = 'rgba(70,86,120,.75)';
     ctx.beginPath(); ctx.ellipse(0, 0, 0.05 * u, 0.15 * u, 0, 0, TAU); ctx.fill();
     ctx.beginPath(); ctx.ellipse(0, 0, 0.15 * u, 0.05 * u, 0, 0, TAU); ctx.fill();
@@ -1091,22 +1278,22 @@
     ctx.beginPath();
     ctx.ellipse(0, 0, 0.31 * u, 0.205 * u, 0, 0, TAU);
     var bodyG = ctx.createLinearGradient(0, -0.2 * u, 0, 0.2 * u);
-    bodyG.addColorStop(0, '#ff7b85');
-    bodyG.addColorStop(0.55, '#ff5d6c');
-    bodyG.addColorStop(1, '#e03d51');
+    bodyG.addColorStop(0, th.body[0]);
+    bodyG.addColorStop(0.55, th.body[1]);
+    bodyG.addColorStop(1, th.body[2]);
     ctx.fillStyle = bodyG; ctx.fill(); ctx.stroke();
 
     // 배 부분
     ctx.beginPath();
     ctx.ellipse(0.01 * u, 0.085 * u, 0.24 * u, 0.105 * u, 0, 0, TAU);
-    ctx.fillStyle = '#fff6f7'; ctx.fill();
+    ctx.fillStyle = th.belly; ctx.fill();
 
     // 조종석 유리
     ctx.beginPath();
     ctx.ellipse(0.115 * u, -0.035 * u, 0.155 * u, 0.135 * u, -0.12, 0, TAU);
     var glassG = ctx.createLinearGradient(0.0, -0.16 * u, 0.24 * u, 0.08 * u);
-    glassG.addColorStop(0, '#e9fbff');
-    glassG.addColorStop(1, '#79cdf5');
+    glassG.addColorStop(0, th.glass[0]);
+    glassG.addColorStop(1, th.glass[1]);
     ctx.fillStyle = glassG; ctx.fill(); ctx.stroke();
 
     // 조종사 얼굴
@@ -1145,7 +1332,7 @@
     // 메인 프로펠러
     ctx.save();
     ctx.translate(0, -0.255 * u);
-    var disc = clamp(S.energy * 1.5, 0, 1);
+    var disc = clamp(energy * 1.5, 0, 1);
     if (disc > 0.12){
       var dg = ctx.createRadialGradient(0, 0, 0.1 * u, 0, 0, 0.94 * u);
       dg.addColorStop(0, 'rgba(255,255,255,' + (0.12 * disc) + ')');
@@ -1156,7 +1343,7 @@
     }
     for (var b = 0; b < 3; b++){
       ctx.save();
-      ctx.rotate(S.rotor + b * TAU / 3);
+      ctx.rotate(rotor + b * TAU / 3);
       ctx.beginPath();
       ctx.ellipse(0.46 * u, 0, 0.45 * u, 0.036 * u, 0, 0, TAU);
       ctx.fillStyle = 'rgba(74,88,120,' + (0.62 - 0.3 * disc) + ')';
@@ -1170,14 +1357,14 @@
     ctx.restore();
 
     // 목도리
-    var flap = Math.sin(S.time * 7) * 0.05 * u + S.energy * 0.07 * u;
+    var flap = Math.sin(S.time * 7) * 0.05 * u + energy * 0.07 * u;
     ctx.beginPath();
     ctx.moveTo(-0.2 * u, -0.02 * u);
     ctx.quadraticCurveTo(-0.34 * u, -0.01 * u + flap, -0.46 * u, 0.06 * u + flap);
     ctx.quadraticCurveTo(-0.36 * u, 0.12 * u + flap, -0.2 * u, 0.08 * u);
     ctx.closePath();
-    ctx.fillStyle = '#ffd23e'; ctx.fill();
-    ctx.strokeStyle = '#c99400'; ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.fillStyle = th.scarf; ctx.fill();
+    ctx.strokeStyle = th.scarfLine; ctx.lineWidth = 1.6; ctx.stroke();
 
     ctx.restore();
   }
@@ -1241,7 +1428,8 @@
   function drawItems(){
     for (var i = 0; i < S.items.length; i++){
       var it = S.items[i];
-      var sy = worldToScreen(it.alt) + Math.sin(S.time * 2.2 + it.ph) * 8;
+      var baseAlt = is2P() ? P2[it.p || 0].alt : S.alt;
+      var sy = heliY - (it.alt - baseAlt) * PPM + Math.sin(S.time * 2.2 + it.ph) * 8;
       if (sy < -80 || sy > H + 80) continue;
       var r = Math.max(16, SC * 0.13);
       if (it.type === 'star'){
@@ -1343,6 +1531,17 @@
     }
     gaugeMarksEl.innerHTML = html;
   }
+  function updateHud2(){
+    for (var i = 0; i < 2; i++){
+      var n = i + 1, pl = P2[i];
+      var aEl = $('alt' + n), bEl = $('bar' + n), sEl = $('star' + n), cEl = $('score' + n);
+      if (!aEl) return;
+      aEl.textContent = String(Math.round(pl.alt));
+      bEl.style.width = (clamp(pl.alt / GOAL, 0, 1) * 100) + '%';
+      sEl.textContent = String(pl.stars);
+      cEl.textContent = String(pl.score);
+    }
+  }
   function updateHud(force){
     var a = Math.round(S.alt);
     if (force || a !== lastAltShown){
@@ -1389,12 +1588,16 @@
     S.alt = 0; S.maxAlt = 0; S.energy = 0; S.rotor = 0; S.rotorV = 0;
     S.stars = 0; S.score = 0; S.items = []; S.particles = []; S.floaters = [];
     S.tapPower = 0; S.mile = 0; S.arrived = false; S.spawnT = 1.6;
-    S.bannerT = 0; S.stateT = 0;
-    cam.energy = 0;
+    S.bannerT = 0; S.stateT = 0; S.idleT = 0;
+    P2[0] = newPlayer(0); P2[1] = newPlayer(1);
+    cam.energy = 0; cam.energyL = 0; cam.energyR = 0;
     cam.stats = { score: 0, ratio: 0, meanAbs: 0, frames: 0, peak: 0 };
     pipMeterEl.style.width = '0%';
+    pipMeterLEl.style.width = '0%';
+    pipMeterREl.style.width = '0%';
     pipWindEl.classList.remove('on');
     updateHud(true);
+    updateHud2();
   }
 
   function hideOverlays(){
@@ -1407,9 +1610,11 @@
     hideOverlays();
     resetRun();
     S.state = 'playing';
-    hudEl.classList.remove('hidden');
-    gaugeEl.classList.remove('hidden');
+    hudEl.classList.toggle('hidden', is2P());
+    if (hud2El) hud2El.classList.toggle('hidden', !is2P());
+    gaugeEl.classList.toggle('hidden', is2P());
     pipEl.classList.remove('hidden');
+    pipEl.classList.toggle('two', is2P());
     bannerEl.classList.remove('show');
     AudioSys.init(); AudioSys.resume();
     AudioSys.startEngine();
@@ -1417,7 +1622,11 @@
     if (cam.on) startCamera();
     else setPipOff('카메라 꺼짐 · 탭탭탭');
     updateMuteUI();
-    showCoach('몸을 크게 흔들어 보세요! 화면을 탭탭탭 해도 헬기가 올라가요.', 4600);
+    if (is2P()){
+      showCoach('자기 자리에서 몸을 흔들면 자기 헬기가 올라가요! 왼쪽 반은 1P, 오른쪽 반은 2P! (터치도 돼요)', 5600);
+    } else {
+      showCoach('몸을 크게 흔들어 보세요! 화면을 탭탭탭 해도 헬기가 올라가요.', 4600);
+    }
   }
 
   function goMenu(){
@@ -1428,6 +1637,7 @@
     hideOverlays();
     menuEl.classList.remove('hidden');
     hudEl.classList.add('hidden');
+    if (hud2El) hud2El.classList.add('hidden');
     gaugeEl.classList.add('hidden');
     pipEl.classList.add('hidden');
     bannerEl.classList.remove('show');
@@ -1462,6 +1672,10 @@
     for (var i = 0; i < 5; i++){
       burst(rand(W * 0.2, W * 0.8), rand(H * 0.2, H * 0.55), ['#ffe066', '#7be0ff', '#ff9ad5', '#ffffff'][i % 4], 18);
     }
+    $('arStats').classList.remove('hidden');
+    $('arStats2').classList.add('hidden');
+    $('arTitle').textContent = '달나라 도착!';
+    $('arMsg').textContent = '500m 하늘 끝까지 올라왔어요. 정말 대단해요!';
     $('arAlt').textContent = Math.round(S.maxAlt) + 'm';
     $('arStar').textContent = String(S.stars);
     $('arScore').textContent = String(S.score);
@@ -1469,16 +1683,218 @@
     showBanner('🌕 500m 달나라 도착!', 2.4);
   }
 
+  /* 2인용: 둘 중 먼저 도착한 친구가 나오면 둘 다 응원해 주는 축하 화면 */
+  function arrive2P(winner){
+    if (S.state !== 'playing') return;
+    S.arrived = true;
+    S.state = 'arrive';
+    S.stateT = 0;
+    S.tapPower = 0;
+    P2[0].tapPower = 0; P2[1].tapPower = 0;
+    AudioSys.stopEngine();
+    sfx.arrive();
+    for (var i = 0; i < 6; i++){
+      var hx = i < 3 ? rand(W * 0.08, W * 0.44) : rand(W * 0.56, W * 0.92);
+      burst(hx, rand(H * 0.18, H * 0.55), ['#ffe066', '#7be0ff', '#ff9ad5', '#ffffff'][i % 4], 16);
+    }
+    var both = P2[0].alt >= GOAL - 0.5 && P2[1].alt >= GOAL - 0.5;
+    $('arStats').classList.add('hidden');
+    $('arStats2').classList.remove('hidden');
+    $('arTitle').textContent = both ? '둘 다 달나라 도착! 🌕' : (THEMES[winner] ? THEMES[winner].name + ' 달나라 도착! 🌕' : '달나라 도착! 🌕');
+    $('arMsg').textContent = both
+      ? '둘 다 500m 하늘 끝까지 올라왔어요! 둘 다 정말 대단해요!'
+      : '한 친구가 먼저 달나라에 닿았어요! 둘 다 정말 잘했어요!';
+    $('a2alt1').textContent = Math.round(P2[0].alt) + 'm';
+    $('a2star1').textContent = String(P2[0].stars);
+    $('a2score1').textContent = String(P2[0].score);
+    $('a2alt2').textContent = Math.round(P2[1].alt) + 'm';
+    $('a2star2').textContent = String(P2[1].stars);
+    $('a2score2').textContent = String(P2[1].score);
+    $('arWin1').classList.toggle('hidden', winner !== 0);
+    $('arWin2').classList.toggle('hidden', winner !== 1);
+    updateHud2();
+    showBanner('🌕 500m 달나라 도착!', 2.4);
+  }
+
   function flyMore(){
     hideOverlays();
     S.state = 'playing';
     AudioSys.startEngine();
-    showCoach('여기서부터는 마음껏 둥둥! 별을 더 모아 봐요.', 3800);
+    showCoach(is2P() ? '둘 다 마음껏 둥둥! 별을 더 모아 봐요.' : '여기서부터는 마음껏 둥둥! 별을 더 모아 봐요.', 3800);
   }
 
   /* ============================================================
      update
   ============================================================ */
+  /* --- 1인용 한 명 진행 --- */
+  function updatePlaying1P(dt){
+    if (cam.on && cam.ready) processCamera(S.time);
+    else if (cam.energy > 0) cam.energy *= Math.max(0, 1 - dt * 3);
+
+    // 탭/키 폴백 에너지 감쇠
+    if (S.tapPower > 0) S.tapPower = Math.max(0, S.tapPower - dt * 2.4);
+
+    var target = Math.max(cam.energy, S.tapPower);
+    var k = target > S.energy ? Math.min(1, dt * 9) : Math.min(1, dt * 5);
+    S.energy += (target - S.energy) * k;
+    S.energy = clamp(S.energy, 0, 1);
+
+    var v;
+    if (S.energy > E_DEAD){
+      v = MAX_CLIMB * Math.pow((S.energy - E_DEAD) / (1 - E_DEAD), 0.8);
+    } else {
+      v = -DESCEND * (1 - S.energy / E_DEAD * 0.35);
+    }
+    S.alt = clamp(S.alt + v * dt, 0, GOAL);
+    if (S.alt > S.maxAlt) S.maxAlt = S.alt;
+    // 0m 바닥에서도 죽지 않고 둥둥
+    if (S.alt <= 0 && v < 0) S.alt = 0;
+
+    S.rotorV = 4.5 + S.energy * 32;
+    S.rotor += S.rotorV * dt;
+
+    // 마일스톤
+    while (S.mile + 1 < MILESTONES.length && S.alt >= MILESTONES[S.mile + 1].alt - 0.01){
+      S.mile++;
+      var m = MILESTONES[S.mile];
+      if (m.alt < GOAL){
+        showBanner(m.emoji + ' ' + m.alt + 'm ' + m.name + ' 통과!', 2.2);
+        sfx.milestone();
+      }
+    }
+
+    updateItems(dt);
+    updateParticles(dt);
+    AudioSys.setEngine(S.energy);
+
+    // 한참 가만히 있으면 한 번 더 알려 주기
+    if (S.energy < 0.05) S.idleT += dt; else S.idleT = 0;
+    if (S.idleT > 7 && S.time - S.hintAt > 16){
+      S.hintAt = S.time; S.idleT = 0;
+      showCoach('몸을 크게 흔들어 보세요! 화면을 탭탭탭 해도 헬기가 올라가요.', 4200);
+    }
+
+    if (S.alt >= GOAL && !S.arrived) arrive();
+
+    hudAcc += dt;
+    if (hudAcc > 0.1){ hudAcc = 0; updateHud(false); }
+  }
+
+  /* --- 2인용: 한 명치 상승 계산 --- */
+  function stepPlayer(pl, dt, camE){
+    if (pl.tapPower > 0) pl.tapPower = Math.max(0, pl.tapPower - dt * 2.4);
+    var target = Math.max(camE || 0, pl.tapPower);
+    var k = target > pl.energy ? Math.min(1, dt * 9) : Math.min(1, dt * 5);
+    pl.energy += (target - pl.energy) * k;
+    pl.energy = clamp(pl.energy, 0, 1);
+    var v;
+    if (pl.energy > E_DEAD){
+      v = MAX_CLIMB * Math.pow((pl.energy - E_DEAD) / (1 - E_DEAD), 0.8);
+    } else {
+      v = -DESCEND * (1 - pl.energy / E_DEAD * 0.35);
+    }
+    pl.alt = clamp(pl.alt + v * dt, 0, GOAL);
+    if (pl.alt > pl.maxAlt) pl.maxAlt = pl.alt;
+    if (pl.alt <= 0 && v < 0) pl.alt = 0;
+    pl.rotorV = 4.5 + pl.energy * 32;
+    pl.rotor += pl.rotorV * dt;
+    while (pl.mile + 1 < MILESTONES.length && pl.alt >= MILESTONES[pl.mile + 1].alt - 0.01){
+      pl.mile++;
+      var m = MILESTONES[pl.mile];
+      if (m.alt < GOAL){
+        showBanner(THEMES[pl.i].name + ' ' + m.emoji + ' ' + m.alt + 'm 통과!', 2.0);
+        sfx.milestone();
+      }
+    }
+  }
+
+  /* --- 2인용: 두 명 동시 진행 --- */
+  function updatePlaying2P(dt){
+    if (cam.on && cam.ready) processCamera(S.time);
+    else {
+      cam.energyL *= Math.max(0, 1 - dt * 3);
+      cam.energyR *= Math.max(0, 1 - dt * 3);
+    }
+    stepPlayer(P2[0], dt, cam.energyL);
+    stepPlayer(P2[1], dt, cam.energyR);
+
+    updateItems2P(dt);
+    updateParticles(dt);
+    AudioSys.setEngine(Math.max(P2[0].energy, P2[1].energy));
+
+    var quiet = P2[0].energy < 0.05 && P2[1].energy < 0.05;
+    if (quiet) S.idleT += dt; else S.idleT = 0;
+    if (S.idleT > 9 && S.time - S.hintAt > 18){
+      S.hintAt = S.time; S.idleT = 0;
+      showCoach('둘 다 자기 자리에서 몸을 크게 흔들어 보세요! 자기 반쪽 움직임만 자기 헬기가 올라가요.', 4600);
+    }
+
+    if (P2[0].alt >= GOAL && !P2[0].arrived){ P2[0].arrived = true; arrive2P(0); return; }
+    if (P2[1].alt >= GOAL && !P2[1].arrived){ P2[1].arrived = true; arrive2P(1); return; }
+
+    hudAcc += dt;
+    if (hudAcc > 0.1){ hudAcc = 0; updateHud2(); }
+  }
+
+  function spawnItem2(pIdx){
+    var pl = P2[pIdx];
+    var type = Math.random() < 0.74 ? 'star' : 'balloon';
+    var halfW = W / 2, x0 = pIdx * halfW;
+    var fromLeft = Math.random() < 0.35;
+    S.items.push({
+      p: pIdx, type: type,
+      x: fromLeft ? x0 - 60 : x0 + halfW + 60,
+      alt: clamp(pl.alt + rand(-20, 24), 6, GOAL - 2),
+      vx: (fromLeft ? 1 : -1) * rand(58, 108),
+      ph: rand(0, TAU), rot: rand(0, TAU), born: S.time
+    });
+  }
+
+  function collect2(pIdx, it, x, y){
+    var pl = P2[pIdx];
+    var col = pIdx === 0 ? '#ffe066' : '#ff9ad5';
+    if (it.type === 'star'){
+      pl.stars++; pl.score += 30;
+      pl.alt = clamp(pl.alt + 4, 0, GOAL);
+      addFloater(x, y, '+30 · +4m', '#ffe066');
+      sfx.star();
+      burst(x, y, '#ffe066', 12);
+    } else {
+      pl.score += 50;
+      pl.alt = clamp(pl.alt + 8, 0, GOAL);
+      addFloater(x, y, '+50 · +8m', col);
+      sfx.balloon();
+      burst(x, y, col, 14);
+    }
+    updateHud2();
+  }
+
+  function updateItems2P(dt){
+    var i, halfW = W / 2;
+    for (i = 0; i < 2; i++){
+      var pl = P2[i];
+      pl.spawnT -= dt;
+      var mine = 0;
+      for (var q = 0; q < S.items.length; q++) if ((S.items[q].p || 0) === i) mine++;
+      if (pl.spawnT <= 0 && mine < 4){ spawnItem2(i); pl.spawnT = rand(1.7, 3.0); }
+    }
+    for (i = S.items.length - 1; i >= 0; i--){
+      var it = S.items[i];
+      var pi = it.p || 0, plr = P2[pi];
+      var x0 = pi * halfW;
+      var hx = x0 + halfW / 2, hy = heliY - Math.min(6, plr.energy * 5);
+      it.x += it.vx * dt;
+      var sy = heliY - (it.alt - plr.alt) * PPM + Math.sin(S.time * 2.2 + it.ph) * 8;
+      if (it.x < x0 - 110 || it.x > x0 + halfW + 110){ S.items.splice(i, 1); continue; }
+      var dx = it.x - hx, dy = sy - hy;
+      var R = Math.max(46, SC * 0.34);
+      if (dx * dx + dy * dy < R * R){
+        collect2(pi, it, it.x, sy);
+        S.items.splice(i, 1);
+      }
+    }
+  }
+
   function update(dt){
     S.time += dt;
     if (S.bannerT > 0){
@@ -1488,61 +1904,16 @@
 
     if (S.state === 'playing'){
       S.stateT += dt;
-      if (cam.on && cam.ready) processCamera(S.time);
-      else if (cam.energy > 0) cam.energy *= Math.max(0, 1 - dt * 3);
-
-      // 탭/키 폴백 에너지 감쇠
-      if (S.tapPower > 0) S.tapPower = Math.max(0, S.tapPower - dt * 2.4);
-
-      var target = Math.max(cam.energy, S.tapPower);
-      var k = target > S.energy ? Math.min(1, dt * 9) : Math.min(1, dt * 5);
-      S.energy += (target - S.energy) * k;
-      S.energy = clamp(S.energy, 0, 1);
-
-      var v;
-      if (S.energy > E_DEAD){
-        v = MAX_CLIMB * Math.pow((S.energy - E_DEAD) / (1 - E_DEAD), 0.8);
-      } else {
-        v = -DESCEND * (1 - S.energy / E_DEAD * 0.35);
-      }
-      var prevAlt = S.alt;
-      S.alt = clamp(S.alt + v * dt, 0, GOAL);
-      if (S.alt > S.maxAlt) S.maxAlt = S.alt;
-      // 0m 바닥에서도 죽지 않고 둥둥
-      if (S.alt <= 0 && v < 0) S.alt = 0;
-
-      S.rotorV = 4.5 + S.energy * 32;
-      S.rotor += S.rotorV * dt;
-
-      // 마일스톤
-      while (S.mile + 1 < MILESTONES.length && S.alt >= MILESTONES[S.mile + 1].alt - 0.01){
-        S.mile++;
-        var m = MILESTONES[S.mile];
-        if (m.alt < GOAL){
-          showBanner(m.emoji + ' ' + m.alt + 'm ' + m.name + ' 통과!', 2.2);
-          sfx.milestone();
-        }
-      }
-
-      updateItems(dt);
-      updateParticles(dt);
-      AudioSys.setEngine(S.energy);
-
-      // 한참 가만히 있으면 한 번 더 알려 주기
-      if (S.energy < 0.05) S.idleT += dt; else S.idleT = 0;
-      if (S.idleT > 7 && S.time - S.hintAt > 16){
-        S.hintAt = S.time; S.idleT = 0;
-        showCoach('몸을 크게 흔들어 보세요! 화면을 탭탭탭 해도 헬기가 올라가요.', 4200);
-      }
-
-      if (S.alt >= GOAL && !S.arrived) arrive();
-
-      hudAcc += dt;
-      if (hudAcc > 0.1){ hudAcc = 0; updateHud(false); }
+      if (is2P()) updatePlaying2P(dt);
+      else updatePlaying1P(dt);
     } else {
       S.stateT += dt;
       S.energy += (0 - S.energy) * Math.min(1, dt * 3);
       S.rotor += (4.5 + S.energy * 20) * dt;
+      for (var pi = 0; pi < 2; pi++){
+        P2[pi].energy += (0 - P2[pi].energy) * Math.min(1, dt * 3);
+        P2[pi].rotor += (4.5 + P2[pi].energy * 20) * dt;
+      }
       if (S.state === 'arrive' || S.state === 'paused' || S.state === 'menu'){
         updateParticles(dt);
       }
@@ -1563,17 +1934,32 @@
     burst(heliX + rand(-30, 30), heliY + SC * 0.2, 'rgba(255,255,255,.9)', 3);
   }
 
+  function tapBoostP(i){
+    if (S.state !== 'playing') return;
+    var pl = P2[i];
+    pl.tapPower = Math.min(1.45, pl.tapPower + 0.62);
+    sfx.tap();
+    burst((i === 0 ? W * 0.25 : W * 0.75) + rand(-26, 26), heliY + SC * 0.2, 'rgba(255,255,255,.9)', 3);
+  }
+
   app.addEventListener('pointerdown', function(e){
     if (S.state !== 'playing') return;
     if (e.target && e.target.closest && e.target.closest('button, a, input, label')) return;
-    tapBoost();
+    if (is2P()){
+      var cxp = (e.clientX != null ? e.clientX : window.innerWidth / 2);
+      tapBoostP(cxp < window.innerWidth / 2 ? 0 : 1);
+    } else {
+      tapBoost();
+    }
   }, { passive: true });
 
   document.addEventListener('keydown', function(e){
     if (e.code === 'Space' || e.key === ' ' || e.code === 'ArrowUp' || e.key === 'ArrowUp'){
       if (e.repeat) return;
       e.preventDefault();
-      if (S.state === 'playing') tapBoost();
+      if (S.state === 'playing'){
+        if (is2P()){ tapBoostP(0); tapBoostP(1); } else tapBoost();
+      }
       else if (S.state === 'menu') startGame();
     } else if (e.code === 'Escape' || e.key === 'Escape'){
       if (S.state === 'playing') pauseGame();
@@ -1584,6 +1970,11 @@
   function updateMuteUI(){
     btnMuteEl.textContent = AudioSys.muted ? '🔇' : '🔊';
     btnMuteEl.setAttribute('aria-label', AudioSys.muted ? '소리 켜기' : '소리 끄기');
+    var m2 = $('btnMute2');
+    if (m2){
+      m2.textContent = AudioSys.muted ? '🔇' : '🔊';
+      m2.setAttribute('aria-label', AudioSys.muted ? '소리 켜기' : '소리 끄기');
+    }
   }
   function toggleMute(){
     AudioSys.init();
@@ -1597,6 +1988,17 @@
     cam.sens = clamp(parseInt(v, 10) || 7, 1, 10);
     sensValEl.textContent = String(cam.sens);
     store.set('sens', String(cam.sens));
+  }
+
+  function setMode(m){
+    MODE = (m === '1p') ? '1p' : '2p';
+    var btns = document.querySelectorAll('.mode-btn');
+    for (var i = 0; i < btns.length; i++){
+      btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-mode') === MODE ? 'true' : 'false');
+    }
+    pipEl.classList.toggle('two', is2P());
+    pipMsgEl.textContent = is2P() ? '1P는 왼쪽 반 · 2P는 오른쪽 반!' : '몸을 흔들면 프로펠러가 돌아요!';
+    resize();
   }
 
   /* ============================================================
@@ -1633,6 +2035,21 @@
   $('btnStart').addEventListener('click', function(){ AudioSys.init(); sfx.click(); startGame(); });
   btnMuteEl.addEventListener('click', toggleMute);
   btnPauseEl.addEventListener('click', pauseGame);
+  $('btnMute2').addEventListener('click', toggleMute);
+  $('btnPause2').addEventListener('click', pauseGame);
+  (function wireModes(){
+    var btns = document.querySelectorAll('.mode-btn');
+    for (var i = 0; i < btns.length; i++){
+      (function(btn){
+        btn.addEventListener('click', function(){
+          AudioSys.init(); AudioSys.resume();
+          setMode(btn.getAttribute('data-mode'));
+          sfx.click();
+        });
+      })(btns[i]);
+    }
+    setMode(MODE);
+  })();
   $('btnResume').addEventListener('click', function(){ sfx.click(); resumeGame(); });
   $('btnRestartP').addEventListener('click', function(){ sfx.click(); startGame(); });
   $('btnAgain').addEventListener('click', function(){ sfx.click(); startGame(); });
@@ -1661,21 +2078,76 @@
     dt = clamp(dt, 0.001, 0.05);
 
     update(dt);
+    drawScene(dt);
+  }
 
-    drawSky();
-    drawSun();
-    drawStars();
-    drawEarth();
-    drawRainbow();
-    drawClouds();
-    drawPlane();
-    drawMoonSurface();
-    drawSnowGround();
-    if (S.state !== 'menu') drawItems();
-    if (S.state !== 'menu') drawHeli();
+  function drawDivider2P(){
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,255,.32)';
+    ctx.lineWidth = Math.max(1.5, Math.min(W, H) * 0.0035);
+    var dash = Math.max(8, W * 0.022);
+    ctx.setLineDash([dash, dash]);
+    ctx.beginPath(); ctx.moveTo(W / 2, 0); ctx.lineTo(W / 2, H); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+  }
+
+  function drawScene2P(dt){
+    var i, w = W / 2, x0;
+    var avgAlt = (P2[0].alt + P2[1].alt) / 2;
+    var maxE = Math.max(P2[0].energy, P2[1].energy);
+
+    // 반쪽별 하늘(각자 고도)
+    for (i = 0; i < 2; i++){
+      x0 = i * w;
+      ctx.save(); ctx.beginPath(); ctx.rect(x0, 0, w, H); ctx.clip();
+      drawSky(P2[i].alt);
+      drawStars(P2[i].alt);
+      ctx.restore();
+    }
+    // 공통 하늘 장식(두 사람 평균 고도)
+    drawSun(avgAlt);
+    drawRainbow(avgAlt);
+    drawEarth(avgAlt);
+    drawPlane(avgAlt);
+    // 구름·지면도 각자 고도로 그 반쪽만
+    for (i = 0; i < 2; i++){
+      x0 = i * w;
+      ctx.save(); ctx.beginPath(); ctx.rect(x0, 0, w, H); ctx.clip();
+      drawClouds(P2[i].alt, x0, w, i === 0);
+      drawMoonSurface(P2[i].alt, x0, w);
+      drawSnowGround(P2[i].alt, x0, w);
+      ctx.restore();
+    }
+
+    if (S.state !== 'menu') drawDivider2P();
+
+    if (S.state !== 'menu'){
+      drawItems();
+      drawHeliView(W * 0.25, heliY, SC, P2[0].energy, P2[0].rotor, P2[0].alt, THEMES[0]);
+      drawHeliView(W * 0.75, heliY, SC, P2[1].energy, P2[1].rotor, P2[1].alt, THEMES[1]);
+    }
     drawParticles();
-    drawSnowfall(dt);
-    drawSpeedLines();
+    drawSnowfall(avgAlt, maxE, dt);
+    drawSpeedLines(maxE);
+  }
+
+  function drawScene(dt){
+    if (is2P()){ drawScene2P(dt); return; }
+    drawSky(S.alt);
+    drawSun(S.alt);
+    drawStars(S.alt);
+    drawEarth(S.alt);
+    drawRainbow(S.alt);
+    drawClouds(S.alt, 0, W);
+    drawPlane(S.alt);
+    drawMoonSurface(S.alt, 0, W);
+    drawSnowGround(S.alt, 0, W);
+    if (S.state !== 'menu') drawItems();
+    if (S.state !== 'menu') drawHeliView(heliX, heliY, SC, S.energy, S.rotor, S.alt, THEME_1P);
+    drawParticles();
+    drawSnowfall(S.alt, S.energy, dt);
+    drawSpeedLines(S.energy);
   }
   requestAnimationFrame(frame);
 
@@ -1686,8 +2158,16 @@
     version: 1,
     state: function(){
       return {
-        state: S.state, alt: +S.alt.toFixed(2), maxAlt: +S.maxAlt.toFixed(2), goal: GOAL,
+        state: S.state, mode: MODE, alt: +S.alt.toFixed(2), maxAlt: +S.maxAlt.toFixed(2), goal: GOAL,
         energy: +S.energy.toFixed(3), tapPower: +S.tapPower.toFixed(3),
+        energyL: +cam.energyL.toFixed(3), energyR: +cam.energyR.toFixed(3),
+        p2: [
+          { alt: +P2[0].alt.toFixed(2), maxAlt: +P2[0].maxAlt.toFixed(2), energy: +P2[0].energy.toFixed(3),
+            score: P2[0].score, stars: P2[0].stars, arrived: P2[0].arrived },
+          { alt: +P2[1].alt.toFixed(2), maxAlt: +P2[1].maxAlt.toFixed(2), energy: +P2[1].energy.toFixed(3),
+            score: P2[1].score, stars: P2[1].stars, arrived: P2[1].arrived }
+        ],
+        pipTwo: pipEl.classList.contains('two'), hud2: hud2El ? !hud2El.classList.contains('hidden') : false,
         rotor: +S.rotor.toFixed(2), rotorV: +S.rotorV.toFixed(2),
         stars: S.stars, score: S.score, items: S.items.length,
         mile: S.mile, arrived: S.arrived,
@@ -1706,6 +2186,28 @@
       };
     },
     tap: function(){ tapBoost(); return S.tapPower; },
+    setMode: function(m){ setMode(m); return MODE; },
+    tapP: function(i){
+      var idx = (Number(i) === 1) ? 1 : 0;
+      tapBoostP(idx);
+      return P2[idx].tapPower;
+    },
+    setEnergyP: function(i, e){
+      var idx = (Number(i) === 1) ? 1 : 0;
+      if (idx === 0) cam.energyL = clamp(Number(e) || 0, 0, 1); else cam.energyR = clamp(Number(e) || 0, 0, 1);
+      return idx === 0 ? cam.energyL : cam.energyR;
+    },
+    setAltP: function(i, m){
+      var idx = (Number(i) === 1) ? 1 : 0;
+      if (S.state !== 'playing') return false;
+      P2[idx].alt = clamp(Number(m) || 0, 0, GOAL - 0.2);
+      if (P2[idx].alt > P2[idx].maxAlt) P2[idx].maxAlt = P2[idx].alt;
+      var mi = 0;
+      for (var q = 0; q < MILESTONES.length; q++) if (P2[idx].alt >= MILESTONES[q].alt) mi = q;
+      P2[idx].mile = mi;
+      updateHud2();
+      return true;
+    },
     setAlt: function(m){
       if (S.state !== 'playing') return false;
       S.alt = clamp(Number(m) || 0, 0, GOAL - 0.2);
@@ -1721,6 +2223,16 @@
       return cam.energy;
     },
     spawn: function(type){ spawnItem(type || 'star'); return S.items.length; },
+    spawnAtP: function(i, type){
+      var idx = (Number(i) === 1) ? 1 : 0;
+      var pl = P2[idx];
+      S.items.push({
+        p: idx, type: type === 'balloon' ? 'balloon' : 'star',
+        x: (idx === 0 ? W * 0.25 : W * 0.75), alt: clamp(pl.alt, 6, GOAL - 2),
+        vx: 0, ph: rand(0, TAU), rot: 0, born: S.time
+      });
+      return S.items.length;
+    },
     resetCamStats: function(){ cam.stats = { score: 0, ratio: 0, meanAbs: 0, frames: 0, peak: 0 }; },
     setSens: setSens,
     start: startGame, pause: pauseGame, resume: resumeGame, menu: goMenu, flyMore: flyMore,

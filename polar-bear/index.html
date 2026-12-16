@@ -248,10 +248,76 @@
   .clear-sub{ font-size: clamp(14px, 2.4vmin, 24px); font-weight:800; color:#d6f1ff; word-break:keep-all; }
   .clear-card .stats{ gap: clamp(10px, 2vmin, 26px); }
 
+  /* ---------- 1P / 2P mode toggle ---------- */
+  .mode-row{ display:flex; gap: clamp(7px, 1.5vmin, 16px); width:min(100%, 700px); }
+  .mode-btn{
+    flex:1 1 0; display:flex; align-items:center; justify-content:center; gap:.3em;
+    font-size: clamp(15px, 2.5vmin, 26px); font-weight:900; padding: .46em .5em; min-height: clamp(48px, 8.2vmin, 76px);
+    border-radius:999px; border:3px solid rgba(255,255,255,.8); cursor:pointer; touch-action:manipulation;
+    background: rgba(7,28,64,.74); color:#dcefff; box-shadow: 0 5px 0 rgba(0,0,0,.26);
+    transition: transform .07s, box-shadow .07s, background .15s, color .15s;
+  }
+  .mode-btn small{ font-size:.62em; font-weight:900; opacity:.92; }
+  .mode-btn[aria-pressed="true"]{ background: linear-gradient(180deg, #fff8c6 0%, #ffd74f 58%, #ffb52e 100%); color:#5a3600; border-color:#fff; }
+  .mode-btn:active{ transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.26); }
+
+  /* ---------- 2P HUD ---------- */
+  #hud2{
+    position:absolute; left:0; right:0; top:0; z-index:15; pointer-events:none;
+    padding: calc(env(safe-area-inset-top, 0px) + 6px) calc(env(safe-area-inset-right, 0px) + 8px) 0 calc(env(safe-area-inset-left, 0px) + 8px);
+    display:flex; flex-direction:column; gap:4px;
+  }
+  .h2row{ display:flex; justify-content:space-between; gap:6px; align-items:flex-start; }
+  .h2box{ flex:1 1 0; min-width:0; max-width:42%; display:flex; flex-direction:column; gap:2px;
+    background: rgba(6,24,58,.62); border:2px solid rgba(150,205,255,.72); border-radius:16px;
+    padding: .1em .5em .3em; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  .h2box.p2{ border-color: rgba(255,170,215,.78); align-items:flex-end; text-align:right; }
+  .h2head{ display:flex; align-items:center; gap:.3em; }
+  .h2box.p2 .h2head{ flex-direction:row-reverse; }
+  .h2name{ font-size: clamp(10px, 1.7vmin, 16px); font-weight:900; color:#bfe4ff; letter-spacing:.06em; }
+  .h2box.p2 .h2name{ color:#ffc6e6; }
+  .h2hearts{ display:flex; gap:1px; }
+  .h2hearts .heart{ width: clamp(13px, 2.4vmin, 24px); height: clamp(13px, 2.4vmin, 24px); }
+  .h2stats{ display:flex; gap:.5em; font-size: clamp(11px, 1.9vmin, 18px); font-weight:900; color:#eaf7ff; white-space:nowrap; }
+  .h2stats b{ color:#ffe066; font-variant-numeric: tabular-nums; }
+  .h2stats small{ font-size:.8em; color:#bfe4ff; }
+  .h2track{ display:block; width:100%; height:6px; border-radius:99px; background: rgba(3,14,34,.72); border:1px solid rgba(255,255,255,.3); overflow:hidden; }
+  .h2track i{ display:block; height:100%; width:0%; border-radius:99px; background: linear-gradient(90deg, #74dcff, #ffe066); }
+  .h2box.p2 .h2track i{ background: linear-gradient(90deg, #8ef0d0, #ff9ad5); }
+  .h2foot{ display:flex; align-items:center; justify-content:center; gap: clamp(6px, 1.4vmin, 14px); }
+  .h2foot .hud-btns{ pointer-events:auto; }
+  .h2time{ font-size: clamp(12px, 2.05vmin, 20px); font-weight:900; color:#fff; background: rgba(6,24,58,.66);
+    border:1px solid rgba(160,215,255,.32); border-radius:999px; padding:.04em .7em .1em; white-space:nowrap; }
+  .h2time.warn{ color:#ffb3b3; animation: warnPulse .5s ease-in-out infinite; }
+
+  /* ---------- PIP split (2P) ---------- */
+  .pip-split{ position:absolute; inset:0; pointer-events:none; display:none; }
+  #pip.two .pip-split{ display:block; }
+  .pip-split::before{ content:""; position:absolute; left:50%; top:0; bottom:0; border-left:2px dashed rgba(255,255,255,.9); }
+  .pip-split .tags{ position:absolute; left:0; right:0; bottom:2px; display:flex; justify-content:space-between; padding:0 3px; }
+  .pip-split .tags span{ font-size: clamp(7px, 1.2vmin, 11px); font-weight:900; border-radius:99px; padding:1px 5px; background: rgba(6,24,58,.82); border:1px solid rgba(255,255,255,.55); }
+  .pip-split .tags .t1{ color:#bfe4ff; }
+  .pip-split .tags .t2{ color:#ffc6e6; }
+
+  /* ---------- 2P result columns ---------- */
+  .twocol{ display:flex; gap: clamp(8px, 1.6vmin, 16px); width:100%; }
+  .pcol{ flex:1 1 0; display:flex; flex-direction:column; gap:3px; padding: clamp(6px, 1.2vmin, 14px) 8px;
+    border-radius:18px; border:2px solid rgba(150,205,255,.55); background: rgba(6,24,58,.5); }
+  .pcol.p2{ border-color: rgba(255,170,215,.65); }
+  .pcol .pname{ font-size: clamp(13px, 2.2vmin, 22px); font-weight:900; color:#bfe4ff; text-align:center; }
+  .pcol.p2 .pname{ color:#ffc6e6; }
+  .pcol .row{ display:flex; justify-content:space-between; gap:8px; width:100%; font-size: clamp(11px, 1.9vmin, 18px); font-weight:800; color:#d6f1ff; }
+  .pcol .row b{ color:#ffe066; font-variant-numeric: tabular-nums; }
+
   @media (hover:hover){
     .diff-btn:hover{ filter: brightness(1.05); }
     .big-btn:hover{ filter: brightness(1.08); }
     .icon-btn:hover{ background: rgba(20,50,104,.82); }
+  }
+  @media (max-height: 560px){
+    #menu .menu-inner{ padding-top: 32px; }
+    .mode-btn{ min-height: 40px; font-size: clamp(12px, 2.4vmin, 20px); padding: .26em .5em; }
+    .howto{ font-size: clamp(9.5px, 1.55vmin, 13px); line-height: 1.3; padding: 4px 10px; }
   }
   @media (max-height: 520px) and (orientation: landscape){
     .menu-inner{ gap: 6px; }
@@ -292,6 +358,30 @@
     </div>
   </div>
 
+  <!-- ===== 2P HUD ===== -->
+  <div id="hud2" class="hidden">
+    <div class="h2row">
+      <div class="h2box p1">
+        <div class="h2head"><span class="h2name">1P</span><span class="h2hearts" id="hearts1"></span></div>
+        <div class="h2stats"><span>🐟 <b id="fish1">0</b><small>/<span id="goal1">20</span></small></span><span>✨ <b id="score1">0</b></span></div>
+        <div class="h2track"><i id="prog1"></i></div>
+      </div>
+      <div class="h2box p2">
+        <div class="h2head"><span class="h2name">2P</span><span class="h2hearts" id="hearts2"></span></div>
+        <div class="h2stats"><span>🐟 <b id="fish2">0</b><small>/<span id="goal2">20</span></small></span><span>✨ <b id="score2">0</b></span></div>
+        <div class="h2track"><i id="prog2"></i></div>
+      </div>
+    </div>
+    <div class="h2foot">
+      <span class="h2time" id="time2">남은 시간 60초</span>
+      <div class="hud-btns">
+        <button type="button" id="btnMute2" class="icon-btn" aria-label="소리 끄기">🔊</button>
+        <button type="button" id="btnPause2" class="icon-btn" aria-label="일시정지">⏸</button>
+        <a id="btnHomeH2" class="icon-btn" href="../" aria-label="게임 홈으로">🏠</a>
+      </div>
+    </div>
+  </div>
+
   <!-- ===== camera PIP ===== -->
   <div id="pip" class="hidden off">
     <div class="pip-frame">
@@ -302,6 +392,7 @@
         <span class="pa l" id="pipL">◀</span>
         <span class="pa r" id="pipR">▶</span>
       </div>
+      <div class="pip-split" aria-hidden="true"><div class="tags"><span class="t1">1P</span><span class="t2">2P</span></div></div>
     </div>
     <div class="pip-meter"><i id="pipMeter"></i></div>
     <div class="pip-msg" id="pipMsg">카메라 준비 중…</div>
@@ -314,6 +405,10 @@
   <div id="menu" class="overlay">
     <a class="home-pill" href="../">🏠 게임 모음</a>
     <div class="menu-inner">
+      <div class="mode-row" role="group" aria-label="인원 고르기">
+        <button type="button" class="mode-btn" data-mode="1p" aria-pressed="false"><span aria-hidden="true">👤</span><span>1인용</span></button>
+        <button type="button" class="mode-btn" data-mode="2p" aria-pressed="true"><span aria-hidden="true">👯</span><span>2인용</span><small>둘이 같이!</small></button>
+      </div>
       <div class="title-row">
         <svg class="logo-bear" viewBox="0 0 64 64" aria-hidden="true">
           <ellipse cx="16" cy="17" rx="7" ry="7" fill="#ffffff"/><ellipse cx="48" cy="17" rx="7" ry="7" fill="#ffffff"/>
@@ -366,6 +461,7 @@
       <div class="howto">
         <div><b>카메라로 놀기</b> 좌우로 몸을 움직이면 북극곰이 빙판 위를 따라와요 · 점프 없음!</div>
         <div><b>터치·키보드로 놀기</b> 화면 왼쪽/오른쪽 누르기 · 마우스로 누르거나 드래그 · 방향키 ← → / A D</div>
+        <div><b>2인용</b> 왼쪽 반은 1P(북극곰) · 오른쪽 반은 2P(아기 펭귄) · 터치는 자기 반쪽 왼편/오른편 누르기 · 키보드는 1P A D, 2P ← →</div>
         <div>🐟 노란·파란 물고기 +100~150점 · 황금 연어 +300점 · 얼음에 맞으면 하트 -1!</div>
         <div class="privacy">🔒 카메라 영상은 이 기기 안에서만 쓰고 어디에도 보내지 않아요.</div>
       </div>
@@ -413,11 +509,27 @@
     <div class="card clear-card">
       <div class="clear-ribbon">🎉 참 잘했어요! 🎉</div>
       <div class="clear-sub" id="clearSub">물고기를 모두 받았어요!</div>
-      <div class="stats">
+      <div class="stats" id="clStats1">
         <div class="stat"><span>받은 물고기</span><b id="clFish">0마리</b></div>
         <div class="stat"><span>물고기 점수</span><b id="clFishScore">0</b></div>
         <div class="stat"><span>하트 보너스</span><b id="clHeartBonus">+0</b></div>
         <div class="stat total"><span>총점</span><b id="clTotal">0</b></div>
+      </div>
+      <div class="twocol hidden" id="clStats2">
+        <div class="pcol p1">
+          <div class="pname">1P 🐻‍❄️</div>
+          <div class="row"><span>받은 물고기</span><b id="c2fish1">0마리</b></div>
+          <div class="row"><span>점수</span><b id="c2score1">0</b></div>
+          <div class="row"><span>하트 보너스</span><b id="c2bonus1">+0</b></div>
+          <div class="row"><span>합계</span><b id="c2total1">0</b></div>
+        </div>
+        <div class="pcol p2">
+          <div class="pname">2P 🐧</div>
+          <div class="row"><span>받은 물고기</span><b id="c2fish2">0마리</b></div>
+          <div class="row"><span>점수</span><b id="c2score2">0</b></div>
+          <div class="row"><span>하트 보너스</span><b id="c2bonus2">+0</b></div>
+          <div class="row"><span>합계</span><b id="c2total2">0</b></div>
+        </div>
       </div>
       <div class="btn-col">
         <button type="button" id="btnAgain" class="big-btn primary">🐻 한 번 더!</button>
@@ -492,6 +604,7 @@
   var btnMuteEl = $('btnMute'), btnPauseEl = $('btnPause');
   var overFishEl = $('overFish'), overScoreEl = $('overScore');
   var clearSubEl = $('clearSub'), clFishEl = $('clFish'), clFishScoreEl = $('clFishScore'), clHeartBonusEl = $('clHeartBonus'), clTotalEl = $('clTotal');
+  var hud2El = $('hud2');
 
   /* ============================================================
      constants / difficulty
@@ -643,6 +756,23 @@
   var keys = { left: false, right: false };
   var touch = { left: false, right: false };
   var pointers = new Map();
+
+  /* ============================================================
+     mode (1인용 / 2인용) + 2P player state
+  ============================================================ */
+  var MODE = '2p';                       // 기본은 2인용
+  function is2P(){ return MODE === '2p'; }
+
+  function newP2(i){
+    return {
+      i: i, fish: 0, score: 0, hearts: 5, maxHearts: 5,
+      x: 0.5, targetX: 0.5, shiver: 0, invuln: 0, cheer: 0, spawnT: 0.4,
+      cx: 0.5, ratio: 0
+    };
+  }
+  var P2 = [newP2(0), newP2(1)];
+  var keys2 = [{ left: false, right: false }, { left: false, right: false }];
+  var touch2 = [{ l: false, r: false }, { l: false, r: false }];
   var wakeLock = null;
   var lastProg = -1, lastSec = -1, lastFish = -1, lastTickSec = 99;
 
@@ -720,11 +850,11 @@
 
     L.horizonY = VH * 0.54;
     L.floorY = VH * 0.865;
-    L.bearH = Math.min(VH * 0.215, VW * 0.205);
+    L.bearH = Math.min(VH * 0.215, VW * 0.205) * (is2P() ? 0.80 : 1);
     L.catchY = L.floorY - L.bearH * 0.60;
     L.catchHalf = L.bearH * 0.56;
     L.catchN = L.catchY / VH;
-    L.fishR = clamp(VW * 0.045, 30, 56);
+    L.fishR = clamp(VW * 0.045, 30, 56) * (is2P() ? 0.82 : 1);
     L.iceR = L.fishR * 1.06;
     L.unit = clamp(VW / 1000, 0.8, 1.15);
 
@@ -890,7 +1020,10 @@
     var pixT = 44 - sens * 3.2;
     var dz = 0.10 - sens * 0.006;
     var rowL = Math.round(h * 0.22);
+    var hw = w >> 1;
+    var two = is2P();
     var total = 0, lWt = 0, lWx = 0, lCnt = 0, cnt = 0;
+    var hWt = [0, 0], hWx = [0, 0], hCnt = [0, 0];
     for (var y = rowL; y < h; y++){
       var base = y * w;
       for (var x = 0; x < w; x++){
@@ -899,6 +1032,12 @@
         if (df > pixT){
           total += df; cnt++;
           lWt += df; lWx += (x + 0.5) * df; lCnt++;
+          if (two){
+            var sxN = 1 - (x + 0.5) / w;                    // 거울 반전된 화면 위치 (0..1)
+            var hi = sxN < 0.5 ? 0 : 1;                     // 화면 왼반 = 1P
+            var lo = hi === 0 ? sxN * 2 : (sxN - 0.5) * 2;  // 그 반쪽 안에서의 위치 (0..1)
+            hWt[hi] += df; hWx[hi] += lo * df; hCnt[hi]++;
+          }
         }
       }
     }
@@ -910,6 +1049,23 @@
     var cx = 1 - cxRaw; // mirrored preview: child's right = screen right
     cam.stats.ratio = ratio; cam.stats.cx = cx; cam.stats.frames++;
     pipMeterEl.style.width = Math.min(100, Math.round(ratio * 700)) + '%';
+
+    if (two){
+      // 반쪽별 움직임 무게중심 → 각자 좌우 목표
+      var halfArea = Math.max(1, hw * (h - rowL));
+      for (var hi2 = 0; hi2 < 2; hi2++){
+        var pl = P2[hi2];
+        var cxH = hWt[hi2] > 0 ? hWx[hi2] / hWt[hi2] : 0.5;
+        var ratioH = hCnt[hi2] / halfArea;
+        pl.cx = cxH; pl.ratio = ratioH;
+        if (ratioH > 0.010 && hCnt[hi2] > 12 && Math.abs(cxH - 0.5) > dz){
+          var tgt = clamp(0.5 + (cxH - 0.5) * (1.35 + sens * 0.105), 0.06, 0.94);
+          if (S.state === 'playing') pl.targetX = tgt;
+          if (cxH < 0.5) cam.flash.l = nowSec + 0.16; else cam.flash.r = nowSec + 0.16;
+        }
+      }
+      return;
+    }
 
     // --- left / right tracking by motion centroid ---
     if (lRatio > 0.012 && lCnt > 20 && Math.abs(cx - 0.5) > dz){
@@ -1032,19 +1188,33 @@
     S.spawnT = 0.35; S.endT = 0; S.endReason = ''; S.pendingOver = 0; S.bonus = 0; S.finalTotal = 0;
     S.autoSpawn = true;
     keys.left = false; keys.right = false; pointers.clear(); touch.left = false; touch.right = false;
+    P2[0] = newP2(0); P2[1] = newP2(1);
+    P2[0].maxHearts = cfg.hearts; P2[0].hearts = cfg.hearts;
+    P2[1].maxHearts = cfg.hearts; P2[1].hearts = cfg.hearts;
+    P2[0].spawnT = 0.35; P2[1].spawnT = 0.35;
+    keys2[0].left = keys2[0].right = keys2[1].left = keys2[1].right = false;
+    touch2[0].l = touch2[0].r = touch2[1].l = touch2[1].r = false;
+    hud2c.fish = [-1, -1]; hud2c.score = [-1, -1]; hud2c.goal = -1; hud2c.sec = -1;
     lastProg = -1; lastSec = -1; lastFish = -1; lastTickSec = 99;
     hideOverlays();
-    hudEl.classList.remove('hidden');
+    hudEl.classList.toggle('hidden', is2P());
+    if (hud2El) hud2El.classList.toggle('hidden', !is2P());
     pipEl.classList.remove('hidden');
+    pipEl.classList.toggle('two', is2P());
     pipMeterEl.style.width = '0%';
-    renderHearts(); updateScoreHud(); updateHud(true);
+    if (is2P()){ renderHearts2(); updateHud2(true); }
+    else { renderHearts(); updateScoreHud(); updateHud(true); }
     requestWake();
     if (cam.on){
       startCamera();
-      showCoach('좌우로 몸을 움직이면 북극곰이 따라와요! 🐟 물고기를 받고 얼음은 피해요!', 4200);
+      showCoach(is2P()
+        ? '왼쪽 반은 1P(북극곰) · 오른쪽 반은 2P(아기 펭귄)! 각자 자기 반쪽에서 몸을 좌우로 움직여요!'
+        : '좌우로 몸을 움직이면 북극곰이 따라와요! 🐟 물고기를 받고 얼음은 피해요!', is2P() ? 5200 : 4200);
     } else {
       stopCamera(); setPipOff('카메라 꺼짐 · 터치로 놀기');
-      showCoach('화면 왼쪽·오른쪽을 누르면 북극곰이 움직여요! (방향키 ← → / A D도 돼요)', 4600);
+      showCoach(is2P()
+        ? '자기 반쪽의 왠편·오른편을 누르면 자기 친구가 움직여요! (1P는 A D, 2P는 ← →)'
+        : '화면 왼쪽·오른쪽을 누르면 북극곰이 움직여요! (방향키 ← → / A D도 돼요)', 4600);
     }
     sfx.start();
   }
@@ -1056,7 +1226,11 @@
     S.state = 'menu'; S.cfg = null; S.overlay = 'menu';
     S.objects.length = 0; S.floaters.length = 0;
     S.shiver = 0; S.cheer = 0; S.bearX = 0.5; S.targetX = 0.5; S.hitFlash = 0;
-    hudEl.classList.add('hidden'); pipEl.classList.add('hidden');
+    keys2[0].left = keys2[0].right = keys2[1].left = keys2[1].right = false;
+    touch2[0].l = touch2[0].r = touch2[1].l = touch2[1].r = false;
+    hudEl.classList.add('hidden');
+    if (hud2El) hud2El.classList.add('hidden');
+    pipEl.classList.add('hidden');
     hideCoach();
     showOverlay('menu');
     updateMuteUI();
@@ -1067,6 +1241,8 @@
     if (S.state !== 'playing') return;
     S.state = 'paused';
     keys.left = false; keys.right = false; pointers.clear(); touch.left = false; touch.right = false;
+    keys2[0].left = keys2[0].right = keys2[1].left = keys2[1].right = false;
+    touch2[0].l = touch2[0].r = touch2[1].l = touch2[1].r = false;
     releaseWake();
     syncSensUI();
     showOverlay('pause');
@@ -1101,13 +1277,30 @@
     S.finalTotal = S.score + S.bonus;
     stopCamera(); releaseWake(); hideCoach();
     pipEl.classList.add('hidden');
-    clearSubEl.textContent = reason === 'goal'
-      ? '물고기 ' + S.cfg.goal + '마리를 모두 받았어요! 정말 멋져요! 🐟'
-      : '60초 동안 맛있는 물고기를 참 잘 받았어요!';
-    clFishEl.textContent = S.fish + '마리';
-    clFishScoreEl.textContent = String(S.score);
-    clHeartBonusEl.textContent = '+' + S.bonus;
-    clTotalEl.textContent = String(S.finalTotal);
+    if (is2P()){
+      $('clStats1').classList.add('hidden');
+      $('clStats2').classList.remove('hidden');
+      clearSubEl.textContent = reason === 'goal'
+        ? '물고기를 모두 받았어요! 둘 다 정말 멋져요! 🐟'
+        : '60초 동안 둘 다 맛있는 물고기를 참 잘 받았어요!';
+      for (var i = 0; i < 2; i++){
+        var n = i + 1, pl = P2[i], bonus = pl.hearts * 50;
+        $('c2fish' + n).textContent = pl.fish + '마리';
+        $('c2score' + n).textContent = String(pl.score);
+        $('c2bonus' + n).textContent = '+' + bonus;
+        $('c2total' + n).textContent = String(pl.score + bonus);
+      }
+    } else {
+      $('clStats1').classList.remove('hidden');
+      $('clStats2').classList.add('hidden');
+      clearSubEl.textContent = reason === 'goal'
+        ? '물고기 ' + S.cfg.goal + '마리를 모두 받았어요! 정말 멋져요! 🐟'
+        : '60초 동안 맛있는 물고기를 참 잘 받았어요!';
+      clFishEl.textContent = S.fish + '마리';
+      clFishScoreEl.textContent = String(S.score);
+      clHeartBonusEl.textContent = '+' + S.bonus;
+      clTotalEl.textContent = String(S.finalTotal);
+    }
     S.overlay = 'clear';
     showOverlay('clear');
     confettiBurst(110);
@@ -1132,6 +1325,11 @@
   function updateMuteUI(){
     btnMuteEl.textContent = AudioSys.muted ? '🔇' : '🔊';
     btnMuteEl.setAttribute('aria-label', AudioSys.muted ? '소리 켜기' : '소리 끄기');
+    var m2 = $('btnMute2');
+    if (m2){
+      m2.textContent = AudioSys.muted ? '🔇' : '🔊';
+      m2.setAttribute('aria-label', AudioSys.muted ? '소리 켜기' : '소리 끄기');
+    }
   }
   function toggleMute(){
     AudioSys.init();
@@ -1205,7 +1403,177 @@
     if (S.hearts <= 0) S.pendingOver = 0.8;
   }
 
+  /* ============================================================
+     2P: HUD helpers
+  ============================================================ */
+  function renderHearts2(){
+    for (var i = 0; i < 2; i++){
+      var el = $('hearts' + (i + 1));
+      if (!el) continue;
+      var arr = [];
+      for (var k = 0; k < P2[i].maxHearts; k++){
+        arr.push('<svg class="heart' + (k < P2[i].hearts ? '' : ' lost') + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + HEART_PATH + '"/></svg>');
+      }
+      el.innerHTML = arr.join('');
+    }
+  }
+  var hud2c = { fish: [-1, -1], score: [-1, -1], goal: -1, sec: -1 };
+  function updateHud2(force){
+    var goal = S.cfg ? S.cfg.goal : 20;
+    for (var i = 0; i < 2; i++){
+      var n = i + 1, pl = P2[i];
+      if (force || pl.fish !== hud2c.fish[i]){
+        hud2c.fish[i] = pl.fish;
+        $('fish' + n).textContent = String(pl.fish);
+        $('prog' + n).style.width = (clamp(pl.fish / goal, 0, 1) * 100).toFixed(1) + '%';
+      }
+      if (force || pl.score !== hud2c.score[i]){
+        hud2c.score[i] = pl.score;
+        $('score' + n).textContent = String(pl.score);
+      }
+      if (force || goal !== hud2c.goal) $('goal' + n).textContent = String(goal);
+    }
+    hud2c.goal = goal;
+    var sec = Math.max(0, Math.ceil(S.timeLeft));
+    if (force || sec !== hud2c.sec){
+      hud2c.sec = sec;
+      var tEl = $('time2');
+      if (tEl){
+        tEl.textContent = '남은 시간 ' + sec + '초';
+        tEl.classList.toggle('warn', sec <= 10 && S.state === 'playing');
+      }
+    }
+  }
+
+  /* ============================================================
+     2P: gameplay
+  ============================================================ */
+  function objX(o){
+    return is2P() ? (((o.p || 0) * 0.5) + o.x * 0.5) * VW : o.x * VW;
+  }
+  function critX(i){
+    return is2P() ? ((i * 0.5) + P2[i].x * 0.5) * VW : S.bearX * VW;
+  }
+
+  function spawnRandom2(pi){
+    var cfg = S.cfg;
+    var r = Math.random(), type;
+    if (r < cfg.ice) type = 'ice';
+    else if (r < cfg.ice + cfg.salmon) type = 'salmon';
+    else if (r < cfg.ice + cfg.salmon + cfg.blue) type = 'blue';
+    else type = 'yellow';
+    var o = spawnObject(type, rand(0.085, 0.915), -0.075);
+    o.p = pi;
+    return o;
+  }
+
+  function catchFish2(pi, o){
+    var pl = P2[pi];
+    var pts = VALUE[o.type] || 100;
+    pl.score += pts; pl.fish++; pl.cheer = 0.3;
+    var cx = objX(o), cy = L.catchY - L.bearH * 0.05;
+    var col = FISH_COLOR[o.type] || '#ffe066';
+    addFloater(cx, cy - L.bearH * 0.22, '+' + pts, col);
+    var nn = o.type === 'salmon' ? 20 : 9;
+    for (var i = 0; i < nn; i++){
+      var a = rand(-Math.PI * 0.95, -Math.PI * 0.05), sp = rand(90, 320) * L.unit;
+      addParticle({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, grav: 520 * L.unit,
+        life: rand(0.4, 0.8), color: (i % 3 === 0 ? '#ffffff' : col), size: rand(3, 7) * L.unit,
+        shape: (i % 4 === 0 ? 'star' : 'circle'), rot: rand(0, TAU), vr: rand(-6, 6) });
+    }
+    if (o.type === 'salmon'){
+      addFloater(cx, cy - L.bearH * 0.42, '황금 연어!', '#ffd23e', 1.15, 1.05);
+      S.shake = Math.max(S.shake, 0.18);
+    }
+    sfx.catchFish(o.type);
+    updateHud2();
+    if (pl.fish >= S.cfg.goal) startEnd('goal', 0.85);
+  }
+
+  function iceHit2(pi, o){
+    var pl = P2[pi];
+    var cx = objX(o), cy = L.catchY;
+    for (var i = 0; i < 14; i++){
+      var a = rand(-Math.PI, 0), sp = rand(120, 380) * L.unit;
+      addParticle({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, grav: 720 * L.unit,
+        life: rand(0.4, 0.75), color: (i % 2 ? '#dff4ff' : '#8fd0f5'), size: rand(4, 8) * L.unit,
+        shape: (i % 3 === 0 ? 'star' : 'circle'), rot: rand(0, TAU), vr: rand(-8, 8) });
+    }
+    if (pl.invuln > 0){ sfx.iceSoft(); return; }
+    pl.hearts = Math.max(0, pl.hearts - 1);
+    pl.invuln = 1.3; pl.shiver = 1.15; S.hitFlash = 0.5; S.shake = 0.4; pl.cheer = 0;
+    addFloater(critX(pi), L.catchY - L.bearH * 0.92, '앗 차가워!', '#bfe9ff', 1.3, 1.15);
+    renderHearts2();
+    sfx.ice();
+  }
+
+  function updateGame2P(dt){
+    var cfg = S.cfg;
+    S.elapsed += dt;
+
+    if (S.endT > 0){
+      S.endT -= dt;
+      if (S.endT <= 0){ finishGame(S.endReason); return; }
+    }
+
+    var i;
+    for (i = 0; i < 2; i++){
+      var pl = P2[i];
+      if (pl.invuln > 0) pl.invuln = Math.max(0, pl.invuln - dt);
+      if (pl.shiver > 0) pl.shiver = Math.max(0, pl.shiver - dt);
+      if (pl.cheer > 0) pl.cheer = Math.max(0, pl.cheer - dt);
+    }
+    if (S.shake > 0) S.shake = Math.max(0, S.shake - 1.8 * dt);
+    if (S.hitFlash > 0) S.hitFlash = Math.max(0, S.hitFlash - 1.4 * dt);
+
+    if (!(S.endT > 0)){
+      S.timeLeft -= dt;
+      if (S.timeLeft <= 0){
+        S.timeLeft = 0;
+        startEnd('time', 0.45);
+      } else if (S.timeLeft <= 5.001){
+        var sec = Math.ceil(S.timeLeft);
+        if (sec !== lastTickSec){ lastTickSec = sec; sfx.tick(); }
+      }
+      for (i = 0; i < 2; i++){
+        var p = P2[i];
+        var dir = (keys2[i].right || touch2[i].r ? 1 : 0) - (keys2[i].left || touch2[i].l ? 1 : 0);
+        if (dir !== 0) p.targetX = clamp(p.targetX + dir * cfg.moveSpeed * dt, 0.065, 0.935);
+        var d = p.targetX - p.x, maxStep = 3.4 * dt;
+        p.x = clamp(p.x + clamp(d, -maxStep, maxStep), 0.055, 0.945);
+        p.spawnT -= dt;
+        if (p.spawnT <= 0 && S.autoSpawn){ spawnRandom2(i); p.spawnT = rand(cfg.gap[0], cfg.gap[1]); }
+      }
+    }
+
+    var objs = S.objects, halfPx = VW * 0.5;
+    for (var k = objs.length - 1; k >= 0; k--){
+      var o = objs[k];
+      if (o.dead){ objs.splice(k, 1); continue; }
+      o.py = o.y;
+      o.y += o.vy * dt;
+      o.rot += o.vr * dt;
+      var pi = o.p || 0, plr = P2[pi];
+      if (!o.resolved && !o.passed && o.py < L.catchN && o.y >= L.catchN){
+        if (Math.abs(o.x - plr.x) * halfPx <= L.catchHalf + o.r * 0.12){
+          o.resolved = true; o.dead = true;
+          if (o.type === 'ice') iceHit2(pi, o); else catchFish2(pi, o);
+          if (S.state !== 'playing') return;
+        } else {
+          o.passed = true;
+        }
+      }
+      if (!o.dead && o.y * VH > L.floorY + o.r * 0.5){
+        o.dead = true;
+        puffAt(objX(o), L.floorY + 4, o.type === 'ice' ? '#dff4ff' : '#ffffff');
+        if (o.type !== 'ice') sfx.miss();
+      }
+    }
+    updateHud2();
+  }
+
   function updateGame(dt){
+    if (is2P()){ updateGame2P(dt); return; }
     var cfg = S.cfg;
     S.elapsed += dt;
 
@@ -1470,7 +1838,7 @@
     var objs = S.objects;
     for (var i = 0; i < objs.length; i++){
       var o = objs[i];
-      var x = o.x * VW, y = o.y * VH;
+      var x = objX(o), y = o.y * VH;
       if (y < -o.r * 2.2 || y > VH + o.r) continue;
       if (o.type === 'ice') drawIce(x, y, o.r, o.rot, t);
       else drawFish(x, y, o.r, o.type, o.rot + Math.sin(t * 2.4 + o.seed) * 0.12, t);
@@ -1480,20 +1848,8 @@
   /* ============================================================
      drawing: polar bear + basket
   ============================================================ */
-  function drawBear(t){
-    if (S.state === 'menu') return;
-    var h = L.bearH, fy = L.floorY;
-    var bx = S.bearX * VW;
-    var sh = S.shiver > 0;
-    var jx = sh ? Math.sin(t * 62) * h * 0.022 : 0;
-    var jr = sh ? Math.sin(t * 50) * 0.035 : Math.sin(t * 1.6) * 0.012;
-    ctx.save();
-    ctx.translate(bx + jx, fy);
-    // shadow
-    ctx.fillStyle = 'rgba(37,84,140,.20)';
-    ellipsePath(ctx, 0, 1, h * 0.52, h * 0.085); ctx.fill();
-    ctx.rotate(jr);
-
+  /* 북극곰 몸통 (1P) */
+  function drawBearBody(t, h, sh, cheerV){
     ctx.fillStyle = '#f8fcff';
     ctx.strokeStyle = '#b9d6ef';
     ctx.lineWidth = Math.max(2, h * 0.014);
@@ -1529,7 +1885,7 @@
         var ex = s * h * 0.105, ey = hy - h * 0.035, e = h * 0.035;
         ctx.beginPath(); ctx.moveTo(ex - e, ey - e); ctx.lineTo(ex + e, ey + e); ctx.moveTo(ex + e, ey - e); ctx.lineTo(ex - e, ey + e); ctx.stroke();
       }
-    } else if (S.cheer > 0){
+    } else if (cheerV > 0){
       ctx.strokeStyle = '#243753'; ctx.lineWidth = Math.max(3, h * 0.022); ctx.lineCap = 'round';
       for (var s2 = -1; s2 <= 1; s2 += 2){
         ctx.beginPath(); ctx.arc(s2 * h * 0.105, hy - h * 0.03, h * 0.036, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke();
@@ -1555,7 +1911,7 @@
       ctx.quadraticCurveTo(-h * 0.025, hy + h * 0.085, 0, hy + h * 0.10);
       ctx.quadraticCurveTo(h * 0.025, hy + h * 0.115, h * 0.05, hy + h * 0.10);
       ctx.stroke();
-    } else if (S.cheer > 0){
+    } else if (cheerV > 0){
       ctx.fillStyle = '#e0536f';
       ctx.beginPath(); ctx.ellipse(0, hy + h * 0.105, h * 0.055, h * 0.05, 0, 0, Math.PI); ctx.fill();
       ctx.stroke();
@@ -1566,6 +1922,94 @@
       ctx.quadraticCurveTo(h * 0.024, hy + h * 0.125, h * 0.048, hy + h * 0.095);
       ctx.stroke();
     }
+  }
+
+  /* 아기 펭귄 몸통 (2P) */
+  function drawPenguinBody(t, h, sh, cheerV){
+    var line = Math.max(2, h * 0.014);
+    // 발
+    ctx.fillStyle = '#ffb03a'; ctx.strokeStyle = '#d9821c'; ctx.lineWidth = line;
+    ellipsePath(ctx, -h * 0.15, -h * 0.03, h * 0.12, h * 0.055); ctx.fill(); ctx.stroke();
+    ellipsePath(ctx, h * 0.15, -h * 0.03, h * 0.12, h * 0.055); ctx.fill(); ctx.stroke();
+    // 몸통 (남색)
+    var pg = ctx.createLinearGradient(0, -h * 0.72, 0, -h * 0.05);
+    pg.addColorStop(0, '#44597f'); pg.addColorStop(0.6, '#2b3a57'); pg.addColorStop(1, '#1d2942');
+    ctx.fillStyle = pg; ctx.strokeStyle = '#16203a';
+    ellipsePath(ctx, 0, -h * 0.33, h * 0.29, h * 0.33); ctx.fill(); ctx.stroke();
+    // 배 (흰색)
+    ctx.fillStyle = '#fdfeff';
+    ellipsePath(ctx, 0, -h * 0.30, h * 0.185, h * 0.255); ctx.fill();
+    // 날개
+    ctx.fillStyle = '#26344f';
+    ellipsePath(ctx, -h * 0.295, -h * 0.38, h * 0.065, h * 0.17, 0.22); ctx.fill();
+    ellipsePath(ctx, h * 0.295, -h * 0.38, h * 0.065, h * 0.17, -0.22); ctx.fill();
+    // 머리
+    var hy = -h * 0.755 + Math.sin(t * 2) * h * 0.006;
+    ctx.fillStyle = '#2b3a57'; ctx.strokeStyle = '#16203a'; ctx.lineWidth = line;
+    ellipsePath(ctx, 0, hy, h * 0.235, h * 0.222); ctx.fill(); ctx.stroke();
+    // 얼굴 흰 패치
+    ctx.fillStyle = '#ffffff';
+    ellipsePath(ctx, 0, hy + h * 0.03, h * 0.165, h * 0.15); ctx.fill();
+    ellipsePath(ctx, -h * 0.072, hy - h * 0.035, h * 0.07, h * 0.082); ctx.fill();
+    ellipsePath(ctx, h * 0.072, hy - h * 0.035, h * 0.07, h * 0.082); ctx.fill();
+    // 볼
+    ctx.fillStyle = 'rgba(255,150,170,.6)';
+    ellipsePath(ctx, -h * 0.145, hy + h * 0.055, h * 0.04, h * 0.028); ctx.fill();
+    ellipsePath(ctx, h * 0.145, hy + h * 0.055, h * 0.04, h * 0.028); ctx.fill();
+    // 눈
+    if (sh){
+      ctx.strokeStyle = '#243753'; ctx.lineWidth = Math.max(3, h * 0.022); ctx.lineCap = 'round';
+      for (var s = -1; s <= 1; s += 2){
+        var ex = s * h * 0.10, ey = hy - h * 0.045, e = h * 0.033;
+        ctx.beginPath(); ctx.moveTo(ex - e, ey - e); ctx.lineTo(ex + e, ey + e); ctx.moveTo(ex + e, ey - e); ctx.lineTo(ex - e, ey + e); ctx.stroke();
+      }
+    } else if (cheerV > 0){
+      ctx.strokeStyle = '#243753'; ctx.lineWidth = Math.max(3, h * 0.022); ctx.lineCap = 'round';
+      for (var s2 = -1; s2 <= 1; s2 += 2){
+        ctx.beginPath(); ctx.arc(s2 * h * 0.10, hy - h * 0.04, h * 0.034, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke();
+      }
+    } else {
+      ctx.fillStyle = '#222f47';
+      circlePath(ctx, -h * 0.10, hy - h * 0.045, h * 0.034); ctx.fill();
+      circlePath(ctx, h * 0.10, hy - h * 0.045, h * 0.034); ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      circlePath(ctx, -h * 0.088, hy - h * 0.057, h * 0.012); ctx.fill();
+      circlePath(ctx, h * 0.112, hy - h * 0.057, h * 0.012); ctx.fill();
+    }
+    // 부리
+    ctx.fillStyle = '#ffb03a'; ctx.strokeStyle = '#d9821c'; ctx.lineWidth = Math.max(1.5, h * 0.012);
+    ctx.beginPath();
+    ctx.moveTo(-h * 0.058, hy + h * 0.038);
+    ctx.quadraticCurveTo(0, hy + h * 0.115, h * 0.058, hy + h * 0.038);
+    ctx.quadraticCurveTo(0, hy + h * 0.068, -h * 0.058, hy + h * 0.038);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+  }
+
+  /* 바구니(받는 곳) + 그림자: 두 친구 모두 같은 바구니를 씀 */
+  function drawCritter(t, i){
+    if (S.state === 'menu') return;
+    var two = is2P();
+    var pl = two ? P2[i] : null;
+    var h = L.bearH, fy = L.floorY;
+    var bx = two ? (i * 0.5 + pl.x * 0.5) * VW : S.bearX * VW;
+    var sh = (two ? pl.shiver : S.shiver) > 0;
+    var cheerV = two ? pl.cheer : S.cheer;
+    var isPeng = two && i === 1;
+
+    ctx.save();
+    ctx.translate(bx, fy);
+    // shadow
+    ctx.fillStyle = 'rgba(37,84,140,.20)';
+    ellipsePath(ctx, 0, 1, h * 0.52, h * 0.085); ctx.fill();
+    ctx.restore();
+
+    var jx = sh ? Math.sin(t * 62) * h * 0.022 : 0;
+    var jr = sh ? Math.sin(t * 50) * 0.035 : Math.sin(t * 1.6) * 0.012;
+    ctx.save();
+    ctx.translate(bx + jx, fy);
+    ctx.rotate(jr);
+    if (isPeng) drawPenguinBody(t, h, sh, cheerV);
+    else drawBearBody(t, h, sh, cheerV);
 
     // ---- big basket (catch zone) ----
     var topY = -h * 0.60;
@@ -1595,8 +2039,13 @@
     ctx.fillStyle = '#ffd996';
     rr(ctx, -hwT - h * 0.02, topY - h * 0.035, hwT * 2 + h * 0.04, h * 0.085, h * 0.04); ctx.fill();
     ctx.strokeStyle = '#a86a28'; ctx.lineWidth = Math.max(2, h * 0.016); ctx.stroke();
-    // paws resting on the rim
-    ctx.fillStyle = '#f8fcff'; ctx.strokeStyle = '#b9d6ef'; ctx.lineWidth = Math.max(2, h * 0.014);
+    // paws / flippers resting on the rim
+    if (isPeng){
+      ctx.fillStyle = '#26344f'; ctx.strokeStyle = '#16203a';
+    } else {
+      ctx.fillStyle = '#f8fcff'; ctx.strokeStyle = '#b9d6ef';
+    }
+    ctx.lineWidth = Math.max(2, h * 0.014);
     ellipsePath(ctx, -hwT * 0.86, topY + h * 0.012, h * 0.075, h * 0.055); ctx.fill(); ctx.stroke();
     ellipsePath(ctx, hwT * 0.86, topY + h * 0.012, h * 0.075, h * 0.055); ctx.fill(); ctx.stroke();
     ctx.restore();
@@ -1637,6 +2086,17 @@
   function drawTouchArrows(){
     if (S.state !== 'playing') return;
     if (cam.ready) return;
+    if (is2P()){
+      var R2 = VH * 0.056;
+      var ay2 = VH * 0.70;
+      var l0 = keys2[0].left || touch2[0].l, r0 = keys2[0].right || touch2[0].r;
+      var l1 = keys2[1].left || touch2[1].l, r1 = keys2[1].right || touch2[1].r;
+      drawArrowPad(VW * 0.125, ay2, R2, -1, l0 ? 0.6 : 0, l0);
+      drawArrowPad(VW * 0.375, ay2, R2, 1, r0 ? 0.6 : 0, r0);
+      drawArrowPad(VW * 0.625, ay2, R2, -1, l1 ? 0.6 : 0, l1);
+      drawArrowPad(VW * 0.875, ay2, R2, 1, r1 ? 0.6 : 0, r1);
+      return;
+    }
     var R = VH * 0.088;
     var ay = VH * 0.715;
     var lOn = keys.left || touch.left, rOn = keys.right || touch.right;
@@ -1669,11 +2129,40 @@
     ctx.fillStyle = gr; ctx.fillRect(0, 0, VW, VH);
   }
 
+  function drawDivider2P(){
+    var x = VW / 2;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,255,.5)';
+    ctx.lineWidth = Math.max(2, VW * 0.0035);
+    var dash = Math.max(10, VH * 0.022);
+    ctx.setLineDash([dash, dash]);
+    ctx.beginPath(); ctx.moveTo(x, L.horizonY * 0.55); ctx.lineTo(x, L.floorY + VH * 0.06); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.globalAlpha = 0.9;
+    ctx.fillStyle = 'rgba(6,24,58,.5)';
+    var rr2 = VW * 0.028;
+    ctx.beginPath(); ctx.arc(VW * 0.25, L.horizonY * 0.42, rr2, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.arc(VW * 0.75, L.horizonY * 0.42, rr2, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#cfeaff';
+    ctx.font = '900 ' + Math.round(rr2 * 0.95) + 'px ' + FONT;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('1P', VW * 0.25, L.horizonY * 0.42);
+    ctx.fillStyle = '#ffd8ec';
+    ctx.fillText('2P', VW * 0.75, L.horizonY * 0.42);
+    ctx.restore();
+  }
+
   function render(t){
     ctx.clearRect(0, 0, VW, VH);
     drawBackground(t);
     drawObjects(t);
-    drawBear(t);
+    if (is2P()){
+      if (S.state !== 'menu') drawDivider2P();
+      drawCritter(t, 0);
+      drawCritter(t, 1);
+    } else {
+      drawCritter(t, 0);
+    }
     drawTouchArrows();
     drawParticles();
     drawFloaters();
@@ -1717,10 +2206,21 @@
   ============================================================ */
   function recomputeTouch(){
     var l = false, r = false;
+    var t0l = false, t0r = false, t1l = false, t1r = false;
+    var two = is2P();
+    var halfW = window.innerWidth / 2;
     pointers.forEach(function(p){
-      if (p.x < window.innerWidth / 2) l = true; else r = true;
+      if (!two){
+        if (p.x < halfW) l = true; else r = true;
+        return;
+      }
+      var h = p.x < halfW ? 0 : 1;
+      var local = halfW > 0 ? (p.x - h * halfW) / halfW : 0.5;
+      if (h === 0){ if (local < 0.5) t0l = true; else t0r = true; }
+      else { if (local < 0.5) t1l = true; else t1r = true; }
     });
     touch.left = l; touch.right = r;
+    touch2[0].l = t0l; touch2[0].r = t0r; touch2[1].l = t1l; touch2[1].r = t1r;
   }
   cv.addEventListener('pointerdown', function(e){
     if (S.state !== 'playing') return;
@@ -1745,11 +2245,18 @@
 
   window.addEventListener('keydown', function(e){
     var k = e.key;
-    if (k === 'ArrowLeft' || k === 'a' || k === 'A'){
-      keys.left = true;
-      if (S.state === 'playing') e.preventDefault();
-    } else if (k === 'ArrowRight' || k === 'd' || k === 'D'){
-      keys.right = true;
+    var isArrow = (k === 'ArrowLeft' || k === 'ArrowRight');
+    var isAD = (k === 'a' || k === 'A' || k === 'd' || k === 'D');
+    if (isArrow || isAD){
+      if (is2P()){
+        if (k === 'a' || k === 'A') keys2[0].left = true;
+        else if (k === 'd' || k === 'D') keys2[0].right = true;
+        else if (k === 'ArrowLeft') keys2[1].left = true;
+        else keys2[1].right = true;
+      } else {
+        if (k === 'ArrowLeft' || k === 'a' || k === 'A') keys.left = true;
+        else keys.right = true;
+      }
       if (S.state === 'playing') e.preventDefault();
     } else if (k === 'Escape' || k === 'p' || k === 'P'){
       if (S.state === 'playing') pauseGame();
@@ -1758,15 +2265,26 @@
   });
   window.addEventListener('keyup', function(e){
     var k = e.key;
-    if (k === 'ArrowLeft' || k === 'a' || k === 'A') keys.left = false;
-    else if (k === 'ArrowRight' || k === 'd' || k === 'D') keys.right = false;
+    if (k === 'ArrowLeft' || k === 'a' || k === 'A'){ keys.left = false; keys2[0].left = false; keys2[1].left = false; }
+    else if (k === 'ArrowRight' || k === 'd' || k === 'D'){ keys.right = false; keys2[0].right = false; keys2[1].right = false; }
   });
   window.addEventListener('blur', function(){
     keys.left = false; keys.right = false; pointers.clear(); recomputeTouch();
+    keys2[0].left = keys2[0].right = keys2[1].left = keys2[1].right = false;
   });
   document.addEventListener('visibilitychange', function(){
     if (document.hidden && S.state === 'playing') pauseGame();
   });
+
+  function setMode(m){
+    MODE = (m === '1p') ? '1p' : '2p';
+    var btns = document.querySelectorAll('.mode-btn');
+    for (var i = 0; i < btns.length; i++){
+      btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-mode') === MODE ? 'true' : 'false');
+    }
+    pipEl.classList.toggle('two', is2P());
+    resize();
+  }
 
   /* ============================================================
      UI wiring
@@ -1775,6 +2293,20 @@
     camOnEl.checked = cam.on;
     syncSensUI();
     updateMuteUI();
+
+    (function wireModes(){
+      var mbtns = document.querySelectorAll('.mode-btn');
+      for (var mi = 0; mi < mbtns.length; mi++){
+        (function(btn){
+          btn.addEventListener('click', function(){
+            AudioSys.init(); AudioSys.resume();
+            setMode(btn.getAttribute('data-mode'));
+            sfx.click();
+          });
+        })(mbtns[mi]);
+      }
+      setMode(MODE);
+    })();
 
     var dbtns = document.querySelectorAll('.diff-btn');
     for (var i = 0; i < dbtns.length; i++){
@@ -1795,6 +2327,8 @@
 
     btnMuteEl.addEventListener('click', function(){ toggleMute(); });
     btnPauseEl.addEventListener('click', function(){ pauseGame(); });
+    $('btnMute2').addEventListener('click', function(){ toggleMute(); });
+    $('btnPause2').addEventListener('click', function(){ pauseGame(); });
     $('btnResume').addEventListener('click', function(){ resumeGame(); });
     $('btnRestartP').addEventListener('click', function(){ startGame(S.diffKey); });
     $('btnMenuP').addEventListener('click', function(){ goMenu(); });
@@ -1812,9 +2346,21 @@
   ============================================================ */
   function apiState(){
     return {
-      state: S.state, overlay: S.overlay, diff: S.diffKey,
+      state: S.state, overlay: S.overlay, diff: S.diffKey, mode: MODE,
       score: S.score, fish: S.fish, goal: S.cfg ? S.cfg.goal : 20,
       hearts: S.hearts, maxHearts: S.maxHearts,
+      p2: [
+        { fish: P2[0].fish, score: P2[0].score, hearts: P2[0].hearts, maxHearts: P2[0].maxHearts,
+          x: Math.round(P2[0].x * 1000) / 1000, targetX: Math.round(P2[0].targetX * 1000) / 1000,
+          cx: Math.round(P2[0].cx * 1000) / 1000, ratio: Math.round(P2[0].ratio * 1000) / 1000,
+          shiver: P2[0].shiver > 0, invuln: P2[0].invuln > 0 },
+        { fish: P2[1].fish, score: P2[1].score, hearts: P2[1].hearts, maxHearts: P2[1].maxHearts,
+          x: Math.round(P2[1].x * 1000) / 1000, targetX: Math.round(P2[1].targetX * 1000) / 1000,
+          cx: Math.round(P2[1].cx * 1000) / 1000, ratio: Math.round(P2[1].ratio * 1000) / 1000,
+          shiver: P2[1].shiver > 0, invuln: P2[1].invuln > 0 }
+      ],
+      hud2: hud2El ? !hud2El.classList.contains('hidden') : false,
+      pipTwo: pipEl.classList.contains('two'),
       timeLeft: Math.round(S.timeLeft * 10) / 10, elapsed: Math.round(S.elapsed * 10) / 10,
       bearX: Math.round(S.bearX * 1000) / 1000, targetX: Math.round(S.targetX * 1000) / 1000,
       shiver: S.shiver > 0, invuln: S.invuln > 0, pendingOver: S.pendingOver > 0,
@@ -1841,6 +2387,7 @@
     menu: goMenu,
     pause: pauseGame,
     resume: resumeGame,
+    setMode: function(m){ setMode(m); return MODE; },
     debug: {
       autospawn: function(on){ S.autoSpawn = !!on; },
       clearObjects: function(){ S.objects.length = 0; },
@@ -1853,7 +2400,32 @@
       setFish: function(n){ S.fish = Math.max(0, Math.round(Number(n))); updateScoreHud(); updateHud(true); },
       setBear: function(x){ S.bearX = clamp(Number(x), 0, 1); S.targetX = S.bearX; },
       invuln: function(sec){ S.invuln = Number(sec) || 0; },
-      sens: function(v){ setSens(v); }
+      sens: function(v){ setSens(v); },
+      spawnAtP: function(type, pi, x, y){
+        var idx = (Number(pi) === 1) ? 1 : 0;
+        var o = spawnObject(type || 'yellow', clamp(Number(x), 0, 1), Number(y));
+        o.p = idx;
+        return { type: o.type, p: idx, x: o.x, y: o.y };
+      },
+      setBearP: function(pi, x){
+        var idx = (Number(pi) === 1) ? 1 : 0;
+        P2[idx].x = clamp(Number(x), 0, 1); P2[idx].targetX = P2[idx].x;
+      },
+      setFishP: function(pi, n){
+        var idx = (Number(pi) === 1) ? 1 : 0;
+        P2[idx].fish = Math.max(0, Math.round(Number(n)));
+        updateHud2(true);
+      },
+      setHeartsP: function(pi, n){
+        var idx = (Number(pi) === 1) ? 1 : 0;
+        P2[idx].hearts = clamp(Math.round(Number(n)), 0, P2[idx].maxHearts);
+        renderHearts2();
+      },
+      invulnP: function(pi, sec){
+        var idx = (Number(pi) === 1) ? 1 : 0;
+        P2[idx].invuln = Number(sec) || 0;
+      },
+      clearP: function(){ P2[0] = newP2(0); P2[1] = newP2(1); }
     }
   };
 

@@ -53,7 +53,7 @@
   .hud-btns{ display:flex; gap: clamp(6px, 1.1vmin, 12px); pointer-events:auto; flex:0 0 auto; }
   .icon-btn{
     width: clamp(42px, 5.6vmin, 64px); height: clamp(42px, 5.6vmin, 64px); border-radius:50%; padding:0; line-height:1;
-    border:2px solid rgba(255,255,255,.85); background: rgba(8,28,66,.66); color:#fff;
+    border:2px solid rgba(255,255,255,.85); background: rgba(8,28,66,.66); color:#fff; text-decoration:none;
     font-size: clamp(19px, 3.1vmin, 32px); display:flex; align-items:center; justify-content:center;
     cursor:pointer; touch-action: manipulation; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
   }
@@ -259,6 +259,7 @@
       <div class="hud-btns">
         <button type="button" id="btnMute" class="icon-btn" aria-label="소리 끄기">🔊</button>
         <button type="button" id="btnPause" class="icon-btn" aria-label="일시정지">⏸</button>
+        <a id="btnHome" class="icon-btn" href="../" aria-label="게임 고르기로 돌아가기">🏠</a>
       </div>
     </div>
     <div class="hud-progress">
@@ -267,7 +268,7 @@
         <div id="progDot" class="prog-dot">🐧</div>
         <div class="prog-flag">🏁</div>
       </div>
-      <div class="prog-info"><span id="remainText">남은 거리 500m</span><span id="distText">0 / 500m</span></div>
+      <div class="prog-info"><span id="remainText">남은 거리 300m</span><span id="distText">0 / 300m</span></div>
     </div>
   </div>
 
@@ -307,14 +308,14 @@
         </svg>
         <h1>남극탐험</h1>
       </div>
-      <p class="tagline">몸으로 노는 얼음 대모험! <span>펭귄과 함께 500m 빙판을 달려 기지에 도착해요</span></p>
+      <p class="tagline">몸으로 노는 얼음 대모험! <span>펭귄과 함께 300m·400m 빙판을 달려 기지에 도착해요</span></p>
 
       <div class="diff-row">
         <button type="button" class="diff-btn easy" data-diff="easy">
           <span class="diff-icon" aria-hidden="true">🐣</span>
           <span class="diff-text">
             <span class="diff-name">쉬움 <small>4세 추천</small></span>
-            <span class="diff-desc">천천히 · 하트 5개 · 넓은 빙판</span>
+            <span class="diff-desc">아주 천천히 · 하트 5개 · 300m 완주</span>
           </span>
           <span class="diff-go" aria-hidden="true">▶</span>
         </button>
@@ -322,7 +323,7 @@
           <span class="diff-icon" aria-hidden="true">🐧</span>
           <span class="diff-text">
             <span class="diff-name">보통 <small>6세 추천</small></span>
-            <span class="diff-desc">빠르게 · 하트 3개 · 물개와 눈덩이!</span>
+            <span class="diff-desc">조금 빠르게 · 하트 3개 · 400m 도전</span>
           </span>
           <span class="diff-go" aria-hidden="true">▶</span>
         </button>
@@ -391,7 +392,7 @@
   <div id="clear" class="overlay hidden" role="dialog" aria-label="완주">
     <div class="card clear-card">
       <div class="clear-ribbon">🎉 기지 도착! 🎉</div>
-      <div class="clear-sub" id="clearSub">500m 빙판 완주!</div>
+      <div class="clear-sub" id="clearSub">빙판 완주!</div>
       <div class="stats">
         <div class="stat"><span>빙어 점수</span><b id="clFishScore">0</b></div>
         <div class="stat"><span>완주 보너스</span><b>+500</b></div>
@@ -472,20 +473,20 @@
   /* ============================================================
      constants / difficulty
   ============================================================ */
-  var GOAL_DEFAULT = 500;
+  var GOAL_DEFAULT = 300;
   var DIFFS = {
     easy: {
-      key: 'easy', speed: 5.8, hearts: 5, goal: 500,
-      firstAt: 44, gap: [62, 96],
-      firstFish: 17, fishGap: [19, 28], fishSpacing: 1.7,
-      creWidth: 0.24, creLen: 1.5,
+      key: 'easy', speed: 4.2, hearts: 5, goal: 300, invuln: 2.2,
+      firstAt: 40, gap: [62, 96],
+      firstFish: 15, fishGap: [19, 28], fishSpacing: 1.7,
+      creWidth: 0.18, creLen: 1.45,
       seals: false, snowballs: false
     },
     normal: {
-      key: 'normal', speed: 8.6, hearts: 3, goal: 500,
-      firstAt: 30, gap: [30, 46],
-      firstFish: 18, fishGap: [21, 31], fishSpacing: 2.4,
-      creWidth: 0.36, creLen: 1.8,
+      key: 'normal', speed: 6.8, hearts: 3, goal: 400, invuln: 1.7,
+      firstAt: 28, gap: [32, 48],
+      firstFish: 16, fishGap: [21, 31], fishSpacing: 2.4,
+      creWidth: 0.34, creLen: 1.8,
       seals: true, snowballs: true
     }
   };
@@ -1060,7 +1061,7 @@
   function hurt(kind){
     if (S.invuln > 0 || S.state !== 'playing') return false;
     S.hearts = Math.max(0, S.hearts - 1);
-    S.invuln = 1.7; S.shake = 22; S.hitFlash = 1;
+    S.invuln = (S.cfg && S.cfg.invuln) || 1.7; S.shake = 22; S.hitFlash = 1;
     sfx.hit();
     renderHearts();
     var gx = txToX(S.trackX, L.halfBottom);

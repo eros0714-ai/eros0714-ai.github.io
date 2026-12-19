@@ -534,9 +534,13 @@
   /* ============================================================
      audio (Web Audio API)
   ============================================================ */
+  // iPadOS Safari 16.4+: route Web Audio through the 'playback' audio session so the
+  // hardware mute switch does not silence game effects.
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
   var AudioSys = {
-    ctx: null, master: null, muted: false,
+    ctx: null, master: null, muted: false, silentEl: null,
     init: function(){
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
       // iOS / iPadOS Safari: create + resume + play a silent buffer SYNCHRONOUSLY inside the
       // user gesture (click/pointerdown), BEFORE any await such as getUserMedia.
       var AC = window.AudioContext || window.webkitAudioContext;
@@ -552,6 +556,7 @@
       this.unlock();
     },
     unlock: function(){
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
       var c = this.ctx;
       if (!c) return;
       try { var p = c.resume(); if (p && p.catch) p.catch(function(){}); } catch (e){}
@@ -562,6 +567,29 @@
         s.buffer = b;
         s.connect(c.destination);
         s.start(0);
+      } catch (e){}
+      this.pokeHtmlAudio();
+    },
+    pokeHtmlAudio: function(){
+      // iPadOS Safari: play a hidden <audio playsinline> element SYNCHRONOUSLY inside the
+      // user gesture. An HTMLMediaElement play() moves WebKit's audio session to playback
+      // and unlocks Web Audio output even while the camera stream is active.
+      try {
+        if (!this.silentEl){
+          var el = document.createElement('audio');
+          el.setAttribute('playsinline', '');
+          el.setAttribute('webkit-playsinline', '');
+          el.playsInline = true;
+          el.preload = 'auto';
+          el.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+          el.style.display = 'none';
+          el.setAttribute('aria-hidden', 'true');
+          (document.body || document.documentElement).appendChild(el);
+          this.silentEl = el;
+        }
+        try { this.silentEl.currentTime = 0; } catch (e){}
+        var p = this.silentEl.play();
+        if (p && p.catch) p.catch(function(){});
       } catch (e){}
     },
     resume: function(){
@@ -951,6 +979,9 @@
       var pr = null;
       try { pr = v.play(); } catch (e){}
       if (pr && pr.catch) pr.catch(function(){});
+      // iPadOS Safari: starting the camera stream can suspend/interrupt the AudioContext.
+      // Resume + re-unlock audio right after the stream is attached.
+      try { AudioSys.resume(); AudioSys.unlock(); } catch (e){}
       cam.ready = true; cam.hasPrev = false; cam.lastProc = -1; cam.baselineInit = false;
       cam.video.classList.add('live');
     }).catch(function(err){
@@ -1689,7 +1720,7 @@
     }
   });
   window.addEventListener('pagehide', function(){ stopCamera(); });
-  function wakeAudio(){ if (AudioSys.ctx && AudioSys.ctx.state === 'suspended') AudioSys.unlock(); }
+  function wakeAudio(){ if (AudioSys.ctx && AudioSys.ctx.state !== 'running') AudioSys.unlock(); }
   document.addEventListener('pointerdown', wakeAudio, { passive: true });
   document.addEventListener('touchstart', wakeAudio, { passive: true });
   window.addEventListener('keydown', function(){ AudioSys.init(); AudioSys.resume(); }, { passive: true });

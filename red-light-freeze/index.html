@@ -661,9 +661,13 @@
   /* ============================================================
      audio (Web Audio API) — iPadOS Safari 잠금 해제 패턴 포함
   ============================================================ */
+  // iPadOS Safari 16.4+: route Web Audio through the 'playback' audio session so the
+  // hardware mute switch does not silence game effects.
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
   var AudioSys = {
-    ctx: null, master: null, muted: false, unlocked: false,
+    ctx: null, master: null, muted: false, unlocked: false, silentEl: null,
     ensure: function(){
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
       if (this.ctx){ return this.ctx; }
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
@@ -680,6 +684,7 @@
        제스처 컨텍스트가 끊겨 suspended로 남는다. 제스처 핸들러 첫 줄에서
        생성/재사용 + resume + 1샘플 무음 버퍼를 즉시 start(0) 해 잠금을 해제한다. */
     unlock: function(){
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
       var c = this.ensure();
       if (!c) return;
       try {
@@ -691,12 +696,35 @@
         s.start(0);
         this.unlocked = true;
       } catch (e){}
+      this.pokeHtmlAudio();
+    },
+    pokeHtmlAudio: function(){
+      // iPadOS Safari: play a hidden <audio playsinline> element SYNCHRONOUSLY inside the
+      // user gesture. An HTMLMediaElement play() moves WebKit's audio session to playback
+      // and unlocks Web Audio output even while the camera stream is active.
+      try {
+        if (!this.silentEl){
+          var el = document.createElement('audio');
+          el.setAttribute('playsinline', '');
+          el.setAttribute('webkit-playsinline', '');
+          el.playsInline = true;
+          el.preload = 'auto';
+          el.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+          el.style.display = 'none';
+          el.setAttribute('aria-hidden', 'true');
+          (document.body || document.documentElement).appendChild(el);
+          this.silentEl = el;
+        }
+        try { this.silentEl.currentTime = 0; } catch (e){}
+        var p = this.silentEl.play();
+        if (p && p.catch) p.catch(function(){});
+      } catch (e){}
     },
     /* 어떤 터치로도 오디오가 깨어나게 */
     wake: function(){
       if (!this.ctx) return;
       try {
-        if (this.ctx.state === 'suspended'){ var p = this.ctx.resume(); if (p && p.catch) p.catch(function(){}); }
+        if (this.ctx.state !== 'running'){ var p = this.ctx.resume(); if (p && p.catch) p.catch(function(){}); }
       } catch (e){}
     },
     resume: function(){
@@ -1305,6 +1333,9 @@
       var pr = null;
       try { pr = v.play(); } catch (e){}
       if (pr && pr.catch) pr.catch(function(){});
+      // iPadOS Safari: starting the camera stream can suspend/interrupt the AudioContext.
+      // Resume + re-unlock audio right after the stream is attached.
+      try { AudioSys.resume(); AudioSys.unlock(); } catch (e){}
       cam.ready = true; cam.hasPrev = false; cam.lastProc = -1;
       cam.video.classList.add('live');
     }).catch(function(err){
@@ -1922,10 +1953,10 @@
   window.addEventListener('pagehide', function(){ stopCamera(); });
   // 어떤 터치/클릭으로도 오디오가 깨어나게 (iPadOS Safari)
   document.addEventListener('pointerdown', function(){
-    if (!AudioSys.ctx){ AudioSys.unlock(); } else if (AudioSys.ctx.state === 'suspended'){ AudioSys.wake(); }
+    if (!AudioSys.ctx){ AudioSys.unlock(); } else if (AudioSys.ctx.state !== 'running'){ AudioSys.wake(); }
   }, { passive: true, capture: true });
   document.addEventListener('touchstart', function(){
-    if (!AudioSys.ctx){ AudioSys.unlock(); } else if (AudioSys.ctx.state === 'suspended'){ AudioSys.wake(); }
+    if (!AudioSys.ctx){ AudioSys.unlock(); } else if (AudioSys.ctx.state !== 'running'){ AudioSys.wake(); }
   }, { passive: true, capture: true });
 
   // close AR popover when touching outside of it

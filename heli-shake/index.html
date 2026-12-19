@@ -311,28 +311,104 @@
     .icon-btn:hover{ background: rgba(20,50,104,.82); }
     .start-btn:hover{ filter: brightness(1.05); }
   }
+
+  /* ============================================================
+     FULLSCREEN AR (v3) — fullscreen camera + slim HUD (~44px)
+  ============================================================ */
+  #app{
+    background:#0d2c5e;
+    background-image:
+      radial-gradient(120% 80% at 50% -10%, rgba(150,220,255,.42) 0%, rgba(150,220,255,0) 60%),
+      radial-gradient(110% 80% at 50% 112%, rgba(255,230,150,.20) 0%, rgba(255,230,150,0) 62%),
+      linear-gradient(180deg, #123c7a 0%, #1f5fb4 48%, #0d2c5e 100%);
+  }
+  #cam{
+    position:absolute; left:0; top:0; width:100%; height:100%; display:block;
+    object-fit:cover; -o-object-fit:cover; object-position:center center;
+    transform: scaleX(-1); -webkit-transform: scaleX(-1);
+    background:#122a52; z-index:1; pointer-events:none;
+    opacity:0; transition: opacity .35s ease;
+  }
+  #cam.live{ opacity:1; }
+  #cv{ z-index:2; }
+  #vig{
+    position:absolute; inset:0; z-index:3; pointer-events:none;
+    background: radial-gradient(ellipse at center, rgba(0,0,0,0) 54%, rgba(4,14,38,.42) 100%);
+  }
+  #pip{ display:none !important; }
+
+  #hud, #hud2{
+    position:absolute; left:0; right:0; top:0; z-index:15; pointer-events:none;
+    padding: calc(env(safe-area-inset-top, 0px) + 6px) calc(env(safe-area-inset-right, 0px) + clamp(6px, 1.2vmin, 12px)) 0 calc(env(safe-area-inset-left, 0px) + clamp(6px, 1.2vmin, 12px));
+    display:block;
+  }
+  #hud.hidden, #hud2.hidden{ display:none !important; }
+  .hud-row{ display:flex; align-items:center; justify-content:space-between; gap: clamp(4px, 1vmin, 10px); position:relative; }
+  .p-panel{
+    flex:0 1 auto; min-width:0; display:flex; flex-direction:row; align-items:center; gap: clamp(3px, .7vmin, 8px);
+    padding: clamp(2px, .45vmin, 6px) clamp(6px, 1vmin, 12px);
+    border-radius: 999px; border:2px solid rgba(255,255,255,.55);
+    background: rgba(6,24,58,.62); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+    white-space:nowrap; color:#fff; font-weight:900;
+    height: clamp(30px, 4.6vmin, 40px);
+  }
+  .p-panel.p1{ border-color: rgba(120,215,255,.9); }
+  .p-panel.p2{ border-color: rgba(255,150,200,.9); flex-direction:row-reverse; }
+  .p-badge{ font-size: clamp(10px, 1.7vmin, 15px); font-weight:900; color:#fff; padding: 0 .45em .08em; border-radius:99px; line-height:1.3; flex:none; }
+  .p-panel.p1 .p-badge{ background:#1f6fd0; }
+  .p-panel.p2 .p-badge{ background:#d94b86; }
+  .alt-group{ display:inline-flex; align-items:center; gap:.18em; line-height:1; }
+  .alt-label{ font-size: clamp(10px, 1.7vmin, 16px); font-weight:900; color:#bfe4ff; line-height:1; }
+  .alt-unit{ font-size: clamp(11px, 1.9vmin, 17px); font-weight:900; color:#ffe066; line-height:1; }
+  .p-panel .p-score{ font-size: clamp(15px, 2.7vmin, 25px); font-weight:900; color:#ffe066; font-variant-numeric: tabular-nums; line-height:1; text-shadow: 0 1px 0 rgba(0,0,0,.45); }
+  .p-fish{ font-size: clamp(11px, 1.9vmin, 18px); font-weight:900; color:#eaf7ff; font-variant-numeric: tabular-nums; }
+  .p-fish b{ color:#ffe066; }
+  .p-bar{ display:inline-block; width: clamp(36px, 7vmin, 80px); height: clamp(5px, .9vmin, 8px); border-radius:99px; background: rgba(3,14,34,.66); border:1px solid rgba(255,255,255,.4); overflow:hidden; flex:none; }
+  .p-bar > *{ position:static !important; display:block; height:100%; width:0%; top:auto; bottom:auto; border-radius:99px; }
+  .p-bar > i{ background: linear-gradient(90deg, #7be0ff, #ffe066); }
+  .p-panel.p2 .p-bar > i{ background: linear-gradient(90deg, #8ef0d0, #ff9ad5); }
+  .hud-btns{ display:flex; gap: clamp(4px, .9vmin, 10px); pointer-events:auto; flex:0 0 auto; align-self:center; }
+  #hud .icon-btn, #hud2 .icon-btn, .icon-btn{
+    width: clamp(32px, 4.6vmin, 42px); height: clamp(32px, 4.6vmin, 42px); border-radius:50%; padding:0; line-height:1;
+    border:2px solid rgba(255,255,255,.85); background: rgba(6,24,58,.66); color:#fff; text-decoration:none;
+    font-size: clamp(15px, 2.3vmin, 21px); display:flex; align-items:center; justify-content:center;
+    cursor:pointer; touch-action: manipulation; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  }
+  .icon-btn:active{ transform: scale(.92); }
+  #hud2 .hud-btns{ position:absolute; left:50%; transform:translateX(-50%); top:0; z-index:2; }
+  @media (max-width: 700px){
+    .p-hide-sm{ display:none !important; }
+    #hud2 .p-panel{ flex:1 1 0; max-width: calc(50% - 54px); justify-content:center; padding-left:4px; padding-right:4px; gap:2px; overflow:hidden; }
+    #hud2 .p-bar{ display:none; }
+    .p-panel .alt-label{ display:none; }
+    #hud2 .p-badge{ font-size:9px; padding:0 .3em .06em; }
+    #hud2 .p-panel .p-score{ font-size:14px !important; }
+    #hud2 .alt-unit{ font-size:10px; }
+    #hud2 .hud-btns{ gap:3px; }
+    #hud2 .icon-btn{ width:30px; height:30px; font-size:14px; }
+  }
 </style>
 </head>
 <body>
 <div id="app">
+  <video id="cam" playsinline webkit-playsinline muted autoplay aria-hidden="true"></video>
   <canvas id="cv" aria-label="헬기 날리기 게임 화면"></canvas>
+  <div id="vig" aria-hidden="true"></div>
 
   <!-- ===== HUD ===== -->
   <div id="hud" class="hidden">
-    <div class="hud-top">
-      <div class="alt-card">
-        <span class="alt-label">고도</span>
-        <span id="altNum">0</span><span class="alt-unit">m</span>
+    <div class="hud-row">
+      <div class="p-panel p1">
+        <span class="p-badge">1P</span>
+        <span class="alt-group"><span class="alt-label">고도</span> <span class="p-score" id="altNum">0</span><span class="alt-unit">m</span></span>
+        <span class="p-fish p-hide-sm">⭐ <b id="starNum">0</b></span>
+        <span class="p-fish p-hide-sm">✨ <b id="scoreNum">0</b>점</span>
       </div>
       <div class="hud-btns">
         <button type="button" id="btnMute" class="icon-btn" aria-label="소리 끄기">🔊</button>
         <button type="button" id="btnPause" class="icon-btn" aria-label="잠깐 쉬기">⏸</button>
         <a id="btnHome" class="icon-btn" href="../" aria-label="게임 고르기로 돌아가기">🏠</a>
       </div>
-    </div>
-    <div class="hud-pills">
-      <span class="pill"><span aria-hidden="true">⭐</span><b id="starNum">0</b></span>
-      <span class="pill"><span aria-hidden="true">✨</span><b id="scoreNum">0</b>점</span>
     </div>
   </div>
 
@@ -342,44 +418,36 @@
     <div id="gaugeMarks"></div>
   </div>
 
-  <!-- ===== camera PIP ===== -->
-  <div id="pip" class="hidden off">
-    <div class="pip-frame">
-      <video id="cam" playsinline webkit-playsinline muted autoplay></video>
-      <div class="pip-off"><span aria-hidden="true">📷</span><div id="pipOffMsg">카메라 준비 중…</div></div>
-      <div class="pip-tag" id="pipTag">모션</div>
-      <div class="pip-wind" id="pipWind" aria-hidden="true">🌀</div>
-      <div class="pip-split" aria-hidden="true"><div class="tags"><span class="t1">1P</span><span class="t2">2P</span></div></div>
-    </div>
-    <div class="pip-meter"><i id="pipMeter"></i></div>
-    <div id="pipMeters2" aria-hidden="true">
-      <div class="pip-meter"><i id="pipMeterL"></i></div>
-      <div class="pip-meter"><i id="pipMeterR"></i></div>
-    </div>
-    <div class="pip-msg" id="pipMsg">몸을 흔들면 프로펠러가 돌아요!</div>
-  </div>
-
   <!-- ===== 2P HUD ===== -->
   <div id="hud2" class="hidden">
-    <div class="h2row">
-      <div class="pcard p1">
-        <span class="plabel">1P</span>
-        <span class="palt"><b id="alt1">0</b><small>m</small></span>
-        <span class="pbar"><i id="bar1"></i></span>
-        <span class="psub">⭐<b id="star1">0</b> ✨<b id="score1">0</b></span>
+    <div class="hud-row">
+      <div class="p-panel p1">
+        <span class="p-badge">1P</span>
+        <span class="alt-group"><span class="alt-label">고도</span> <span class="p-score" id="alt1">0</span><span class="alt-unit">m</span></span>
+        <span class="p-bar"><i id="bar1"></i></span>
+        <span class="p-fish p-hide-sm">⭐<b id="star1">0</b></span>
+        <span class="p-fish p-hide-sm">✨<b id="score1">0</b></span>
       </div>
-      <div class="pcard p2">
-        <span class="plabel">2P</span>
-        <span class="palt"><b id="alt2">0</b><small>m</small></span>
-        <span class="pbar"><i id="bar2"></i></span>
-        <span class="psub">⭐<b id="star2">0</b> ✨<b id="score2">0</b></span>
+      <div class="hud-btns">
+        <button type="button" id="btnMute2" class="icon-btn" aria-label="소리 끄기">🔊</button>
+        <button type="button" id="btnPause2" class="icon-btn" aria-label="잠깐 쉬기">⏸</button>
+        <a id="btnHome2" class="icon-btn" href="../" aria-label="게임 고르기로 돌아가기">🏠</a>
+      </div>
+      <div class="p-panel p2">
+        <span class="p-badge">2P</span>
+        <span class="alt-group"><span class="alt-label">고도</span> <span class="p-score" id="alt2">0</span><span class="alt-unit">m</span></span>
+        <span class="p-bar"><i id="bar2"></i></span>
+        <span class="p-fish p-hide-sm">⭐<b id="star2">0</b></span>
+        <span class="p-fish p-hide-sm">✨<b id="score2">0</b></span>
       </div>
     </div>
-    <div class="h2btns">
-      <button type="button" id="btnMute2" class="icon-btn" aria-label="소리 끄기">🔊</button>
-      <button type="button" id="btnPause2" class="icon-btn" aria-label="잠깐 쉬기">⏸</button>
-      <a id="btnHome2" class="icon-btn" href="../" aria-label="게임 고르기로 돌아가기">🏠</a>
-    </div>
+  </div>
+
+  <!-- ===== camera state (fullscreen AR; kept hidden for script compatibility) ===== -->
+  <div id="pip" class="hidden" aria-hidden="true">
+    <span id="pipOffMsg"></span><span id="pipTag"></span><span id="pipWind"></span>
+    <span id="pipMeter"></span><span id="pipMeterL"></span><span id="pipMeterR"></span>
+    <span id="pipMsg"></span>
   </div>
 
   <div id="banner" aria-live="polite"></div>
@@ -557,16 +625,32 @@
   var AudioSys = {
     ctx: null, master: null, muted: false, eng: null,
     init: function(){
-      if (this.ctx){ this.resume(); return; }
+      // iOS / iPadOS Safari: create + resume + play a silent buffer SYNCHRONOUSLY inside the
+      // user gesture (click/pointerdown), BEFORE any await such as getUserMedia.
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
+      if (!this.ctx){
+        try {
+          this.ctx = new AC();
+          this.master = this.ctx.createGain();
+          this.master.gain.value = this.muted ? 0 : 0.55;
+          this.master.connect(this.ctx.destination);
+        } catch (e){ this.ctx = null; return; }
+      }
+      this.unlock();
+    },
+    unlock: function(){
+      var c = this.ctx;
+      if (!c) return;
+      try { var p = c.resume(); if (p && p.catch) p.catch(function(){}); } catch (e){}
+      // 1-sample silent buffer: unlocks WebKit audio inside the gesture
       try {
-        this.ctx = new AC();
-        this.master = this.ctx.createGain();
-        this.master.gain.value = this.muted ? 0 : 0.55;
-        this.master.connect(this.ctx.destination);
-        this.resume();
-      } catch (e){ this.ctx = null; }
+        var b = c.createBuffer(1, 1, 22050);
+        var s = c.createBufferSource();
+        s.buffer = b;
+        s.connect(c.destination);
+        s.start(0);
+      } catch (e){}
     },
     resume: function(){
       try { if (this.ctx && this.ctx.state !== 'running'){ var p = this.ctx.resume(); if (p && p.catch) p.catch(function(){}); } } catch (e){}
@@ -737,11 +821,12 @@
     camGen++;
     if (cam.stream){ try { cam.stream.getTracks().forEach(function(t){ t.stop(); }); } catch (e){} }
     cam.stream = null; cam.ready = false; cam.hasPrev = false;
-    try { if (cam.video){ cam.video.pause(); cam.video.srcObject = null; } } catch (e){}
+    try { if (cam.video){ cam.video.classList.remove('live'); cam.video.pause(); cam.video.srcObject = null; } } catch (e){}
   }
   function startCamera(){
     var gen = ++camGen;
     cam.denied = false; cam.err = ''; cam.ready = false; cam.hasPrev = false;
+    try { cam.video.classList.remove('live'); } catch (e){}
     if (!cam.on){ setPipOff('카메라 꺼짐 · 탭탭탭'); return Promise.resolve(); }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
       setPipOff('카메라를 못 써요 · 탭탭탭');
@@ -768,6 +853,7 @@
       try { pr = v.play(); } catch (e){}
       if (pr && pr.catch) pr.catch(function(){});
       cam.ready = true; cam.hasPrev = false; cam.lastProc = -1;
+      try { cam.video.classList.add('live'); } catch (e){}
       setPipOn();
     }).catch(function(err){
       if (gen !== camGen) return;
@@ -904,11 +990,14 @@
      drawing: sky & scenery
   ============================================================ */
   function drawSky(alt){
+    // AR: no opaque sky — a translucent altitude tint over the live camera instead.
+    var a = clamp((alt - 20) / 480, 0, 1) * 0.34;
+    if (a <= 0.005) return;
     var c = skyAt(alt);
     var g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, c[0]);
-    g.addColorStop(0.55, c[1]);
-    g.addColorStop(1, c[2]);
+    g.addColorStop(0, c[0].replace('rgb(', 'rgba(').replace(')', ',' + (a * 0.9).toFixed(3) + ')'));
+    g.addColorStop(0.55, c[1].replace('rgb(', 'rgba(').replace(')', ',' + (a * 0.7).toFixed(3) + ')'));
+    g.addColorStop(1, c[2].replace('rgb(', 'rgba(').replace(')', ',' + (a * 0.55).toFixed(3) + ')'));
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
   }
@@ -940,14 +1029,16 @@
     glow.addColorStop(1, 'rgba(255,240,190,0)');
     ctx.fillStyle = glow;
     ctx.beginPath(); ctx.arc(x, y, r * 3.4, 0, TAU); ctx.fill();
+    ctx.save(); ctx.globalAlpha = 0.82;
     ctx.fillStyle = col;
     ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+    ctx.restore();
   }
 
   function drawCloud(c, sx, sy, x0, w){
     var s = c.s * Math.min(W, H) * 0.11;
     var x = (x0 || 0) + c.x * ((w || W) + s * 3) - s * 1.5;
-    var a = c.a * clamp(smoothstep(-H * 0.5, -H * 0.05, sy), 0, 1);
+    var a = c.a * clamp(smoothstep(-H * 0.5, -H * 0.05, sy), 0, 1) * 0.58;
     if (a <= 0.01) return;
     ctx.save();
     ctx.globalAlpha = a;
@@ -986,7 +1077,7 @@
   function drawRainbow(alt){
     var d = Math.abs(alt - 300);
     if (d > 120) return;
-    var a = (1 - d / 120) * 0.78;
+    var a = (1 - d / 120) * 0.55;
     var base = Math.min(W, H);
     var cy = H * 1.06;
     var R = base * 0.68;
@@ -1047,7 +1138,7 @@
   }
 
   function drawEarth(alt){
-    var a = smoothstep(400, 470, alt) * 0.95;
+    var a = smoothstep(400, 470, alt) * 0.85;
     if (a <= 0.01) return;
     var x = W * 0.17, y = H * 0.20, r = Math.min(W, H) * 0.075;
     ctx.save();
@@ -1073,8 +1164,8 @@
     var alpha = 1 - smoothstep(20, 60, alt) * 0.7;
     ctx.save();
     ctx.globalAlpha = alpha;
-    // distant hills
-    ctx.fillStyle = '#e9f4ff';
+    // distant hills (AR translucent)
+    ctx.fillStyle = 'rgba(233,244,255,.34)';
     for (var i = 0; i < farHills.length; i++){
       var fh = farHills[i];
       ctx.beginPath();
@@ -1083,9 +1174,9 @@
     }
     // ground
     var g = ctx.createLinearGradient(0, sy, 0, H);
-    g.addColorStop(0, '#ffffff');
-    g.addColorStop(0.35, '#f3faff');
-    g.addColorStop(1, '#dcecfa');
+    g.addColorStop(0, 'rgba(255,255,255,.55)');
+    g.addColorStop(0.35, 'rgba(243,250,255,.36)');
+    g.addColorStop(1, 'rgba(220,236,250,.26)');
     ctx.fillStyle = g;
     ctx.fillRect(x0, sy, w, H - sy + 2);
     // sparkles
@@ -1095,7 +1186,8 @@
       var py = sy + ((k * 53) % Math.max(20, (H - sy)));
       ctx.beginPath(); ctx.arc(px, py, 1.6, 0, TAU); ctx.fill();
     }
-    // pine trees
+    // pine trees (AR translucent)
+    ctx.save(); ctx.globalAlpha = alpha * 0.8;
     var sc = Math.min(is2P() ? w * 2 : w, H);
     var trees = [0.10, 0.17, 0.80, 0.90, 0.95];
     for (var t = 0; t < trees.length; t++){
@@ -1123,12 +1215,13 @@
     ctx.fillStyle = '#ff5d6c';
     ctx.beginPath(); ctx.moveTo(fx, sy - fh2); ctx.lineTo(fx + fh2 * 0.5, sy - fh2 * 0.78); ctx.lineTo(fx, sy - fh2 * 0.55); ctx.closePath(); ctx.fill();
     ctx.restore();
+    ctx.restore();
   }
 
   function drawMoonSurface(alt, x0, w){
     var sy = heliY + 0.30 * SC - (GOAL - alt) * PPM;
     if (sy > H + 120 || alt < 452) return;
-    var a = smoothstep(458, 480, alt);
+    var a = smoothstep(458, 480, alt) * 0.95;
     if (a <= 0.01) return;
     ctx.save();
     ctx.globalAlpha = a;
@@ -1136,9 +1229,9 @@
     var cx0 = x0 + w / 2;
     var cy = sy + R;
     var g = ctx.createRadialGradient(cx0, sy + R * 0.06, R * 0.2, cx0, cy, R);
-    g.addColorStop(0, '#f2f4fb');
-    g.addColorStop(0.06, '#e3e7f3');
-    g.addColorStop(1, '#c3cadf');
+    g.addColorStop(0, 'rgba(242,244,251,.58)');
+    g.addColorStop(0.06, 'rgba(227,231,243,.42)');
+    g.addColorStop(1, 'rgba(195,202,223,.26)');
     ctx.fillStyle = g;
     ctx.beginPath(); ctx.arc(cx0, cy, R, 0, TAU); ctx.fill();
     // craters
@@ -1233,6 +1326,11 @@
     ctx.rotate(tilt);
     ctx.scale(sc, sc);
 
+    // AR halo so the helicopter reads clearly over the live camera
+    var halo = ctx.createRadialGradient(0, -0.05 * u, 0.12 * u, 0, -0.05 * u, 0.72 * u);
+    halo.addColorStop(0, 'rgba(255,255,255,.34)'); halo.addColorStop(0.6, 'rgba(220,240,255,.18)'); halo.addColorStop(1, 'rgba(220,240,255,0)');
+    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(0, -0.05 * u, 0.72 * u, 0, TAU); ctx.fill();
+
     // 그림자
     var gsy = (0.30 * u) - bob + 0.06 * u;
     ctx.save();
@@ -1243,6 +1341,7 @@
 
     var line = 2.4;
     ctx.lineJoin = 'round';
+    ctx.shadowColor = 'rgba(4,16,40,.5)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 4;
     ctx.strokeStyle = '#26324c';
     ctx.lineWidth = line;
 
@@ -1441,6 +1540,7 @@
         gl.addColorStop(1, 'rgba(255,230,120,0)');
         ctx.fillStyle = gl;
         ctx.beginPath(); ctx.arc(0, 0, r * 2.2, 0, TAU); ctx.fill();
+        ctx.shadowColor = 'rgba(8,22,56,.55)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 2;
         ctx.fillStyle = '#ffd23e';
         ctx.strokeStyle = '#fff6c9';
         ctx.lineWidth = 3;
@@ -1453,6 +1553,7 @@
         ctx.strokeStyle = 'rgba(255,255,255,.75)';
         ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(0, r * 0.75); ctx.quadraticCurveTo(r * 0.25, r * 1.5, 0, r * 2.1); ctx.stroke();
+        ctx.shadowColor = 'rgba(8,22,56,.55)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 2;
         var bg = ctx.createRadialGradient(-r * 0.3, -r * 0.35, r * 0.2, 0, 0, r);
         bg.addColorStop(0, '#ffd0ec');
         bg.addColorStop(0.6, '#ff86c8');
@@ -1607,6 +1708,7 @@
   }
 
   function startGame(){
+    AudioSys.init(); AudioSys.resume();
     hideOverlays();
     resetRun();
     S.state = 'playing';
@@ -1616,7 +1718,6 @@
     pipEl.classList.remove('hidden');
     pipEl.classList.toggle('two', is2P());
     bannerEl.classList.remove('show');
-    AudioSys.init(); AudioSys.resume();
     AudioSys.startEngine();
     requestWake();
     if (cam.on) startCamera();
@@ -2001,6 +2102,10 @@
     resize();
   }
 
+  function wakeAudio(){ if (AudioSys.ctx && AudioSys.ctx.state === 'suspended') AudioSys.unlock(); }
+  document.addEventListener('pointerdown', wakeAudio, { passive: true });
+  document.addEventListener('touchstart', wakeAudio, { passive: true });
+
   /* ============================================================
      init
   ============================================================ */
@@ -2083,7 +2188,8 @@
 
   function drawDivider2P(){
     ctx.save();
-    ctx.strokeStyle = 'rgba(255,255,255,.32)';
+    ctx.strokeStyle = 'rgba(255,255,255,.8)';
+    ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 4;
     ctx.lineWidth = Math.max(1.5, Math.min(W, H) * 0.0035);
     var dash = Math.max(8, W * 0.022);
     ctx.setLineDash([dash, dash]);
@@ -2133,6 +2239,8 @@
   }
 
   function drawScene(dt){
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, W, H);
     if (is2P()){ drawScene2P(dt); return; }
     drawSky(S.alt);
     drawSun(S.alt);
@@ -2155,7 +2263,7 @@
      debug / verification hook (not shown to players)
   ============================================================ */
   window.__heli = {
-    version: 1,
+    version: 3,
     state: function(){
       return {
         state: S.state, mode: MODE, alt: +S.alt.toFixed(2), maxAlt: +S.maxAlt.toFixed(2), goal: GOAL,
@@ -2172,7 +2280,13 @@
         stars: S.stars, score: S.score, items: S.items.length,
         mile: S.mile, arrived: S.arrived,
         banner: bannerEl.classList.contains('show') ? bannerEl.textContent : '',
-        view: { W: W, H: H, PPM: +PPM.toFixed(2), SC: +SC.toFixed(1) },
+        view: (function(){
+          var v = cam.video; var vr = v.getBoundingClientRect(); var cs = getComputedStyle(v);
+          return { W: W, H: H, PPM: +PPM.toFixed(2), SC: +SC.toFixed(1),
+            videoRect: { x: vr.x, y: vr.y, w: vr.width, h: vr.height }, videoFit: cs.objectFit, videoTransform: cs.transform, videoOpacity: cs.opacity,
+            live: v.classList.contains('live'), scrollW: document.documentElement.scrollWidth, scrollH: document.documentElement.scrollHeight,
+            innerW: window.innerWidth, innerH: window.innerHeight, canvasW: cv.width, canvasH: cv.height };
+        })(),
         camera: {
           on: cam.on, ready: cam.ready, denied: cam.denied, err: cam.err, hasStream: !!cam.stream,
           videoW: cam.video ? cam.video.videoWidth : 0, sens: cam.sens,

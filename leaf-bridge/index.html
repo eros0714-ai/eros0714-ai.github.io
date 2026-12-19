@@ -537,16 +537,32 @@
   var AudioSys = {
     ctx: null, master: null, muted: false,
     init: function(){
-      if (this.ctx){ this.resume(); return; }
+      // iOS / iPadOS Safari: create + resume + play a silent buffer SYNCHRONOUSLY inside the
+      // user gesture (click/pointerdown), BEFORE any await such as getUserMedia.
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
+      if (!this.ctx){
+        try {
+          this.ctx = new AC();
+          this.master = this.ctx.createGain();
+          this.master.gain.value = this.muted ? 0 : 0.6;
+          this.master.connect(this.ctx.destination);
+        } catch (e){ this.ctx = null; return; }
+      }
+      this.unlock();
+    },
+    unlock: function(){
+      var c = this.ctx;
+      if (!c) return;
+      try { var p = c.resume(); if (p && p.catch) p.catch(function(){}); } catch (e){}
+      // 1-sample silent buffer: unlocks WebKit audio inside the gesture
       try {
-        this.ctx = new AC();
-        this.master = this.ctx.createGain();
-        this.master.gain.value = this.muted ? 0 : 0.6;
-        this.master.connect(this.ctx.destination);
-        this.resume();
-      } catch (e){ this.ctx = null; }
+        var b = c.createBuffer(1, 1, 22050);
+        var s = c.createBufferSource();
+        s.buffer = b;
+        s.connect(c.destination);
+        s.start(0);
+      } catch (e){}
     },
     resume: function(){
       try { if (this.ctx && this.ctx.state !== 'running'){ var p = this.ctx.resume(); if (p && p.catch) p.catch(function(){}); } } catch (e){}
@@ -1673,7 +1689,9 @@
     }
   });
   window.addEventListener('pagehide', function(){ stopCamera(); });
-  document.addEventListener('pointerdown', function(){ AudioSys.init(); AudioSys.resume(); }, { passive: true });
+  function wakeAudio(){ if (AudioSys.ctx && AudioSys.ctx.state === 'suspended') AudioSys.unlock(); }
+  document.addEventListener('pointerdown', wakeAudio, { passive: true });
+  document.addEventListener('touchstart', wakeAudio, { passive: true });
   window.addEventListener('keydown', function(){ AudioSys.init(); AudioSys.resume(); }, { passive: true });
 
   /* ============================================================

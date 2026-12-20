@@ -1,0 +1,1813 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
+<title>슈퍼심플송 90곡 · 주제별 노래 목록</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:#fbf7ef}
+body{margin:0;background:#fbf7ef;color:#20242e;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(820px 430px at 10% -10%,#fff8e8 0%,rgba(255,248,232,0) 62%),radial-gradient(700px 400px at 102% -2%,#eef4ff 0%,rgba(238,244,255,0) 60%)}
+a{color:inherit}
+[hidden]{display:none !important}
+.wrap{--pad:clamp(15px,4vw,28px);max-width:1060px;margin:0 auto;padding:0 var(--pad) 60px}
+.hero{padding-top:22px}
+.brand{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:.04em;color:#83899a;border:1px solid #ece3d4;background:#fff;border-radius:999px;padding:4px 11px 4px 6px}
+.brand .b{width:19px;height:19px;border-radius:6px;background:#e2564c;color:#fff;display:grid;place-items:center;font-size:10.5px}
+h1{margin:14px 0 7px;font-size:clamp(21px,3.5vw,29px);line-height:1.25;letter-spacing:-.035em}
+.sub{margin:0;color:#565e6e;font-size:14px}
+.search{display:flex;align-items:center;gap:9px;margin-top:16px;padding:0 8px 0 13px;background:#fff;border:1.5px solid #ece3d4;border-radius:14px;box-shadow:0 1px 2px rgba(45,35,20,.04),0 14px 30px -18px rgba(45,35,20,.35);transition:border-color .15s,box-shadow .15s}
+.search:focus-within{border-color:#f0b4ad;box-shadow:0 0 0 4px rgba(226,86,76,.10)}
+.search .i{font-size:15px;opacity:.6}
+.search input{flex:1;min-width:0;border:0;outline:0;background:none;padding:14px 0;font-family:inherit;font-size:16px;color:inherit}
+.search input::placeholder{color:#a8aebc}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.clr{border:0;background:#f1ebdf;color:#6d7382;width:28px;height:28px;border-radius:50%;font-size:12px;cursor:pointer;display:none;line-height:1;flex:0 0 auto}
+.search.has .clr{display:block}
+.shead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 2px 12px}
+.shead h2{margin:0;font-size:15.5px;letter-spacing:-.02em}
+.shead .h{color:#8a91a1;font-size:12.5px;white-space:nowrap}
+.tiles{display:grid;gap:11px}
+@media(min-width:520px){.tiles{grid-template-columns:1fr 1fr;gap:13px}}
+@media(min-width:900px){.tiles{grid-template-columns:repeat(3,1fr);gap:15px}}
+.tile{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px;border:1px solid #ece3d4;border-radius:16px;background:linear-gradient(135deg,var(--cs) 0%,#fff 68%);box-shadow:0 1px 2px rgba(45,35,20,.04),0 12px 26px -16px rgba(45,35,20,.34);text-decoration:none;transition:transform .15s ease,box-shadow .15s ease;touch-action:manipulation}
+.tile:active{transform:scale(.988)}
+@media(hover:hover){.tile:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(45,35,20,.06),0 20px 34px -18px rgba(45,35,20,.42)}}
+.tile .em{width:42px;height:42px;border-radius:13px;background:#fff;border:1px solid rgba(255,255,255,.9);display:grid;place-items:center;font-size:21px;box-shadow:0 2px 7px rgba(45,35,20,.08)}
+.tile b{display:block;font-size:15.5px;letter-spacing:-.025em}
+.tile .s{display:block;margin-top:2px;font-size:11.5px;color:#8a91a1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .n{align-self:start;font-size:11px;font-weight:800;color:var(--c);background:#fff;border:1px solid rgba(0,0,0,.05);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.rcount{margin:20px 2px 12px;font-size:12.5px;color:#8a91a1}
+.rcount b{color:#20242e}
+.empty{margin:30px 0 0;padding:30px 16px;text-align:center;border:1.5px dashed #e6dccb;border-radius:16px;color:#8a91a1;font-size:13.5px;background:#fffdf9}
+.empty b{display:block;margin-bottom:5px;color:#565e6e;font-size:15px}
+body.in-topic .hero{display:none}
+body.in-topic{padding-top:0}
+.thead{position:sticky;top:var(--barh,0px);z-index:10;display:flex;align-items:center;gap:9px;margin:0 calc(-1 * var(--pad)) 15px;padding:calc(9px + env(safe-area-inset-top,0px)) var(--pad) 9px;background:rgba(251,247,239,.95);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid #efe7d8}
+.back{display:inline-flex;align-items:center;padding:8px 11px;border:1.5px solid #e7ddcb;background:#fff;border-radius:11px;font-size:12.5px;font-weight:800;text-decoration:none;color:#565e6e;white-space:nowrap;touch-action:manipulation}
+.back:active{background:#f6f0e4}
+.tn{display:flex;align-items:center;gap:7px;min-width:0;flex:1}
+.tn .em{font-size:19px;line-height:1}
+.tn b{font-size:16.5px;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tn i{font-style:normal;font-size:11.5px;color:#8a91a1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:620px){.tn i{display:none}}
+.cnt{font-size:11px;font-weight:800;color:var(--c);background:var(--cs);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.cards{display:grid;gap:11px}
+@media(min-width:500px){.cards{grid-template-columns:1fr 1fr}}
+@media(min-width:860px){.cards{grid-template-columns:repeat(3,1fr);gap:13px}}
+.song{display:flex;flex-direction:column;gap:6px;padding:12px 13px 13px;background:#fff;border:1px solid #ece3d4;border-radius:15px;box-shadow:0 1px 2px rgba(45,35,20,.04),0 10px 22px -16px rgba(45,35,20,.3)}
+.song .hd{display:flex;align-items:baseline;gap:7px;min-width:0}
+.song .no{flex:0 0 auto;font-size:10.5px;font-weight:800;letter-spacing:.05em;color:var(--c);background:var(--cs);border-radius:6px;padding:2px 6px}
+.song h3{margin:0;font-size:14.5px;letter-spacing:-.025em;line-height:1.3}
+.song .kr{margin:0;font-size:13.5px;font-weight:700;color:#454d5e;word-break:keep-all}
+.song .learn{margin:0;align-self:flex-start;font-size:11px;color:#6f7684;background:#f7f2e8;border:1px solid #efe7d7;border-radius:999px;padding:3px 8px;word-break:keep-all}
+.song .acts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:auto;padding-top:5px}
+.btn{display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:6px 3px;border-radius:11px;font-size:12.5px;font-weight:800;letter-spacing:-.02em;text-decoration:none;text-align:center;white-space:nowrap;touch-action:manipulation;transition:transform .08s,background .12s,filter .12s}
+.btn.v{background:var(--c);color:#fff;box-shadow:0 6px 14px -8px var(--c)}
+.btn.v:active{filter:brightness(.93);transform:scale(.98)}
+.btn.l{background:#fdf9f1;border:1.5px solid #e7ddcb;color:#565e6e}
+.btn.l:active{background:#f5eee0;transform:scale(.98)}
+.tt{align-self:flex-start;font-size:10.5px;font-weight:800;color:var(--c);background:var(--cs);border-radius:999px;padding:2px 8px;letter-spacing:.01em}
+.tnav{display:flex;justify-content:space-between;gap:10px;margin-top:30px;padding-top:16px;border-top:1px solid #ece3d4}
+.tnav a{font-size:12.5px;font-weight:800;color:#565e6e;text-decoration:none;padding:9px 12px;border:1.5px solid #e7ddcb;background:#fff;border-radius:11px;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;touch-action:manipulation}
+.tnav a:active{background:#f6f0e4}
+.foot{margin-top:38px;padding-top:16px;border-top:1px solid #ece3d4;color:#8a91a1;font-size:11.5px;line-height:1.8}
+a:focus-visible,button:focus-visible{outline:2.5px solid #e2564c;outline-offset:2px}
+.search input:focus-visible{outline:none}
+
+/* ===== 상단 장바구니 바 ===== */
+.sb{position:sticky;top:0;z-index:60;margin:0 calc(-1 * var(--pad));padding:calc(7px + env(safe-area-inset-top,0px)) var(--pad) 7px;background:rgba(251,247,239,.97);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid #efe7d8}
+.sb-in{display:flex;align-items:center;gap:8px;min-height:44px}
+.sb-t{flex:1 1 140px;min-width:0;font-size:12.5px;line-height:1.35;color:#8a91a1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb-t b{color:#20242e;font-size:13.5px;letter-spacing:-.02em}
+.sb-t i{font-style:normal;color:#9aa1b0;font-size:11.5px}
+.sb-btns{display:flex;align-items:center;gap:7px;flex:0 0 auto;margin-left:auto}
+.sb-cart,.sb-go{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:0 13px;border-radius:12px;font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;touch-action:manipulation;transition:transform .08s,filter .12s,background .12s}
+.sb-cart{border:1.5px solid #e7ddcb;background:#fff;color:#454d5e}
+.sb-cart:active{background:#f5eee0;transform:scale(.98)}
+.sb-go{border:0;background:#e2564c;color:#fff;box-shadow:0 6px 14px -8px #e2564c}
+.sb-go:active{filter:brightness(.93);transform:scale(.98)}
+.sb-go:disabled{background:#e9dfd2;color:#a8aebc;box-shadow:none;cursor:default}
+.sb-go.stop{background:#4a5263;box-shadow:0 6px 14px -8px #4a5263}
+.sb-tm{display:flex;align-items:center;gap:7px;margin-top:6px;padding:4px 5px 4px 12px;border-radius:13px;background:#fff3ef;border:1.5px solid #f6cdc6}
+.sb-clock{flex:1;min-width:0;font-size:16px;font-weight:800;letter-spacing:.01em;color:#c9483a;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sb-mini{min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid #f0c1b9;background:#fff;color:#c9483a;font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+.sb-mini:active{background:#fde7e2}
+@media(max-width:500px){
+  .sb-in{flex-wrap:wrap}
+  .sb-t{flex:1 1 100%;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .sb-btns{flex:1 1 100%;margin-left:0}
+  .sb-cart,.sb-go{flex:1 1 0}
+}
+@media(max-width:359px){ .sb-btns{gap:5px} .sb-cart,.sb-go{padding:0 6px;font-size:12px} .sb-mini{padding:0 9px} }
+
+/* ===== 곡 카드 담기 버튼 ===== */
+.song .hd{align-items:center}
+.song .hd h3{flex:1 1 auto;min-width:0}
+.hd .pick{flex:0 0 auto;margin-left:auto;min-height:44px;padding:0 11px;border-radius:12px;border:1.5px solid #e7ddcb;background:#fdf9f1;color:#565e6e;font-family:inherit;font-size:12px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;touch-action:manipulation;transition:transform .08s,background .12s,border-color .12s,color .12s}
+.hd .pick.on{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 6px 14px -9px var(--c)}
+.hd .pick:active{transform:scale(.97)}
+
+/* ===== 모달 공통 ===== */
+.ov{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center;background:rgba(30,26,20,.44);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+@media(min-width:640px){.ov{align-items:center;padding:20px}}
+body.modal-open{overflow:hidden}
+.sheet{width:100%;max-width:580px;max-height:92vh;max-height:92dvh;display:flex;flex-direction:column;background:#fbf7ef;border-radius:22px 22px 0 0;box-shadow:0 -10px 40px rgba(30,20,10,.28);overflow:hidden;animation:sheetUp .22s ease-out}
+@media(min-width:640px){.sheet{border-radius:22px;max-height:88vh;box-shadow:0 24px 60px -20px rgba(30,20,10,.45)}}
+@keyframes sheetUp{from{transform:translateY(26px);opacity:.55}to{transform:none;opacity:1}}
+.sh-hd{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:12px 14px 10px 16px;border-bottom:1px solid #efe7d8}
+.sh-hd h2{margin:0;flex:1;min-width:0;font-size:17px;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-x{flex:0 0 auto;width:44px;height:44px;padding:0;border-radius:50%;border:1.5px solid #e7ddcb;background:#fff;color:#6d7382;font-family:inherit;font-size:15px;line-height:1;cursor:pointer;touch-action:manipulation}
+.sh-x:active{background:#f5eee0}
+.sh-bd{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:2px 16px 12px}
+.sh-sec{padding:13px 0;border-bottom:1px dashed #e6dccb}
+.sh-sec:last-child{border-bottom:0}
+.sh-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.sh-t{margin:0 0 9px;font-size:14px;letter-spacing:-.02em;color:#20242e}
+.sh-row .sh-t{margin:0}
+.sh-badge{display:inline-block;margin-left:4px;padding:2px 9px;border-radius:999px;background:#fbe2dd;color:#c9483a;font-size:11px;font-weight:800;vertical-align:1px}
+.txt-b{min-height:44px;padding:0 8px;border:0;background:none;color:#8a91a1;font-family:inherit;font-size:12px;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer;touch-action:manipulation;white-space:nowrap}
+.txt-b:active{color:#c9483a}
+
+/* 장바구니 곡 목록 */
+.ci-list{display:flex;flex-direction:column;gap:9px}
+.ci{display:flex;flex-direction:column;gap:8px;padding:10px 11px 11px;background:#fff;border:1px solid #ece3d4;border-radius:14px;box-shadow:0 1px 2px rgba(45,35,20,.04)}
+.ci-t{display:flex;align-items:flex-start;gap:8px;min-width:0}
+.ci-no{flex:0 0 auto;margin-top:2px;font-size:10.5px;font-weight:800;letter-spacing:.05em;color:var(--c,#c9483a);background:var(--cs,#fbe2dd);border-radius:6px;padding:2px 6px}
+.ci-tt{min-width:0;flex:1}
+.ci-tt b{display:block;font-size:14px;letter-spacing:-.02em;word-break:keep-all;line-height:1.35}
+.ci-tt i{display:block;font-style:normal;font-size:12px;color:#6f7684;word-break:break-word;line-height:1.35}
+.ci-tt em{display:inline-block;margin-top:2px;font-style:normal;font-size:10.5px;color:#8a91a1}
+.ci-c{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.stp{display:inline-flex;align-items:center;gap:2px;border:1.5px solid #e7ddcb;border-radius:12px;background:#fdf9f1;padding:2px}
+.stp-b{width:44px;height:44px;padding:0;border:0;border-radius:10px;background:#fff;color:#454d5e;font-family:inherit;font-size:19px;font-weight:800;line-height:1;cursor:pointer;touch-action:manipulation;box-shadow:0 1px 2px rgba(45,35,20,.06)}
+.stp-b:active{background:#fbe2dd;color:#c9483a}
+.stp-b:disabled{opacity:.35;cursor:default}
+.stp-n{min-width:44px;text-align:center;font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;color:#20242e}
+.ci-sp{flex:1 1 0;min-width:0}
+.ci-m{display:inline-flex;gap:4px}
+.ci-m button,.ci-x{width:44px;height:44px;padding:0;border:1.5px solid #e7ddcb;border-radius:11px;background:#fff;color:#6d7382;font-family:inherit;font-size:15px;line-height:1;cursor:pointer;touch-action:manipulation}
+.ci-m button:active{background:#f5eee0}
+.ci-m button:disabled{opacity:.3;cursor:default}
+.ci-x{border-color:#f1d3cd;color:#c9483a}
+.ci-x:active{background:#fbe2dd}
+.ci-empty{padding:22px 12px;text-align:center;border:1.5px dashed #e6dccb;border-radius:14px;color:#8a91a1;font-size:12.5px;background:#fffdf9;line-height:1.7}
+.ci-empty b{display:block;color:#565e6e;font-size:14px}
+
+/* 재생 옵션 */
+.opt-row{display:flex;align-items:center;gap:10px;padding:2px 0 10px}
+.opt-tt{flex:1;min-width:0}
+.opt-tt b{display:block;font-size:13.5px;letter-spacing:-.02em}
+.opt-tt span{display:block;margin-top:2px;font-size:11.5px;color:#8a91a1;word-break:keep-all;line-height:1.45}
+.sw{position:relative;flex:0 0 auto;width:58px;height:44px;padding:0;border:0;background:transparent;cursor:pointer;touch-action:manipulation}
+.sw::before{content:"";position:absolute;left:2px;right:2px;top:6px;bottom:6px;border-radius:999px;background:#e0d5c2;transition:background .15s}
+.sw-k{position:absolute;top:9px;left:5px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(45,35,20,.28);transition:transform .15s}
+.sw[aria-checked="true"]::before{background:#e2564c}
+.sw[aria-checked="true"] .sw-k{transform:translateX(22px)}
+.opt-sub{margin:2px 0 7px;font-size:12.5px;font-weight:800;color:#565e6e}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #e7ddcb;background:#fff;color:#565e6e;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;touch-action:manipulation;transition:background .12s,border-color .12s,color .12s,transform .08s}
+.chip:active{transform:scale(.97)}
+.chip.on{background:#fbe2dd;border-color:#e2564c;color:#c9483a;box-shadow:0 0 0 2px rgba(226,86,76,.12)}
+.sum{margin-top:10px;padding:9px 11px;border-radius:11px;background:#f7f2e8;border:1px solid #efe7d7;font-size:12px;color:#565e6e;line-height:1.6;word-break:keep-all}
+.sum b{color:#20242e}
+
+/* 타이머 */
+.tm-live{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin-bottom:10px;padding:9px 10px 9px 12px;border-radius:14px;background:#fff3ef;border:1.5px solid #f6cdc6}
+.tm-live-l{flex:1 1 auto;display:flex;align-items:baseline;gap:8px;min-width:110px}
+.tm-live-l span{font-size:12px;font-weight:800;color:#c9483a}
+.tm-live-l b{font-size:24px;letter-spacing:-.01em;color:#c9483a;font-variant-numeric:tabular-nums}
+.tm-live-b{display:inline-flex;gap:6px;flex:0 0 auto}
+.btn-sm{min-height:44px;padding:0 12px;border-radius:11px;border:1.5px solid #e7ddcb;background:#fff;color:#454d5e;font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;touch-action:manipulation;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn-sm:active{background:#f5eee0}
+.tm-live .btn-sm{border-color:#f0c1b9;color:#c9483a}
+.tm-custom{display:flex;align-items:center;gap:7px;margin-top:9px;flex-wrap:wrap}
+.tm-custom label{font-size:12.5px;font-weight:800;color:#565e6e}
+.tm-custom input{width:84px;min-height:44px;padding:0 10px;border-radius:11px;border:1.5px solid #e7ddcb;background:#fff;font-family:inherit;font-size:15px;font-weight:800;color:#20242e;text-align:center;-moz-appearance:textfield}
+.tm-custom input:focus{outline:none;border-color:#f0b4ad;box-shadow:0 0 0 4px rgba(226,86,76,.1)}
+.tm-custom span{font-size:13px;color:#565e6e}
+.hint{margin:9px 0 0;font-size:11.5px;color:#8a91a1;line-height:1.55;word-break:keep-all}
+.sh-ft{flex:0 0 auto;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid #efe7d8;background:#fffdf9}
+.sh-go{width:100%;min-height:50px;border:0;border-radius:14px;background:#e2564c;color:#fff;font-family:inherit;font-size:15px;font-weight:800;letter-spacing:-.02em;cursor:pointer;box-shadow:0 8px 18px -10px #e2564c;touch-action:manipulation}
+.sh-go:active{filter:brightness(.93)}
+.sh-go:disabled{background:#e9dfd2;color:#a8aebc;box-shadow:none;cursor:default}
+
+/* ===== 플레이어 모달 ===== */
+.sheet.pm{max-width:600px}
+.pm-video{flex:0 0 auto;position:relative;width:100%;aspect-ratio:16/9;background:#14161b;overflow:hidden}
+.pm-video iframe,.pm-video #ytPlayer{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pm.is-file .pm-video{display:none}
+.pm-file{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:18px 18px 12px;background:linear-gradient(180deg,#fff8ec,#fbf7ef)}
+.pm-file-i{font-size:32px;line-height:1}
+.pm-file b{font-size:16px;letter-spacing:-.03em}
+.pm-file p{margin:0;font-size:12.5px;color:#565e6e;line-height:1.6;word-break:keep-all}
+.pm-link{margin-top:6px;border-color:#e2564c;background:#e2564c;color:#fff}
+.pm-link:active{background:#cf4a41}
+.pm-info{display:flex;align-items:center;gap:10px;padding:12px 16px 4px}
+.pm-song{flex:1;min-width:0;display:flex;align-items:center;gap:9px}
+.pm-em{flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:#fff;border:1px solid #ece3d4;display:grid;place-items:center;font-size:20px}
+.pm-song .t{min-width:0}
+.pm-song b{display:block;font-size:15px;letter-spacing:-.02em;word-break:keep-all;line-height:1.35}
+.pm-song i{display:block;font-style:normal;font-size:12px;color:#6f7684;line-height:1.35}
+.pm-pos{flex:0 0 auto;font-size:12px;font-weight:800;color:#8a91a1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pm-tm{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:8px 16px 0;padding:5px 5px 5px 12px;border-radius:13px;background:#fff3ef;border:1.5px solid #f6cdc6}
+.pm-tm>span{flex:1;min-width:110px;font-size:12.5px;font-weight:800;color:#c9483a}
+.pm-tm b{font-size:19px;font-variant-numeric:tabular-nums}
+.pm-tm .btn-sm{border-color:#f0c1b9;color:#c9483a}
+.pm-msg{margin:10px 16px 0}
+.pm-end{padding:14px 12px;border-radius:14px;background:#fff3ef;border:1.5px solid #f6cdc6;text-align:center}
+.pm-end b{display:block;font-size:14.5px;letter-spacing:-.02em;color:#20242e;word-break:keep-all;line-height:1.45}
+.pm-end p{margin:5px 0 0;font-size:12px;color:#565e6e;line-height:1.55;word-break:keep-all}
+.pm-end-b{display:flex;justify-content:center;gap:7px;margin-top:10px;flex-wrap:wrap}
+.pm-end-b .btn-sm{min-height:44px}
+.pm-end-b .pm-again{border-color:#e2564c;background:#e2564c;color:#fff}
+.pm-note{margin:10px 16px 0;padding:9px 11px;border-radius:11px;background:#f7f2e8;border:1px solid #efe7d7;font-size:12px;color:#565e6e;line-height:1.5}
+.pm-ctl{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px))}
+.pm-b{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;padding:4px;border-radius:13px;border:1.5px solid #e7ddcb;background:#fff;color:#454d5e;font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.02em;cursor:pointer;touch-action:manipulation}
+.pm-b:active{background:#f5eee0}
+.pm-main{border-color:#e2564c;background:#e2564c;color:#fff;box-shadow:0 6px 14px -8px #e2564c}
+.pm-main:active{background:#cf4a41}
+.pm-stop{color:#c9483a}
+.pm.is-file .pm-ctl{grid-template-columns:1fr}
+.pm.is-file .pm-ctl .pm-b:not(.pm-stop){display:none}
+.pm.is-file .pm-ctl .pm-stop{flex-direction:row;gap:6px;min-height:48px;font-size:13px}
+
+/* 토스트 */
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:200;transform:translate(-50%,14px);max-width:min(88vw,440px);padding:11px 17px;border-radius:999px;background:#2b2f3a;color:#fff;font-size:12.5px;font-weight:700;letter-spacing:-.01em;text-align:center;box-shadow:0 12px 30px -10px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.ns{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="sb" id="sb">
+  <div class="sb-in">
+    <div class="sb-t" id="sbTxt">노래 카드의 <b>🛒 담기</b>를 눌러 장바구니에 담아 보세요</div>
+    <div class="sb-btns">
+      <button class="sb-cart" id="sbCart" type="button">🛒 장바구니</button>
+      <button class="sb-go" id="sbGo" type="button" disabled>▶ 재생 시작</button>
+    </div>
+  </div>
+  <div class="sb-tm" id="sbTm" hidden>
+    <span class="sb-clock" id="sbClock" aria-live="off">⏱️ 00:00</span>
+    <button class="sb-mini" id="sbAdd5" type="button">+5분</button>
+    <button class="sb-mini" id="sbTmOff" type="button">타이머 끄기</button>
+  </div>
+</div>
+
+<header class="hero" id="hero">
+  <span class="brand"><span class="b">♪</span>SUPER SIMPLE SONGS · 90곡 목록</span>
+  <h1>아이와 함께 부를 노래 90곡</h1>
+  <p class="sub">6가지 주제 · 90곡 · 곡마다 유튜브 영상과 가사·활동지로 바로 열립니다.<br>마음에 드는 곡은 <b>🛒 담기</b>로 장바구니에 담고, <b>🔀 셔플 · 🔁 반복 · ⏱️ 타이머</b>를 골라 위 <b>▶ 재생 시작</b>으로 들어 보세요.</p>
+  <div class="search" id="search">
+    <span class="i" aria-hidden="true">🔍</span>
+    <input id="q" type="search" inputmode="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="곡 제목·표현 검색 (예: 상어, bus)" aria-label="곡 검색">
+    <button class="clr" id="clr" type="button" aria-label="검색어 지우기">✕</button>
+  </div>
+</header>
+
+<main>
+<section id="home">
+  <div id="tilesArea">
+    <div class="shead"><h2>주제별로 골라 보기</h2><span class="h">주제를 누르면 15곡이 펼쳐져요</span></div>
+    <div class="tiles">
+<a class="tile" href="#/A" style="--c:#c9483a;--cs:#fbe2dd"><span class="em">👋</span><span class="tb"><b>인사 · 하루</b><span class="s">Hello! · Bye Bye Goodbye 외 13곡</span></span><span class="n">15곡</span></a>
+<a class="tile" href="#/B" style="--c:#1f7f63;--cs:#d9f0e6"><span class="em">🐘</span><span class="tb"><b>동물</b><span class="s">Old MacDonald Had A Farm · Baby Shark 외 13곡</span></span><span class="n">15곡</span></a>
+<a class="tile" href="#/C" style="--c:#6250c0;--cs:#e6e1fa"><span class="em">🙆</span><span class="tb"><b>몸 · 율동</b><span class="s">Head Shoulders Knees &amp; Toes · Open Shut Them 외 13곡</span></span><span class="n">15곡</span></a>
+<a class="tile" href="#/D" style="--c:#a06a08;--cs:#fae9c8"><span class="em">🔢</span><span class="tb"><b>숫자 · 색 · 모양</b><span class="s">Seven Steps · Count Down &amp; Move 외 13곡</span></span><span class="n">15곡</span></a>
+<a class="tile" href="#/E" style="--c:#1d6f9e;--cs:#dcecf8"><span class="em">☀️</span><span class="tb"><b>날씨 · 자연</b><span class="s">Rain Rain Go Away · How's The Weather? 외 13곡</span></span><span class="n">15곡</span></a>
+<a class="tile" href="#/F" style="--c:#a8457d;--cs:#f9e2ee"><span class="em">🎶</span><span class="tb"><b>동요 · 자장가</b><span class="s">The Wheels On The Bus · Row Row Row Your Boat 외 13곡</span></span><span class="n">15곡</span></a>
+    </div>
+  </div>
+  <div id="results" hidden>
+    <p class="rcount" id="resCount" aria-live="polite"></p>
+    <div class="cards" id="resList"></div>
+    <div class="empty" id="resEmpty" hidden><b>찾는 곡이 없어요</b>다른 낱말로 검색해 보세요. 예) 상어 · bus · 숫자 · 동물</div>
+  </div>
+</section>
+
+<section class="view" id="v-A" data-topic="A" data-name="인사 · 하루" data-em="👋" data-c="#c9483a" data-cs="#fbe2dd" style="--c:#c9483a;--cs:#fbe2dd" hidden>
+<div class="thead">
+<a class="back" href="#/">← 전체 주제</a>
+<div class="tn"><span class="em">👋</span><b>인사 · 하루</b><i>Hello &amp; Daily</i></div>
+<span class="cnt">15곡</span>
+</div>
+<div class="cards">
+<article class="song" data-vid="tVlcKp3bWH8">
+<div class="hd"><span class="no">01</span><h3>Hello!</h3><button class="pick" type="button" data-vid="tVlcKp3bWH8" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">👋안녕!</p>
+<p class="learn">인사하기 · 이름 말하기</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/tVlcKp3bWH8" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/hello/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="PraN5ZoSjiY">
+<div class="hd"><span class="no">02</span><h3>Bye Bye Goodbye</h3><button class="pick" type="button" data-vid="PraN5ZoSjiY" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🚪안녕, 잘 가</p>
+<p class="learn">헤어질 때 인사하기</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/PraN5ZoSjiY" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/bye-bye-goodbye/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="1Ziku4FLka4">
+<div class="hd"><span class="no">03</span><h3>Good Morning, Mr. Rooster</h3><button class="pick" type="button" data-vid="1Ziku4FLka4" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🐓좋은 아침, 수탉 아저씨</p>
+<p class="learn">아침 인사 · 동물 소리</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/1Ziku4FLka4" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/good-morning-mr-rooster/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="S4Z841ktMNQ">
+<div class="hd"><span class="no">04</span><h3>Brush Your Teeth</h3><button class="pick" type="button" data-vid="S4Z841ktMNQ" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🪥이를 닦아요</p>
+<p class="learn">양치 습관 · 위아래 안쪽</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/S4Z841ktMNQ" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/brush-your-teeth/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="-jBfb33_KHU">
+<div class="hd"><span class="no">05</span><h3>Put On Your Shoes</h3><button class="pick" type="button" data-vid="-jBfb33_KHU" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">👟신발을 신어요</p>
+<p class="learn">옷 입기 · 준비하기</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/-jBfb33_KHU" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/put-on-your-shoes/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="SFE0mMWbA-Y">
+<div class="hd"><span class="no">06</span><h3>Clean Up!</h3><button class="pick" type="button" data-vid="SFE0mMWbA-Y" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🧹정리해요!</p>
+<p class="learn">정리 정돈 · 치우기</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/SFE0mMWbA-Y" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/clean-up/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="jpyb_uyNaEI">
+<div class="hd"><span class="no">07</span><h3>Are You Hungry?</h3><button class="pick" type="button" data-vid="jpyb_uyNaEI" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🍎배고파요?</p>
+<p class="learn">배고파요 · 음식 이름</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/jpyb_uyNaEI" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/are-you-hungry/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="fN1Cyr0ZK9M">
+<div class="hd"><span class="no">08</span><h3>Hello Hello!</h3><button class="pick" type="button" data-vid="fN1Cyr0ZK9M" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🙋안녕 안녕!</p>
+<p class="learn">인사 · 이름 묻고 답하기</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/fN1Cyr0ZK9M" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/hello-hello/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="UQfvAlmr5g0">
+<div class="hd"><span class="no">09</span><h3>See You Later, Alligator</h3><button class="pick" type="button" data-vid="UQfvAlmr5g0" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🐊나중에 봐, 악어야</p>
+<p class="learn">헤어질 때 인사 · 라임</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/UQfvAlmr5g0" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/see-you-later-alligator/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="n6c0LRZcxSg">
+<div class="hd"><span class="no">10</span><h3>The Hand Washing Song</h3><button class="pick" type="button" data-vid="n6c0LRZcxSg" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🧼손 씻기 노래</p>
+<p class="learn">손 씻기 순서</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/n6c0LRZcxSg" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/the-hand-washing-song/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="4XLQpRI_wOQ">
+<div class="hd"><span class="no">11</span><h3>This Is The Way</h3><button class="pick" type="button" data-vid="4XLQpRI_wOQ" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🪥이렇게 해요</p>
+<p class="learn">아침 준비 · 씻고 입기</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/4XLQpRI_wOQ" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/this-is-the-way/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="aUgy3u5Mvzk">
+<div class="hd"><span class="no">12</span><h3>The Bath Song</h3><button class="pick" type="button" data-vid="aUgy3u5Mvzk" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🛁목욕 노래</p>
+<p class="learn">목욕 · 몸 부위 씻기</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/aUgy3u5Mvzk" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/bath-song/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="frN3nvhIHUk">
+<div class="hd"><span class="no">13</span><h3>Do You Like Broccoli Ice Cream?</h3><button class="pick" type="button" data-vid="frN3nvhIHUk" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🥦브로콜리 아이스크림 좋아해?</p>
+<p class="learn">좋아요 · 싫어요 · 음식</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/frN3nvhIHUk" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/do-you-like-broccoli-ice-cream/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="XgTNWZMpzFo">
+<div class="hd"><span class="no">14</span><h3>Uh-huh!</h3><button class="pick" type="button" data-vid="XgTNWZMpzFo" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">👍응, 좋아!</p>
+<p class="learn">좋아요 · 응 · 아니</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/XgTNWZMpzFo" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/uh-huh/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="Ir_aVUKUCQs">
+<div class="hd"><span class="no">15</span><h3>Apples &amp; Bananas</h3><button class="pick" type="button" data-vid="Ir_aVUKUCQs" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🍌사과랑 바나나</p>
+<p class="learn">과일 · 모음 소리 놀이</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/Ir_aVUKUCQs" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/apples-and-bananas/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+</div>
+<nav class="tnav"><a href="#/F">← 동요 · 자장가</a><a href="#/B">동물 →</a></nav>
+</section>
+
+<section class="view" id="v-B" data-topic="B" data-name="동물" data-em="🐘" data-c="#1f7f63" data-cs="#d9f0e6" style="--c:#1f7f63;--cs:#d9f0e6" hidden>
+<div class="thead">
+<a class="back" href="#/">← 전체 주제</a>
+<div class="tn"><span class="em">🐘</span><b>동물</b><i>Animals</i></div>
+<span class="cnt">15곡</span>
+</div>
+<div class="cards">
+<article class="song" data-vid="_6HzoUcx3eo">
+<div class="hd"><span class="no">01</span><h3>Old MacDonald Had A Farm</h3><button class="pick" type="button" data-vid="_6HzoUcx3eo" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🚜맥도날드 아저씨네 농장</p>
+<p class="learn">농장 동물 · 동물 소리</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/_6HzoUcx3eo" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/old-macdonald-had-a-farm-2018/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="4yjpV33qHCo">
+<div class="hd"><span class="no">02</span><h3>Baby Shark</h3><button class="pick" type="button" data-vid="4yjpV33qHCo" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🦈아기 상어</p>
+<p class="learn">가족 이름 · 상어 가족</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/4yjpV33qHCo" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/baby-shark/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="pZw9veQ76fo">
+<div class="hd"><span class="no">03</span><h3>Five Little Ducks</h3><button class="pick" type="button" data-vid="pZw9veQ76fo" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🦆아기 오리 다섯 마리</p>
+<p class="learn">5부터 거꾸로 세기</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/pZw9veQ76fo" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/five-little-ducks/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="GoSq-yZcJ-4">
+<div class="hd"><span class="no">04</span><h3>Walking In The Jungle</h3><button class="pick" type="button" data-vid="GoSq-yZcJ-4" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🌴정글을 걸어요</p>
+<p class="learn">동물 이름 · 걷기 동작</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/GoSq-yZcJ-4" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/walking-in-the-jungle/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="OwRmivbNgQk">
+<div class="hd"><span class="no">05</span><h3>Let's Go To The Zoo</h3><button class="pick" type="button" data-vid="OwRmivbNgQk" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🐘동물원에 가요</p>
+<p class="learn">동물원 동물 · 흉내내기</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/OwRmivbNgQk" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/lets-go-to-the-zoo/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="ZhODBFQ2-bQ">
+<div class="hd"><span class="no">06</span><h3>Five Little Monkeys</h3><button class="pick" type="button" data-vid="ZhODBFQ2-bQ" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🐒원숭이 다섯 마리</p>
+<p class="learn">5부터 하나씩 빼기</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/ZhODBFQ2-bQ" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/five-little-monkeys/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="zXEq-QO3xTg">
+<div class="hd"><span class="no">07</span><h3>The Animals On The Farm</h3><button class="pick" type="button" data-vid="zXEq-QO3xTg" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🐄농장의 동물들</p>
+<p class="learn">농장 동물 · 동물 소리</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/zXEq-QO3xTg" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/animals-on-the-farm/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="DFYoRju7NCE">
+<div class="hd"><span class="no">08</span><h3>The Fish Go Swimming</h3><button class="pick" type="button" data-vid="DFYoRju7NCE" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🐟물고기가 헤엄쳐요</p>
+<p class="learn">바다 동물 · 세기</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/DFYoRju7NCE" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/the-fish-go-swimming/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="TjmGTbNLj6Q">
+<div class="hd"><span class="no">09</span><h3>10 Little Dinosaurs</h3><button class="pick" type="button" data-vid="TjmGTbNLj6Q" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🦖공룡 열 마리</p>
+<p class="learn">1부터 10까지 · 공룡</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/TjmGTbNLj6Q" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/ten-little-dinosaurs/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="KCLjdL8g-8s">
+<div class="hd"><span class="no">10</span><h3>The Bear Went Over The Mountain</h3><button class="pick" type="button" data-vid="KCLjdL8g-8s" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🐻곰이 산을 넘어갔어요</p>
+<p class="learn">곰 · 산 · 보다</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/KCLjdL8g-8s" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/bear-went-over-the-mountain/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="l5NGZaQ66Cg">
+<div class="hd"><span class="no">11</span><h3>Down By The Bay</h3><button class="pick" type="button" data-vid="l5NGZaQ66Cg" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🦆바닷가에서</p>
+<p class="learn">라임 · 동물 · 상상</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/l5NGZaQ66Cg" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/down-by-the-bay/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="YE7PiTwhTQk">
+<div class="hd"><span class="no">12</span><h3>Mary Had A Kangaroo</h3><button class="pick" type="button" data-vid="YE7PiTwhTQk" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🦘메리의 캥거루</p>
+<p class="learn">동물 · 어디든 따라가요</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/YE7PiTwhTQk" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/mary-had-a-kangaroo/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="xbSSm_p782c">
+<div class="hd"><span class="no">13</span><h3>Walking In The Forest</h3><button class="pick" type="button" data-vid="xbSSm_p782c" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🌲숲속을 걸어요</p>
+<p class="learn">숲 동물 · 걷기 동작</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/xbSSm_p782c" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/walking-in-the-forest/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="Ujx2Z8Y4f2o">
+<div class="hd"><span class="no">14</span><h3>I'm A Baby Fish</h3><button class="pick" type="button" data-vid="Ujx2Z8Y4f2o" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🐠나는 아기 물고기</p>
+<p class="learn">물고기 · 헤엄 동작</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/Ujx2Z8Y4f2o" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/im-a-baby-fish/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="2S__fbCGwOM">
+<div class="hd"><span class="no">15</span><h3>The Ants Go Marching</h3><button class="pick" type="button" data-vid="2S__fbCGwOM" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🐜개미가 행진해요</p>
+<p class="learn">1부터 세기 · 행진</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/2S__fbCGwOM" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/ants-go-marching/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+</div>
+<nav class="tnav"><a href="#/A">← 인사 · 하루</a><a href="#/C">몸 · 율동 →</a></nav>
+</section>
+
+<section class="view" id="v-C" data-topic="C" data-name="몸 · 율동" data-em="🙆" data-c="#6250c0" data-cs="#e6e1fa" style="--c:#6250c0;--cs:#e6e1fa" hidden>
+<div class="thead">
+<a class="back" href="#/">← 전체 주제</a>
+<div class="tn"><span class="em">🙆</span><b>몸 · 율동</b><i>Body &amp; Action</i></div>
+<span class="cnt">15곡</span>
+</div>
+<div class="cards">
+<article class="song" data-vid="3KdzRdrBJeM">
+<div class="hd"><span class="no">01</span><h3>Head Shoulders Knees &amp; Toes</h3><button class="pick" type="button" data-vid="3KdzRdrBJeM" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🙆머리 어깨 무릎 발</p>
+<p class="learn">몸 이름 · 머리부터 발까지</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/3KdzRdrBJeM" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/head-shoulders-knees-and-toes/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="RNUZBHlRH4Y">
+<div class="hd"><span class="no">02</span><h3>Open Shut Them</h3><button class="pick" type="button" data-vid="RNUZBHlRH4Y" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">👐손을 펴요 쥐어요</p>
+<p class="learn">손 동작 · 열고 닫기</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/RNUZBHlRH4Y" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/open-shut-them/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="P-uznC3AmaE">
+<div class="hd"><span class="no">03</span><h3>Walking Walking</h3><button class="pick" type="button" data-vid="P-uznC3AmaE" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🚶걸어요 걸어요</p>
+<p class="learn">걷기 · 뛰기 · 멈추기</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/P-uznC3AmaE" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/walking-walking/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="wqvQAcloTRQ">
+<div class="hd"><span class="no">04</span><h3>If You're Happy</h3><button class="pick" type="button" data-vid="wqvQAcloTRQ" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">😊기쁘면 손뼉을</p>
+<p class="learn">감정 · 손뼉 발구르기</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/wqvQAcloTRQ" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/if-youre-happy/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="EqVHR2vIwIE">
+<div class="hd"><span class="no">05</span><h3>One Little Finger</h3><button class="pick" type="button" data-vid="EqVHR2vIwIE" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">☝️손가락 하나</p>
+<p class="learn">손가락 · 위아래 방향</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/EqVHR2vIwIE" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/one-little-finger/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="ALcL3MuU4xQ">
+<div class="hd"><span class="no">06</span><h3>Make A Circle</h3><button class="pick" type="button" data-vid="ALcL3MuU4xQ" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">⭕동그라미를 만들어요</p>
+<p class="learn">동그라미 · 크게 작게</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/ALcL3MuU4xQ" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/make-a-circle/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="JV-D_K4drsA">
+<div class="hd"><span class="no">07</span><h3>The Pinocchio</h3><button class="pick" type="button" data-vid="JV-D_K4drsA" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🤸피노키오</p>
+<p class="learn">몸 동작 · 왼쪽 오른쪽</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/JV-D_K4drsA" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/pinocchio/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="GukdT4gUlZs">
+<div class="hd"><span class="no">08</span><h3>Wag Your Tail</h3><button class="pick" type="button" data-vid="GukdT4gUlZs" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🐕꼬리를 흔들어요</p>
+<p class="learn">동물 동작 흉내</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/GukdT4gUlZs" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/wag-your-tail/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="Pbl4BNkAq_U">
+<div class="hd"><span class="no">09</span><h3>The Skeleton Dance</h3><button class="pick" type="button" data-vid="Pbl4BNkAq_U" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">💀해골 춤</p>
+<p class="learn">뼈 · 몸 연결 · 춤</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/Pbl4BNkAq_U" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/skeleton-dance/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="-iMGSD_35pM">
+<div class="hd"><span class="no">10</span><h3>Stand Up, Sit Down</h3><button class="pick" type="button" data-vid="-iMGSD_35pM" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🪑일어나요 앉아요</p>
+<p class="learn">서기 · 앉기 · 반대말</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/-iMGSD_35pM" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/stand-up-sit-down/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="W9rX6ApYqjo">
+<div class="hd"><span class="no">11</span><h3>This Is A Happy Face</h3><button class="pick" type="button" data-vid="W9rX6ApYqjo" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">😄이건 행복한 얼굴</p>
+<p class="learn">표정 · 감정 단어</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/W9rX6ApYqjo" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/this-is-a-happy-face/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="iDVJZlr3LM0">
+<div class="hd"><span class="no">12</span><h3>Teddy Bear, Teddy Bear</h3><button class="pick" type="button" data-vid="iDVJZlr3LM0" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🧸곰인형아 곰인형아</p>
+<p class="learn">돌기 · 만지기 · 동작</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/iDVJZlr3LM0" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/teddy-bear-teddy-bear/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="_Ir0Mc6Qilo">
+<div class="hd"><span class="no">13</span><h3>Yes, I Can!</h3><button class="pick" type="button" data-vid="_Ir0Mc6Qilo" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">💪응, 할 수 있어!</p>
+<p class="learn">할 수 있어요 · 동물 동작</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/_Ir0Mc6Qilo" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/yes-i-can/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="eClGqjHz790">
+<div class="hd"><span class="no">14</span><h3>If You're Happy... Shout Hoo-ray</h3><button class="pick" type="button" data-vid="eClGqjHz790" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🙌기쁘면 만세!</p>
+<p class="learn">감정 · 손뼉 · 만세</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/eClGqjHz790" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/if-youre-happy-and-you-know-it/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="yNDuIGc_BFo">
+<div class="hd"><span class="no">15</span><h3>Can You Make A Happy Face?</h3><button class="pick" type="button" data-vid="yNDuIGc_BFo" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🙂행복한 얼굴 할 수 있어?</p>
+<p class="learn">표정 짓기 · 감정</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/yNDuIGc_BFo" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/can-you-make-a-happy-face/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+</div>
+<nav class="tnav"><a href="#/B">← 동물</a><a href="#/D">숫자 · 색 · 모양 →</a></nav>
+</section>
+
+<section class="view" id="v-D" data-topic="D" data-name="숫자 · 색 · 모양" data-em="🔢" data-c="#a06a08" data-cs="#fae9c8" style="--c:#a06a08;--cs:#fae9c8" hidden>
+<div class="thead">
+<a class="back" href="#/">← 전체 주제</a>
+<div class="tn"><span class="em">🔢</span><b>숫자 · 색 · 모양</b><i>Numbers &amp; Shapes</i></div>
+<span class="cnt">15곡</span>
+</div>
+<div class="cards">
+<article class="song" data-vid="-CJUvZM3Ix8">
+<div class="hd"><span class="no">01</span><h3>Seven Steps</h3><button class="pick" type="button" data-vid="-CJUvZM3Ix8" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">7️⃣일곱 걸음</p>
+<p class="learn">1부터 7까지 세기</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/-CJUvZM3Ix8" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/seven-steps/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="ShqXL-zfLxY">
+<div class="hd"><span class="no">02</span><h3>Count Down &amp; Move</h3><button class="pick" type="button" data-vid="ShqXL-zfLxY" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🔟거꾸로 세고 움직여요</p>
+<p class="learn">거꾸로 세기 · 동작</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/ShqXL-zfLxY" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/count-down-and-move/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="TdDypyS_5zE">
+<div class="hd"><span class="no">03</span><h3>Ten In The Bed</h3><button class="pick" type="button" data-vid="TdDypyS_5zE" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🛏️침대에 열 명</p>
+<p class="learn">10부터 하나씩 빼기</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/TdDypyS_5zE" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/ten-in-the-bed/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="Vr-L6q4vbWU">
+<div class="hd"><span class="no">04</span><h3>Counting Bananas</h3><button class="pick" type="button" data-vid="Vr-L6q4vbWU" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🍌바나나 세기</p>
+<p class="learn">바나나 세기 · 원숭이</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/Vr-L6q4vbWU" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/counting-bananas/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="jYAWf8Y91hA">
+<div class="hd"><span class="no">05</span><h3>I See Something Blue</h3><button class="pick" type="button" data-vid="jYAWf8Y91hA" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🔵파란 것이 보여요</p>
+<p class="learn">색깔 찾기 · 파랑</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/jYAWf8Y91hA" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/i-see-something-blue/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="TJhfl5vdxp4">
+<div class="hd"><span class="no">06</span><h3>The Shape Song #1</h3><button class="pick" type="button" data-vid="TJhfl5vdxp4" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🔺모양 노래 1</p>
+<p class="learn">모양 이름 · 그리기</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/TJhfl5vdxp4" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/shape-song-1/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="TtX8yVEF0-w">
+<div class="hd"><span class="no">07</span><h3>Five Little Speckled Frogs</h3><button class="pick" type="button" data-vid="TtX8yVEF0-w" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🐸점박이 개구리 다섯 마리</p>
+<p class="learn">5부터 하나씩 빼기</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/TtX8yVEF0-w" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/five-little-speckled-frogs/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="S84fcGdEULk">
+<div class="hd"><span class="no">08</span><h3>Counting Up To 20</h3><button class="pick" type="button" data-vid="S84fcGdEULk" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">2️⃣20까지 세기</p>
+<p class="learn">1부터 20까지 세기</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/S84fcGdEULk" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/counting-up-to-20/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="Asb8N0nz9OI">
+<div class="hd"><span class="no">09</span><h3>I See Something Pink</h3><button class="pick" type="button" data-vid="Asb8N0nz9OI" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🩷분홍 것이 보여요</p>
+<p class="learn">색깔 찾기 · 분홍</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/Asb8N0nz9OI" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/i-see-something-pink/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="03pyY9C2Pm8">
+<div class="hd"><span class="no">10</span><h3>The Shape Song #2</h3><button class="pick" type="button" data-vid="03pyY9C2Pm8" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">⭐모양 노래 2</p>
+<p class="learn">별 · 타원 · 모양 이름</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/03pyY9C2Pm8" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/shape-song-2/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="efMHLkyb7ho">
+<div class="hd"><span class="no">11</span><h3>One Potato, Two Potatoes</h3><button class="pick" type="button" data-vid="efMHLkyb7ho" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🥔감자 하나 감자 둘</p>
+<p class="learn">세기 · 손 놀이</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/efMHLkyb7ho" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/one-potato-two-potatoes/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="wceMsYSyNUQ">
+<div class="hd"><span class="no">12</span><h3>The Rainbow Song</h3><button class="pick" type="button" data-vid="wceMsYSyNUQ" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🌈무지개 노래</p>
+<p class="learn">무지개 색깔 순서</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/wceMsYSyNUQ" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/rainbow-song/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="MgmIHtp-ZQM">
+<div class="hd"><span class="no">13</span><h3>The Alphabet Song</h3><button class="pick" type="button" data-vid="MgmIHtp-ZQM" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🔤알파벳 노래</p>
+<p class="learn">A부터 Z까지</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/MgmIHtp-ZQM" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/alphabet-song/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="BG_B_0d5zZQ">
+<div class="hd"><span class="no">14</span><h3>The Alphabet Chant</h3><button class="pick" type="button" data-vid="BG_B_0d5zZQ" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🅰️알파벳 챈트</p>
+<p class="learn">알파벳 · 리듬 · 단어</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/BG_B_0d5zZQ" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/alphabet-chant/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="_P3ImxCda74">
+<div class="hd"><span class="no">15</span><h3>Let's Count To 100</h3><button class="pick" type="button" data-vid="_P3ImxCda74" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">💯100까지 세기</p>
+<p class="learn">10씩 · 100까지</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/_P3ImxCda74" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/lets-count-to-100/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+</div>
+<nav class="tnav"><a href="#/C">← 몸 · 율동</a><a href="#/E">날씨 · 자연 →</a></nav>
+</section>
+
+<section class="view" id="v-E" data-topic="E" data-name="날씨 · 자연" data-em="☀️" data-c="#1d6f9e" data-cs="#dcecf8" style="--c:#1d6f9e;--cs:#dcecf8" hidden>
+<div class="thead">
+<a class="back" href="#/">← 전체 주제</a>
+<div class="tn"><span class="em">☀️</span><b>날씨 · 자연</b><i>Weather &amp; Nature</i></div>
+<span class="cnt">15곡</span>
+</div>
+<div class="cards">
+<article class="song" data-vid="LFrKYjrIDs8">
+<div class="hd"><span class="no">01</span><h3>Rain Rain Go Away</h3><button class="pick" type="button" data-vid="LFrKYjrIDs8" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🌧️비야 비야 그쳐라</p>
+<p class="learn">비 · 날씨 · 부탁하기</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/LFrKYjrIDs8" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/rain-rain-go-away/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="rD6FRDd9Hew">
+<div class="hd"><span class="no">02</span><h3>How's The Weather?</h3><button class="pick" type="button" data-vid="rD6FRDd9Hew" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">⛅날씨가 어때요?</p>
+<p class="learn">날씨 묻고 답하기</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/rD6FRDd9Hew" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/hows-the-weather/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="hlzvrEfyL2Y">
+<div class="hd"><span class="no">03</span><h3>Mr. Golden Sun</h3><button class="pick" type="button" data-vid="hlzvrEfyL2Y" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">☀️황금빛 해님</p>
+<p class="learn">해님 · 맑은 날</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/hlzvrEfyL2Y" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/mr-golden-sun/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="yCjJyiqpAuU">
+<div class="hd"><span class="no">04</span><h3>Twinkle Twinkle Little Star</h3><button class="pick" type="button" data-vid="yCjJyiqpAuU" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">⭐반짝반짝 작은 별</p>
+<p class="learn">별 · 밤 · 자장가</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/yCjJyiqpAuU" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/twinkle-twinkle-little-star/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="tbbKjDjMDok">
+<div class="hd"><span class="no">05</span><h3>Little Snowflake</h3><button class="pick" type="button" data-vid="tbbKjDjMDok" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">❄️작은 눈송이</p>
+<p class="learn">눈 · 겨울</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/tbbKjDjMDok" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/little-snowflake/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="bWUgZm_AE64">
+<div class="hd"><span class="no">06</span><h3>The Bees Go Buzzing</h3><button class="pick" type="button" data-vid="bWUgZm_AE64" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🐝꿀벌이 붕붕</p>
+<p class="learn">벌 · 숫자 세기</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/bWUgZm_AE64" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/bees-go-buzzing/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="trDl36m9pgA">
+<div class="hd"><span class="no">07</span><h3>Five Little Pumpkins</h3><button class="pick" type="button" data-vid="trDl36m9pgA" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🎃호박 다섯 개</p>
+<p class="learn">호박 · 가을 · 5 세기</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/trDl36m9pgA" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/five-little-pumpkins/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="CEFL-4weVsI">
+<div class="hd"><span class="no">08</span><h3>Sunny Day</h3><button class="pick" type="button" data-vid="CEFL-4weVsI" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🌞맑은 날</p>
+<p class="learn">맑은 날 · 나가 놀아요</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/CEFL-4weVsI" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/sunny-day/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="uOn9jksYuFw">
+<div class="hd"><span class="no">09</span><h3>Days Of The Week</h3><button class="pick" type="button" data-vid="uOn9jksYuFw" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">📅요일 노래</p>
+<p class="learn">월요일부터 일요일</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/uOn9jksYuFw" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/days-of-the-week/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="gtc4c1JlAEM">
+<div class="hd"><span class="no">10</span><h3>The Months Chant</h3><button class="pick" type="button" data-vid="gtc4c1JlAEM" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🗓️열두 달 챈트</p>
+<p class="learn">1월부터 12월</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/gtc4c1JlAEM" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/months-chant/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="C_Sc5ZjdfFI">
+<div class="hd"><span class="no">11</span><h3>The Seasons Song</h3><button class="pick" type="button" data-vid="C_Sc5ZjdfFI" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🍂계절 노래</p>
+<p class="learn">봄 여름 가을 겨울</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/C_Sc5ZjdfFI" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/seasons-song/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="LormeVxHyQ4">
+<div class="hd"><span class="no">12</span><h3>Little Robin Redbreast</h3><button class="pick" type="button" data-vid="LormeVxHyQ4" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🐦작은 울새</p>
+<p class="learn">새 · 봄 · 위아래</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/LormeVxHyQ4" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/little-robin-redbreast/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="F0Fe576R7C4">
+<div class="hd"><span class="no">13</span><h3>Let's Make A Snowman</h3><button class="pick" type="button" data-vid="F0Fe576R7C4" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">⛄눈사람을 만들어요</p>
+<p class="learn">겨울 · 눈사람 · 크기</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/F0Fe576R7C4" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/lets-make-a-snowman/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="cru-dk81_i8">
+<div class="hd"><span class="no">14</span><h3>Over The Deep Blue Sea</h3><button class="pick" type="button" data-vid="cru-dk81_i8" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🌊깊고 푸른 바다 너머</p>
+<p class="learn">바다 · 날씨 · 여행</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/cru-dk81_i8" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/over-the-deep-blue-sea-featuring-caitie/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="QQ2iFpmWaLs">
+<div class="hd"><span class="no">15</span><h3>I Love Shoveling The Snow</h3><button class="pick" type="button" data-vid="QQ2iFpmWaLs" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🌨️눈 치우기 좋아</p>
+<p class="learn">겨울 · 눈 · 동작</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/QQ2iFpmWaLs" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/i-love-shoveling-the-snow/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+</div>
+<nav class="tnav"><a href="#/D">← 숫자 · 색 · 모양</a><a href="#/F">동요 · 자장가 →</a></nav>
+</section>
+
+<section class="view" id="v-F" data-topic="F" data-name="동요 · 자장가" data-em="🎶" data-c="#a8457d" data-cs="#f9e2ee" style="--c:#a8457d;--cs:#f9e2ee" hidden>
+<div class="thead">
+<a class="back" href="#/">← 전체 주제</a>
+<div class="tn"><span class="em">🎶</span><b>동요 · 자장가</b><i>Rhymes &amp; Lullabies</i></div>
+<span class="cnt">15곡</span>
+</div>
+<div class="cards">
+<article class="song" data-vid="9UasekNr8KI">
+<div class="hd"><span class="no">01</span><h3>The Wheels On The Bus</h3><button class="pick" type="button" data-vid="9UasekNr8KI" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🚌버스 바퀴가 빙글빙글</p>
+<p class="learn">버스 · 빙글빙글 동작</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/9UasekNr8KI" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/wheels-on-the-bus/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="7otAJa3jui8">
+<div class="hd"><span class="no">02</span><h3>Row Row Row Your Boat</h3><button class="pick" type="button" data-vid="7otAJa3jui8" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🚣노를 저어요</p>
+<p class="learn">배 · 노 젓기 · 돌림노래</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/7otAJa3jui8" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/row-row-row-your-boat/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="TbKI-jjpPx8">
+<div class="hd"><span class="no">03</span><h3>The Itsy Bitsy Spider</h3><button class="pick" type="button" data-vid="TbKI-jjpPx8" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🕷️거미가 줄을 타고</p>
+<p class="learn">거미 · 위아래 손동작</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/TbKI-jjpPx8" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/itsy-bitsy-spider/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="HGgsklW-mtg">
+<div class="hd"><span class="no">04</span><h3>Hickory Dickory...Crash!</h3><button class="pick" type="button" data-vid="HGgsklW-mtg" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🕰️히코리 디코리 쿵!</p>
+<p class="learn">시계 · 동물 · 시간</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/HGgsklW-mtg" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/hickory-dickory-crash/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="9mmF8zOlh_g">
+<div class="hd"><span class="no">05</span><h3>BINGO</h3><button class="pick" type="button" data-vid="9mmF8zOlh_g" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🐶빙고</p>
+<p class="learn">철자 B-I-N-G-O</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/9mmF8zOlh_g" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/bingo/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="nrv495corBc">
+<div class="hd"><span class="no">06</span><h3>Humpty Dumpty</h3><button class="pick" type="button" data-vid="nrv495corBc" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🥚험프티 덤프티</p>
+<p class="learn">달걀 · 떨어지다</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/nrv495corBc" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/humpty-dumpty/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="EFj0K38sPmA">
+<div class="hd"><span class="no">07</span><h3>Jack &amp; Jill</h3><button class="pick" type="button" data-vid="EFj0K38sPmA" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🪣잭과 질</p>
+<p class="learn">언덕 · 물 · 넘어지다</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/EFj0K38sPmA" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/jack-jill/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="jdg50KzCR9w">
+<div class="hd"><span class="no">08</span><h3>Pat-A-Cake</h3><button class="pick" type="button" data-vid="jdg50KzCR9w" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🎂팻어케이크</p>
+<p class="learn">손뼉 놀이 · 케이크</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/jdg50KzCR9w" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/pat-a-cake/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="OWip7yvXukI">
+<div class="hd"><span class="no">09</span><h3>Star Light, Star Bright</h3><button class="pick" type="button" data-vid="OWip7yvXukI" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🌟별빛 밝은 별</p>
+<p class="learn">별 · 소원 · 밤</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/OWip7yvXukI" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/star-light-star-bright/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="1jX8XyYvtWs">
+<div class="hd"><span class="no">10</span><h3>Rock-A-Bye Little One</h3><button class="pick" type="button" data-vid="1jX8XyYvtWs" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🌙자장자장 우리 아기</p>
+<p class="learn">자장가 · 흔들흔들</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/1jX8XyYvtWs" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/rock-a-bye-little-one/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="bebLde5kcqo">
+<div class="hd"><span class="no">11</span><h3>Three Little Kittens</h3><button class="pick" type="button" data-vid="bebLde5kcqo" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🐱아기 고양이 세 마리</p>
+<p class="learn">고양이 · 장갑 · 잃어버리다</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/bebLde5kcqo" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/three-little-kittens/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="fXFg5QsTcLQ">
+<div class="hd"><span class="no">12</span><h3>The Muffin Man</h3><button class="pick" type="button" data-vid="fXFg5QsTcLQ" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🧁머핀 아저씨</p>
+<p class="learn">아세요? · 묻고 답하기</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/fXFg5QsTcLQ" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/muffin-man/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="OKbpLQp509Y">
+<div class="hd"><span class="no">13</span><h3>Sweet Dreams</h3><button class="pick" type="button" data-vid="OKbpLQp509Y" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">😴좋은 꿈 꿔</p>
+<p class="learn">잘 자요 · 자장가</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/OKbpLQp509Y" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/sweet-dreams/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="f_raDpgx_3M">
+<div class="hd"><span class="no">14</span><h3>Hush Little Baby</h3><button class="pick" type="button" data-vid="f_raDpgx_3M" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🤫쉿, 아가야</p>
+<p class="learn">자장가 · 선물 이름</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/f_raDpgx_3M" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/hush-little-baby/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+<article class="song" data-vid="SpzLA-w1I8s">
+<div class="hd"><span class="no">15</span><h3>The More We Get Together</h3><button class="pick" type="button" data-vid="SpzLA-w1I8s" aria-pressed="false">🛒 담기</button></div>
+<p class="kr">🤝우리 함께 모이면</p>
+<p class="learn">친구 · 함께 · 행복</p>
+<div class="acts"><a class="btn v" href="https://youtu.be/SpzLA-w1I8s" target="_blank" rel="noopener noreferrer">▶ 영상</a><a class="btn l" href="https://supersimple.com/song/the-more-we-get-together/" target="_blank" rel="noopener noreferrer">📝 가사·활동지</a></div>
+</article>
+</div>
+<nav class="tnav"><a href="#/E">← 날씨 · 자연</a><a href="#/A">인사 · 하루 →</a></nav>
+</section>
+</main>
+
+<div class="foot">
+  이 파일은 <b>글자만으로 만든 목록</b>입니다. 그림·QR 코드 없이 텍스트로만 담아 가볍고, 인터넷 없이 열려도 그대로 보입니다. 영상·가사 링크를 누를 때만 인터넷을 씁니다.<br>
+  <b>장바구니</b>에 곡을 여러 개 담고 곡별 반복 횟수(1~20회)를 정한 뒤, <b>🔀 섞어서 재생</b>과 <b>🔁 전체 반복</b>(1·2·3·5번 또는 계속), <b>⏱️ 타이머</b>를 골라 <b>▶ 재생 시작</b>을 누르면 차례대로 이어서 재생합니다. 담은 곡과 설정은 이 기기에 저장되어 다음에 열어도 그대로 남아 있어요.<br>
+  웹 주소(http/https)로 열면 페이지 안 플레이어에서 대기열을 재생하고, 타이머가 끝나면 재생을 자동으로 멈춥니다. 파일을 아이패드·휴대폰에 내려받아 바로 열면(로컬 파일) 유튜브 연속재생목록(최대 50곡) 탭으로 열리고, 이 화면의 타이머가 시간이 다 되면 알림음과 배너로 종료 시각을 알려 줍니다.<br>
+  곡 정보 90곡은 Super Simple Songs 학습 자료를 정리한 목록이며, 영상과 가사·활동지의 저작권은 supersimple.com과 해당 제작자에게 있습니다.
+</div>
+
+</div>
+<!-- 장바구니 모달 -->
+<div class="ov" id="cartModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cartTitle" tabindex="-1">
+    <div class="sh-hd">
+      <h2 id="cartTitle">🛒 장바구니</h2>
+      <button class="sh-x" id="cartClose" type="button" aria-label="장바구니 닫기">✕</button>
+    </div>
+    <div class="sh-bd">
+      <div class="sh-sec">
+        <div class="sh-row">
+          <h3 class="sh-t">담긴 곡 <span class="sh-badge" id="cartCount">0곡</span></h3>
+          <button class="txt-b" id="cartClear" type="button">전체 비우기</button>
+        </div>
+        <div class="ci-list" id="cartList"></div>
+      </div>
+
+      <div class="sh-sec">
+        <h3 class="sh-t">재생 옵션</h3>
+        <div class="opt-row">
+          <div class="opt-tt"><b>🔀 섞어서 재생</b><span>같은 곡이 연달아 나오지 않게 무작위로 섞어요</span></div>
+          <button class="sw" id="swShuffle" type="button" role="switch" aria-checked="false" aria-label="섞어서 재생"><span class="sw-k"></span></button>
+        </div>
+        <div class="opt-sub">🔁 전체 반복</div>
+        <div class="chips" id="loopChips" role="group" aria-label="전체 반복 횟수">
+          <button class="chip" type="button" data-loops="1" aria-pressed="true">1번만</button>
+          <button class="chip" type="button" data-loops="2" aria-pressed="false">2번</button>
+          <button class="chip" type="button" data-loops="3" aria-pressed="false">3번</button>
+          <button class="chip" type="button" data-loops="5" aria-pressed="false">5번</button>
+          <button class="chip" type="button" data-loops="0" aria-pressed="false">계속</button>
+        </div>
+        <div class="sum" id="cartSummary"></div>
+      </div>
+
+      <div class="sh-sec">
+        <h3 class="sh-t">⏱️ 타이머</h3>
+        <div class="tm-live" id="tmLive" hidden>
+          <div class="tm-live-l"><span>남은 시간</span><b id="cartClock">00:00</b></div>
+          <div class="tm-live-b">
+            <button class="btn-sm" id="tmAdd5" type="button">+5분</button>
+            <button class="btn-sm" id="tmKill" type="button">타이머 끄기</button>
+          </div>
+        </div>
+        <div class="chips" id="timerChips" role="group" aria-label="타이머 시간">
+          <button class="chip" type="button" data-min="0" aria-pressed="true">꺼짐</button>
+          <button class="chip" type="button" data-min="5" aria-pressed="false">5분</button>
+          <button class="chip" type="button" data-min="10" aria-pressed="false">10분</button>
+          <button class="chip" type="button" data-min="15" aria-pressed="false">15분</button>
+          <button class="chip" type="button" data-min="20" aria-pressed="false">20분</button>
+          <button class="chip" type="button" data-min="30" aria-pressed="false">30분</button>
+          <button class="chip" type="button" data-min="45" aria-pressed="false">45분</button>
+          <button class="chip" type="button" data-min="60" aria-pressed="false">60분</button>
+        </div>
+        <div class="tm-custom">
+          <label for="timerCustom">직접 입력</label>
+          <input id="timerCustom" type="number" inputmode="numeric" min="1" max="300" step="1" placeholder="분">
+          <span>분</span>
+          <button class="btn-sm" id="timerApply" type="button">설정</button>
+        </div>
+        <p class="hint" id="tmHint">타이머는 재생을 시작하면 함께 작동해요. 시간이 다 되면 재생을 멈춰요.</p>
+      </div>
+    </div>
+    <div class="sh-ft">
+      <button class="sh-go" id="cartPlay" type="button">▶ 재생 시작</button>
+    </div>
+  </div>
+</div>
+
+<!-- 재생(플레이어) 모달 -->
+<div class="ov" id="playerModal" hidden>
+  <div class="sheet pm" role="dialog" aria-modal="true" aria-labelledby="pmTitle" tabindex="-1">
+    <div class="sh-hd">
+      <h2 id="pmTitle">♪ 재생 중</h2>
+      <button class="sh-x" id="pmClose" type="button" aria-label="재생 정지하고 닫기">✕</button>
+    </div>
+    <div class="pm-video" id="pmVideo"><div id="ytPlayer"></div></div>
+    <div class="pm-file" id="pmFile" hidden>
+      <div class="pm-file-i" aria-hidden="true">🎵</div>
+      <b id="pmFileTitle">유튜브 연속재생목록으로 열었어요</b>
+      <p id="pmFileDesc">로컬 파일에서는 유튜브 연속재생목록(최대 50곡)으로 열립니다.</p>
+      <a class="btn-sm pm-link" id="pmFileLink" href="#" target="_blank" rel="noopener noreferrer">▶ 유튜브에서 열기 ↗</a>
+    </div>
+    <div class="pm-info" id="pmInfo">
+      <div class="pm-song"><span class="pm-em" id="pmEm">♪</span><div class="t"><b id="pmKr"></b><i id="pmEn"></i></div></div>
+      <div class="pm-pos" id="pmPos"></div>
+    </div>
+    <div class="pm-tm" id="pmTm" hidden>
+      <span>⏱️ 남은 시간 <b id="pmClock">00:00</b></span>
+      <button class="btn-sm" id="pmAdd5" type="button">+5분</button>
+      <button class="btn-sm" id="pmKill" type="button">타이머 끄기</button>
+    </div>
+    <div class="pm-note" id="pmNote" hidden></div>
+    <div class="pm-msg" id="pmMsg" hidden></div>
+    <div class="pm-ctl" id="pmCtl">
+      <button class="pm-b" id="pmPrev" type="button">◀<span>이전</span></button>
+      <button class="pm-b pm-main" id="pmToggle" type="button">⏸<span>일시정지</span></button>
+      <button class="pm-b" id="pmNext" type="button">▶<span>다음</span></button>
+      <button class="pm-b pm-stop" id="pmStop" type="button">■<span>정지</span></button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript><style>
+.hero .search{display:none}
+section[data-topic][hidden]{display:block !important}
+.thead{display:none}
+section[data-topic]{margin-top:26px}
+</style></noscript>
+<script>
+(function(){
+  var doc=document;
+  var home=doc.getElementById('home'),
+      secs=[].slice.call(doc.querySelectorAll('section[data-topic]')),
+      search=doc.getElementById('search'),
+      q=doc.getElementById('q'),
+      clr=doc.getElementById('clr'),
+      tilesArea=doc.getElementById('tilesArea'),
+      resWrap=doc.getElementById('results'),
+      resCount=doc.getElementById('resCount'),
+      resList=doc.getElementById('resList'),
+      resEmpty=doc.getElementById('resEmpty');
+  var views={};
+  secs.forEach(function(s){ views[s.getAttribute('data-topic')]=s; });
+
+  var cards=[];
+  [].forEach.call(doc.querySelectorAll('.song'),function(el){
+    var s=el.parentNode;
+    while(s && !s.getAttribute('data-topic')) s=s.parentNode;
+    if(!s) return;
+    cards.push({el:el,k:s.getAttribute('data-topic'),name:s.getAttribute('data-name'),em:s.getAttribute('data-em'),
+      c:s.getAttribute('data-c'),cs:s.getAttribute('data-cs'),
+      t:(el.textContent||'').toLowerCase().replace(/\s+/g,' ')});
+  });
+
+  function esc(v){return v.replace(/[&<>"]/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch];});}
+
+  function resetSearch(){
+    q.value='';search.classList.remove('has');
+    resWrap.hidden=true;resList.innerHTML='';resEmpty.hidden=true;
+    tilesArea.hidden=false;
+  }
+
+  function route(){
+    var h=(location.hash||'').replace(/^#\/?/,'').toUpperCase();
+    var key=views[h]?h:null;
+    secs.forEach(function(s){ s.hidden = s.getAttribute('data-topic')!==key; });
+    home.hidden = !!key;
+    doc.body.classList.toggle('in-topic',!!key);
+    resetSearch();
+    window.scrollTo(0,0);
+    doc.title = key ? (views[key].getAttribute('data-name')+' · 슈퍼심플송 90곡') : '슈퍼심플송 90곡 · 주제별 노래 목록';
+    if(key){ resList.innerHTML=''; }
+  }
+
+  q.addEventListener('input',function(){
+    var v=q.value.trim();
+    search.classList.toggle('has',v.length>0);
+    if(!v){ resetSearch(); return; }
+    var needle=v.toLowerCase().replace(/\s+/g,' ');
+    var hits=cards.filter(function(c){return c.t.indexOf(needle)>-1;});
+    tilesArea.hidden=true;
+    resWrap.hidden=false;
+    resEmpty.hidden=hits.length>0;
+    resCount.innerHTML='‘<b>'+esc(v)+'</b>’ 검색 결과 <b>'+hits.length+'</b>곡';
+    var frag=doc.createDocumentFragment();
+    hits.forEach(function(c){
+      var n=c.el.cloneNode(true);
+      n.style.setProperty('--c',c.c);
+      n.style.setProperty('--cs',c.cs);
+      var t=doc.createElement('div');
+      t.className='tt';
+      t.textContent=c.em+' '+c.name;
+      n.insertBefore(t,n.firstChild);
+      frag.appendChild(n);
+    });
+    resList.innerHTML='';
+    resList.appendChild(frag);
+  });
+
+  clr.addEventListener('click',function(){ resetSearch(); q.focus(); });
+  q.addEventListener('keydown',function(ev){ if(ev.key==='Escape'){ resetSearch(); } });
+
+  window.addEventListener('hashchange',route);
+  route();
+})();
+</script>
+
+<script>
+(function(){
+  'use strict';
+  var CART_KEY='sssCart1', OLD_KEY='sssPick1';
+  var MAX_TIMES=20, URL_CAP=50, TIMER_MAX=300;
+  var TIMER_PRESETS=[0,5,10,15,20,30,45,60];
+  var LOOP_VALUES=[1,2,3,5,0];
+  var isHttp=/^https?:$/.test(location.protocol);
+
+  function $(id){ return document.getElementById(id); }
+  function esc(v){ return String(v==null?'':v).replace(/[&<>"]/g,function(ch){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]; }); }
+  function clamp(n,a,b){ n=parseInt(n,10); if(isNaN(n)) return a; return Math.max(a,Math.min(b,n)); }
+
+  /* ---------- 곡 정보 색인 ---------- */
+  var songs={};
+  [].forEach.call(document.querySelectorAll('section[data-topic] .song'),function(el){
+    var vid=el.getAttribute('data-vid'); if(!vid||songs[vid]) return;
+    var h3=el.querySelector('h3'), kr=el.querySelector('.kr'), learn=el.querySelector('.learn'), no=el.querySelector('.no');
+    var sec=el.closest?el.closest('section[data-topic]'):null;
+    songs[vid]={
+      vid:vid,
+      en:h3?h3.textContent.trim():'',
+      kr:kr?kr.textContent.trim():'',
+      learn:learn?learn.textContent.trim():'',
+      no:no?no.textContent.trim():'',
+      topic:sec?sec.getAttribute('data-name'):'',
+      em:sec?sec.getAttribute('data-em'):'',
+      c:sec?sec.getAttribute('data-c'):'#c9483a',
+      cs:sec?sec.getAttribute('data-cs'):'#fbe2dd'
+    };
+  });
+
+  /* ---------- 저장 상태 ---------- */
+  function defaults(){ return {items:[],shuffle:false,loops:1,timerMin:0}; }
+  function sanitize(raw){
+    var s=defaults(); if(!raw||typeof raw!=='object') return s;
+    if(Array.isArray(raw.items)){
+      var seen={};
+      raw.items.forEach(function(it){
+        if(!it||!it.vid||!songs[it.vid]||seen[it.vid]) return;
+        seen[it.vid]=1;
+        s.items.push({vid:String(it.vid),times:clamp(it.times,1,MAX_TIMES)});
+      });
+    }
+    s.shuffle=!!raw.shuffle;
+    s.loops=LOOP_VALUES.indexOf(Number(raw.loops))>-1?Number(raw.loops):1;
+    s.timerMin=clamp(raw.timerMin,0,TIMER_MAX);
+    return s;
+  }
+  var state=(function(){
+    var raw=null,has=false;
+    try{ var t=localStorage.getItem(CART_KEY); if(t!=null){ has=true; raw=JSON.parse(t); } }catch(e){}
+    var s=sanitize(raw);
+    if(!has){
+      /* 이전 버전(sssPick1)에 고른 곡이 있으면 장바구니(1회)로 이관 */
+      try{
+        var o=JSON.parse(localStorage.getItem(OLD_KEY)||'null');
+        if(o&&o.vid&&songs[o.vid]){ s.items.push({vid:o.vid,times:1}); try{ localStorage.removeItem(OLD_KEY); }catch(e){} }
+      }catch(e){}
+      try{ localStorage.setItem(CART_KEY,JSON.stringify(s)); }catch(e){}
+    }
+    return s;
+  })();
+  function save(){ try{ localStorage.setItem(CART_KEY,JSON.stringify(state)); }catch(e){} }
+  function hasItem(vid){ for(var i=0;i<state.items.length;i++) if(state.items[i].vid===vid) return true; return false; }
+  function getItem(vid){ for(var i=0;i<state.items.length;i++) if(state.items[i].vid===vid) return state.items[i]; return null; }
+  function perRound(){ var n=0; for(var i=0;i<state.items.length;i++) n+=state.items[i].times; return n; }
+
+  /* ---------- 재생 큐 ---------- */
+  function flatPool(items){
+    var out=[];
+    items.forEach(function(it){ for(var i=0;i<it.times;i++) out.push(it.vid); });
+    return out;
+  }
+  function shuffledPool(items){
+    /* 곡별 반복 횟수만큼 풀에 넣고, 남은 횟수가 많은 곡부터(동률이면 무작위)
+       직전 곡과 겹치지 않게 뽑는다. 같은 곡이 연달아 나오지 않는 배치가
+       가능하면 항상 인접 반복 없이 섞인다. */
+    var pool=flatPool(items), counts={}, keys=[];
+    pool.forEach(function(v){ if(!counts[v]){ counts[v]=0; keys.push(v); } counts[v]++; });
+    var out=[], last=null, total=pool.length;
+    while(total>0){
+      var best=-1, cands=[], i, k;
+      for(i=0;i<keys.length;i++){
+        k=keys[i]; if(counts[k]<=0||k===last) continue;
+        if(counts[k]>best){ best=counts[k]; cands=[k]; }
+        else if(counts[k]===best) cands.push(k);
+      }
+      if(!cands.length){
+        for(i=0;i<keys.length;i++){
+          k=keys[i]; if(counts[k]<=0) continue;
+          if(counts[k]>best){ best=counts[k]; cands=[k]; }
+          else if(counts[k]===best) cands.push(k);
+        }
+      }
+      var pick=cands[Math.floor(Math.random()*cands.length)];
+      out.push(pick); counts[pick]--; last=pick; total--;
+    }
+    return out;
+  }
+  function buildRound(){ return state.shuffle?shuffledPool(state.items):flatPool(state.items); }
+  function buildFileQueue(){
+    var ids=[], maxRounds=state.loops===0?1000:state.loops;
+    for(var r=0;r<maxRounds&&ids.length<URL_CAP;r++){
+      var round=buildRound();
+      for(var i=0;i<round.length&&ids.length<URL_CAP;i++) ids.push(round[i]);
+    }
+    return ids;
+  }
+  function watchUrl(ids){ return 'https://www.youtube.com/watch_videos?video_ids='+ids.join(','); }
+
+  /* ---------- DOM ---------- */
+  var bar=$('sb'), sbTxt=$('sbTxt'), sbCart=$('sbCart'), sbGo=$('sbGo'), sbTm=$('sbTm'), sbClock=$('sbClock'), sbAdd5=$('sbAdd5'), sbTmOff=$('sbTmOff');
+  var cartModal=$('cartModal'), cartClose=$('cartClose'), cartList=$('cartList'), cartCount=$('cartCount'), cartClear=$('cartClear'),
+      swShuffle=$('swShuffle'), loopChips=$('loopChips'), cartSummary=$('cartSummary'),
+      tmLive=$('tmLive'), cartClock=$('cartClock'), tmAdd5=$('tmAdd5'), tmKill=$('tmKill'),
+      timerChips=$('timerChips'), timerCustom=$('timerCustom'), timerApply=$('timerApply'), tmHint=$('tmHint'), cartPlay=$('cartPlay');
+  var playerModal=$('playerModal'), pmSheet=playerModal?playerModal.querySelector('.pm'):null, pmClose=$('pmClose'), pmVideo=$('pmVideo'),
+      pmFile=$('pmFile'), pmFileTitle=$('pmFileTitle'), pmFileDesc=$('pmFileDesc'), pmFileLink=$('pmFileLink'),
+      pmInfo=$('pmInfo'), pmEm=$('pmEm'), pmKr=$('pmKr'), pmEn=$('pmEn'), pmPos=$('pmPos'), pmTitle=$('pmTitle'),
+      pmTm=$('pmTm'), pmClock=$('pmClock'), pmAdd5=$('pmAdd5'), pmKill=$('pmKill'), pmMsg=$('pmMsg'), pmNote=$('pmNote'),
+      pmCtl=$('pmCtl'), pmPrev=$('pmPrev'), pmToggle=$('pmToggle'), pmNext=$('pmNext'), pmStop=$('pmStop');
+  var toastEl=$('toast');
+
+  /* ---------- 토스트 ---------- */
+  var toastT=null;
+  function showToast(msg){
+    if(!toastEl) return;
+    toastEl.textContent=msg; toastEl.classList.add('show');
+    clearTimeout(toastT); toastT=setTimeout(function(){ toastEl.classList.remove('show'); }, 2400);
+  }
+
+  /* ---------- 재생 상태 ---------- */
+  var play={active:false,mode:null,queue:[],idx:0,round:1,paused:false,timer:null,yt:null,errCount:0,skipTimer:null};
+  var tickIv=null, ytScriptEl=null;
+  var ytWait=[];
+
+  function fmt(ms){
+    var s=Math.max(0,Math.ceil(ms/1000));
+    var m=Math.floor(s/60), r=s%60;
+    return (m<10?'0':'')+m+':'+(r<10?'0':'')+r;
+  }
+  function syncBarH(){
+    if(!bar) return;
+    try{ document.documentElement.style.setProperty('--barh',bar.offsetHeight+'px'); }catch(e){}
+  }
+  function syncBodyLock(){
+    var any=(cartModal&&!cartModal.hidden)||(playerModal&&!playerModal.hidden);
+    document.body.classList.toggle('modal-open',!!any);
+  }
+
+  /* ---------- 카드 담기 상태 ---------- */
+  function applyPicks(){
+    [].forEach.call(document.querySelectorAll('.pick'),function(b){
+      var vid=b.getAttribute('data-vid');
+      if(!vid){ var art=b.closest?b.closest('.song'):null; if(art) vid=art.getAttribute('data-vid'); }
+      var on=hasItem(vid);
+      var cls=on?'pick on':'pick';
+      if(b.className!==cls) b.className=cls;
+      b.setAttribute('aria-pressed',on?'true':'false');
+      var lbl=on?'✓ 담김':'🛒 담기';
+      if(b.textContent!==lbl) b.textContent=lbl;
+    });
+  }
+
+  /* ---------- 상단 바 ---------- */
+  function updateBar(){
+    if(!bar) return;
+    if(play.active&&play.queue.length){
+      var s=songs[play.queue[play.idx]]||{};
+      var pos=(play.idx+1)+'/'+play.queue.length;
+      if(state.loops===0) pos+=' · '+play.round+'바퀴째';
+      else if(state.loops>1) pos+=' · '+play.round+'/'+state.loops+'번';
+      sbTxt.innerHTML='<b>♪ '+esc(s.kr||s.en||'')+'</b> <i>'+esc(pos)+'</i>';
+      sbGo.textContent='■ 정지'; sbGo.classList.add('stop'); sbGo.disabled=false;
+    } else if(state.items.length){
+      var per=perRound(), bits=[];
+      if(state.shuffle) bits.push('🔀 셔플');
+      bits.push(state.loops===0?'🔁 계속':(state.loops===1?'🔁 1번만':'🔁 전체 '+state.loops+'번'));
+      if(state.timerMin>0) bits.push('⏱️ '+state.timerMin+'분');
+      sbTxt.innerHTML='<b>🛒 '+state.items.length+'곡 · 총 '+per+'회</b> <i>'+esc(bits.join(' · '))+'</i>';
+      sbGo.textContent='▶ 재생 시작'; sbGo.classList.remove('stop'); sbGo.disabled=false;
+    } else {
+      sbTxt.innerHTML='노래 카드의 <b>🛒 담기</b>를 눌러 장바구니에 담아 보세요';
+      sbGo.textContent='▶ 재생 시작'; sbGo.classList.remove('stop'); sbGo.disabled=true;
+    }
+    updateClockUI();
+    syncBarH();
+  }
+
+  function updateClockUI(){
+    var on=!!(play.active&&play.timer);
+    var rem=on?Math.max(0,play.timer.endAt-Date.now()):0;
+    var txt=fmt(rem);
+    if(sbTm&&sbTm.hidden===on){ sbTm.hidden=!on; syncBarH(); }
+    if(on&&sbClock) sbClock.textContent='⏱️ '+txt;
+    if(cartModal&&!cartModal.hidden){
+      if(tmLive&&tmLive.hidden===on) tmLive.hidden=!on;
+      if(on&&cartClock) cartClock.textContent=txt;
+      if(tmHint){
+        var h;
+        if(on) h='타이머가 작동 중이에요. 시간이 다 되면 '+(play.mode==='http'?'재생을 멈춰요.':'종료 시각을 알려 드려요.');
+        else if(state.timerMin>0) h='재생을 시작하면 '+state.timerMin+'분 타이머가 함께 시작돼요.';
+        else h='타이머는 재생을 시작하면 함께 작동해요. 시간이 다 되면 재생을 멈춰요.';
+        if(tmHint.textContent!==h) tmHint.textContent=h;
+      }
+    }
+    if(playerModal&&!playerModal.hidden){
+      if(pmTm&&pmTm.hidden===on) pmTm.hidden=!on;
+      if(on&&pmClock) pmClock.textContent=txt;
+    }
+  }
+
+  /* ---------- 타이머 ---------- */
+  function startTick(){ if(!tickIv) tickIv=setInterval(tick,250); }
+  function stopTick(){ if(tickIv){ clearInterval(tickIv); tickIv=null; } }
+  function tick(){
+    if(!play.active){ stopTick(); return; }
+    updateClockUI();
+    if(play.timer&&Date.now()>=play.timer.endAt){ onTimerEnd(); }
+  }
+  function setTimerMinutes(min){
+    min=clamp(min,0,TIMER_MAX);
+    state.timerMin=min; save();
+    if(play.active){
+      if(min>0){ play.timer={minutes:min,label:min,endAt:Date.now()+min*60000}; startTick(); }
+      else play.timer=null;
+    }
+    if(min>0) showToast('⏱️ '+min+'분 타이머'+(play.active?'를 맞췄어요':' 설정 · 재생을 시작하면 작동해요'));
+    else showToast('⏱️ 타이머를 껐어요'+(play.active?' (재생은 계속돼요)':''));
+    renderCart(); updateBar();
+  }
+  function extendTimer(mins){
+    if(!(play.active&&play.timer)) return;
+    play.timer.endAt+=mins*60000; play.timer.label+=mins; play.timer.minutes+=mins;
+    updateClockUI();
+    if(cartModal&&!cartModal.hidden) renderCart();
+    showToast('⏱️ '+mins+'분 연장했어요 ('+fmt(play.timer.endAt-Date.now())+' 남음)');
+  }
+  function killTimer(){
+    if(!(play.active&&play.timer)) return;
+    play.timer=null; state.timerMin=0; save();
+    showToast('⏱️ 타이머를 껐어요 (재생은 계속돼요)');
+    updateBar(); if(cartModal&&!cartModal.hidden) renderCart();
+  }
+  function chime(){
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+      var ac=new AC(), t=ac.currentTime;
+      [880,660,440].forEach(function(f,i){
+        var o=ac.createOscillator(), g=ac.createGain();
+        o.type='sine'; o.frequency.value=f;
+        var t0=t+i*0.38;
+        g.gain.setValueAtTime(0.0001,t0);
+        g.gain.exponentialRampToValueAtTime(0.22,t0+0.04);
+        g.gain.exponentialRampToValueAtTime(0.0001,t0+0.36);
+        o.connect(g); g.connect(ac.destination); o.start(t0); o.stop(t0+0.38);
+      });
+      setTimeout(function(){ try{ ac.close(); }catch(e){} },2200);
+    }catch(e){}
+  }
+  function onTimerEnd(){
+    var label=play.timer?play.timer.label:state.timerMin;
+    var mode=play.mode;
+    chime();
+    if(play.yt&&mode==='http'){ try{ play.yt.stopVideo(); }catch(e){} }
+    play.active=false; play.paused=false; play.timer=null; stopTick();
+    if(playerModal.hidden||mode==='file') openPlayerModal(mode);
+    if(mode==='http'){
+      showPmEnd('⏱️ 설정한 '+label+'분이 지나 재생을 멈췄어요','타이머가 0이 되어 재생을 자동으로 정지했어요.',true);
+    } else {
+      showPmEnd('⏱️ 설정한 '+label+'분이 지나 종료 시각이에요','유튜브 재생은 직접 멈춰 주세요. 브라우저 보안상 다른 탭·앱의 재생은 자동으로 끌 수 없어요.',true);
+    }
+    if(pmTitle) pmTitle.textContent='⏱️ 타이머 종료';
+    updateBar();
+  }
+
+  /* ---------- 플레이어 모달 ---------- */
+  function clearPmNote(){ if(pmNote){ pmNote.hidden=true; pmNote.textContent=''; } }
+  var pmNoteT=null;
+  function showPmNote(text){
+    if(!pmNote) return;
+    pmNote.textContent=text; pmNote.hidden=false;
+    clearTimeout(pmNoteT); pmNoteT=setTimeout(clearPmNote,3500);
+  }
+  function clearPmEnd(){
+    if(pmMsg){ pmMsg.hidden=true; pmMsg.innerHTML=''; }
+    if(pmCtl) pmCtl.hidden=false;
+    clearPmNote();
+  }
+  function showPmEnd(title,desc,canAgain){
+    if(!pmMsg) return;
+    clearPmNote();
+    pmMsg.innerHTML='<div class="pm-end"><b>'+esc(title)+'</b><p>'+esc(desc)+'</p><div class="pm-end-b">'+
+      (canAgain?'<button type="button" class="btn-sm pm-again" data-act="again">▶ 다시 시작</button>':'')+
+      '<button type="button" class="btn-sm" data-act="close">닫기</button></div></div>';
+    pmMsg.hidden=false; pmCtl.hidden=true;
+  }
+  function openPlayerModal(mode){
+    if(!playerModal) return;
+    clearPmEnd();
+    pmSheet.classList.toggle('is-file',mode==='file');
+    pmVideo.hidden=false;
+    pmFile.hidden=mode!=='file';
+    pmInfo.hidden=false;
+    pmTitle.textContent=mode==='file'?'🎵 유튜브 재생목록':'♪ 재생 중';
+    playerModal.hidden=false;
+    syncBodyLock();
+  }
+  function closePlayerModal(){
+    if(!playerModal) return;
+    playerModal.hidden=true; clearPmEnd(); syncBodyLock();
+  }
+  function updateToggle(){
+    if(!pmToggle) return;
+    var html=play.paused?'▶<span>계속</span>':'⏸<span>일시정지</span>';
+    if(pmToggle.innerHTML!==html) pmToggle.innerHTML=html;
+    if(pmTitle) pmTitle.textContent=play.paused?'⏸ 일시정지':'♪ 재생 중';
+  }
+  function updatePlayerInfo(){
+    if(play.mode==='file'||!play.queue.length) return;
+    var s=songs[play.queue[play.idx]]||{};
+    pmEm.textContent=s.em||'♪';
+    pmKr.textContent=s.kr||s.en||'';
+    pmEn.textContent=(s.kr&&s.en)?s.en:'';
+    var pos=(play.idx+1)+' / '+play.queue.length;
+    if(state.loops===0) pos+=' · '+play.round+'바퀴째';
+    else if(state.loops>1) pos+=' · 전체 '+play.round+'/'+state.loops+'번';
+    pmPos.textContent=pos;
+    updateToggle();
+  }
+  function fillFileModal(ids,noteMsg){
+    var per=perRound();
+    var desc='로컬 파일에서는 유튜브 연속재생목록(최대 50곡)으로 열립니다.';
+    var want=state.loops===0?Infinity:per*state.loops;
+    if(want>URL_CAP) desc+=' 대기열이 '+URL_CAP+'곡을 넘어 앞의 '+URL_CAP+'곡까지만 담았어요.';
+    pmFileTitle.textContent='유튜브 연속재생목록으로 열었어요';
+    pmFileDesc.textContent=(noteMsg?noteMsg+' ':'')+desc;
+    pmFileLink.href=watchUrl(ids);
+    pmFileLink.hidden=false;
+    pmFileLink.textContent='▶ 유튜브에서 열기 ('+ids.length+'곡)';
+    pmEm.textContent='🎵';
+    pmKr.textContent='총 '+ids.length+'곡 재생목록';
+    pmPos.textContent='';
+    var sum='한 바퀴 '+per+'곡';
+    sum+=state.loops===0?' · 끝나면 처음부터 계속':(state.loops===1?' · 1번만':' · 전체 '+state.loops+'번');
+    if(state.shuffle) sum+=' · 🔀 섞어서';
+    pmEn.textContent=sum;
+  }
+
+  /* ---------- YouTube IFrame API ---------- */
+  function ytApiFail(){
+    var cbs=ytWait.splice(0);
+    cbs.forEach(function(cb){ try{ cb.fail(); }catch(e){} });
+  }
+  function loadYT(ok,fail){
+    if(window.YT&&window.YT.Player){ ok(); return; }
+    ytWait.push({ok:ok,fail:fail});
+    if(ytScriptEl) return;
+    window.onYouTubeIframeAPIReady=function(){
+      var cbs=ytWait.splice(0);
+      cbs.forEach(function(cb){ try{ cb.ok(); }catch(e){} });
+    };
+    ytScriptEl=document.createElement('script');
+    ytScriptEl.src='https://www.youtube.com/iframe_api';
+    ytScriptEl.async=true;
+    ytScriptEl.onerror=function(){ ytScriptEl=null; ytApiFail(); };
+    document.head.appendChild(ytScriptEl);
+    setTimeout(function(){
+      if(window.YT&&window.YT.Player) return;
+      if(ytScriptEl){ ytApiFail(); }
+    },8000);
+  }
+  function onYTReady(ev){
+    if(!play.active||play.mode!=='http') return;
+    try{ ev.target.playVideo(); }catch(e){}
+    play.errCount=0;
+    updatePlayerInfo();
+  }
+  function onYTState(ev){
+    if(!play.active||play.mode!=='http') return;
+    if(ev.data===0){ nextTrack(); }
+    else if(ev.data===1){ play.paused=false; play.errCount=0; clearPmNote(); updateToggle(); }
+    else if(ev.data===2){ play.paused=true; updateToggle(); }
+  }
+  function onYTError(ev){
+    if(!play.active||play.mode!=='http') return;
+    play.errCount++;
+    showPmNote('이 영상은 재생할 수 없어 다음 곡으로 넘어갈게요.'+(ev&&ev.data!=null?' (오류 '+ev.data+')':''));
+    if(play.errCount>=Math.max(1,play.queue.length)){
+      clearTimeout(play.skipTimer);
+      play.skipTimer=setTimeout(function(){ if(play.active) stopPlayback('error'); },900);
+      return;
+    }
+    clearTimeout(play.skipTimer);
+    play.skipTimer=setTimeout(function(){ if(play.active) nextTrack(); },1400);
+  }
+  function playTrackHttp(){
+    var vid=play.queue[play.idx];
+    try{ play.yt.loadVideoById(vid); }catch(e){}
+    updatePlayerInfo(); updateBar(); updateClockUI();
+  }
+  function fallbackToFile(msg){
+    if(play.mode==='http'&&play.yt){ try{ play.yt.stopVideo(); }catch(e){} }
+    play.mode='file';
+    var ids=buildFileQueue();
+    openPlayerModal('file');
+    fillFileModal(ids,msg);
+    updateBar(); updateClockUI();
+  }
+
+  /* ---------- 재생 시작/정지 ---------- */
+  function startPlayback(){
+    if(!state.items.length){ showToast('먼저 🛒 담기로 곡을 담아 주세요'); openCart(); return; }
+    if(play.active) stopPlayback('user',true);
+    clearTimeout(play.skipTimer);
+    play.active=true; play.paused=false; play.errCount=0; play.round=1; play.idx=0;
+    play.queue=buildRound();
+    if(!play.queue.length){ play.active=false; showToast('장바구니가 비어 있어요'); return; }
+    play.mode=isHttp?'http':'file';
+    if(state.timerMin>0) play.timer={minutes:state.timerMin,label:state.timerMin,endAt:Date.now()+state.timerMin*60000};
+    else play.timer=null;
+    startTick();
+    closeCart();
+    if(play.mode==='http'){
+      openPlayerModal('http');
+      pmEm.textContent='♪'; pmKr.textContent='플레이어를 불러오는 중…'; pmEn.textContent=''; pmPos.textContent='';
+      updateBar();
+      loadYT(function(){
+        if(!play.active||play.mode!=='http') return;
+        if(play.yt&&play.yt.loadVideoById){ playTrackHttp(); return; }
+        try{
+          play.yt=new window.YT.Player('ytPlayer',{
+            width:'100%',height:'100%',videoId:play.queue[0],
+            playerVars:{autoplay:1,rel:0,playsinline:1,modestbranding:1},
+            events:{onReady:onYTReady,onStateChange:onYTState,onError:onYTError}
+          });
+          updatePlayerInfo();
+        }catch(e){ fallbackToFile('유튜브 플레이어를 시작하지 못했어요.'); }
+      },function(){
+        if(!play.active||play.mode!=='http') return;
+        fallbackToFile('유튜브 플레이어를 불러오지 못했어요.');
+      });
+    } else {
+      var ids=buildFileQueue();
+      var url=watchUrl(ids);
+      try{ window.open(url,'_blank','noopener'); }catch(e){}
+      openPlayerModal('file');
+      fillFileModal(ids,null);
+      updateBar();
+    }
+  }
+  function stopPlayback(reason,silent){
+    var mode=play.mode;
+    clearTimeout(play.skipTimer);
+    if(play.yt&&mode==='http'){ try{ play.yt.stopVideo(); }catch(e){} }
+    play.active=false; play.paused=false; play.timer=null; stopTick();
+    if(reason==='done'){
+      if(playerModal.hidden) openPlayerModal(mode);
+      showPmEnd('🎉 준비한 곡을 모두 재생했어요',state.loops===1?'전체 1번만 재생하도록 되어 있어요.':'전체 '+state.loops+'번 반복을 마쳤어요.',true);
+      if(pmTitle) pmTitle.textContent='🎉 재생 완료';
+    } else if(reason==='error'){
+      if(playerModal.hidden) openPlayerModal(mode);
+      showPmEnd('유튜브 영상을 재생할 수 없어요','잠시 뒤 다시 시도하거나 유튜브에서 직접 열어 확인해 주세요.',true);
+      if(pmTitle) pmTitle.textContent='⚠️ 재생 오류';
+    } else {
+      closePlayerModal();
+      if(!silent) showToast(mode==='file'?'타이머를 멈췄어요. 유튜브 탭은 직접 정지해 주세요.':'재생을 멈췄어요');
+    }
+    if(!cartModal.hidden) renderCart();
+    updateBar();
+  }
+  function nextTrack(){
+    if(!play.active||play.mode!=='http') return;
+    if(play.idx+1<play.queue.length){ play.idx++; playTrackHttp(); return; }
+    if(state.loops===0||play.round<state.loops){
+      play.round++;
+      play.queue=buildRound();
+      if(!play.queue.length){ stopPlayback('user',true); return; }
+      play.idx=0; playTrackHttp();
+    } else {
+      stopPlayback('done');
+    }
+  }
+  function goPrev(){
+    if(!play.active||play.mode!=='http') return;
+    if(play.idx>0){ play.idx--; }
+    else if(play.round>1){ play.round--; play.queue=buildRound(); play.idx=play.queue.length-1; }
+    else play.idx=0;
+    playTrackHttp();
+  }
+  function togglePause(){
+    if(!play.active||play.mode!=='http'||!play.yt) return;
+    try{ if(play.paused) play.yt.playVideo(); else play.yt.pauseVideo(); }catch(e){}
+  }
+
+  /* ---------- 장바구니 모달 ---------- */
+  function openCart(){
+    if(!cartModal) return;
+    cartModal.hidden=false; syncBodyLock();
+    renderCart();
+    try{ cartClose.focus({preventScroll:true}); }catch(e){}
+  }
+  function closeCart(){
+    if(!cartModal||cartModal.hidden) return;
+    cartModal.hidden=true; syncBodyLock();
+  }
+  function renderCart(){
+    if(!cartModal||cartModal.hidden) return;
+    var n=state.items.length, per=perRound();
+    cartCount.textContent=n?(n+'곡 · 한 바퀴 '+per+'회'):'0곡';
+    [].forEach.call(loopChips.querySelectorAll('.chip'),function(c){
+      var v=Number(c.getAttribute('data-loops')), on=v===state.loops;
+      c.classList.toggle('on',on); c.setAttribute('aria-pressed',on?'true':'false');
+    });
+    [].forEach.call(timerChips.querySelectorAll('.chip'),function(c){
+      var v=Number(c.getAttribute('data-min')), on=v===state.timerMin;
+      c.classList.toggle('on',on); c.setAttribute('aria-pressed',on?'true':'false');
+    });
+    if(state.timerMin>0&&TIMER_PRESETS.indexOf(state.timerMin)===-1) timerCustom.value=state.timerMin;
+    swShuffle.setAttribute('aria-checked',state.shuffle?'true':'false');
+
+    if(!n){
+      cartList.innerHTML='<div class="ci-empty"><b>장바구니가 비어 있어요</b>노래 카드의 <b>🛒 담기</b>를 누르면 여기에 담겨요.</div>';
+    } else {
+      var html='';
+      state.items.forEach(function(it,i){
+        var s=songs[it.vid]||{};
+        html+='<div class="ci" data-vid="'+esc(it.vid)+'" style="--c:'+esc(s.c)+';--cs:'+esc(s.cs)+'">'+
+          '<div class="ci-t"><span class="ci-no">'+esc(s.no||'')+'</span>'+
+          '<div class="ci-tt"><b>'+esc(s.kr||s.en)+'</b>'+(s.kr&&s.en?'<i>'+esc(s.en)+'</i>':'')+
+          '<em>'+esc((s.em||'')+' '+(s.topic||''))+'</em></div></div>'+
+          '<div class="ci-c">'+
+            '<div class="stp" role="group" aria-label="'+esc(s.kr||s.en)+' 반복 횟수">'+
+              '<button class="stp-b" type="button" data-act="dec" aria-label="반복 줄이기"'+(it.times<=1?' disabled':'')+'>−</button>'+
+              '<span class="stp-n" aria-live="polite">'+it.times+'회</span>'+
+              '<button class="stp-b" type="button" data-act="inc" aria-label="반복 늘리기"'+(it.times>=MAX_TIMES?' disabled':'')+'>+</button>'+
+            '</div>'+
+            '<span class="ci-sp"></span>'+
+            '<div class="ci-m">'+
+              '<button type="button" data-act="up" aria-label="위로 옮기기"'+(i===0?' disabled':'')+'>↑</button>'+
+              '<button type="button" data-act="down" aria-label="아래로 옮기기"'+(i===n-1?' disabled':'')+'>↓</button>'+
+            '</div>'+
+            '<button class="ci-x" type="button" data-act="del" aria-label="장바구니에서 빼기">✕</button>'+
+          '</div></div>';
+      });
+      cartList.innerHTML=html;
+    }
+
+    if(!n){
+      cartSummary.innerHTML='곡을 담으면 재생 순서와 전체 곡 수가 여기에 정리돼요.';
+      cartPlay.disabled=true;
+    } else {
+      cartPlay.disabled=false;
+      var parts=['한 바퀴 <b>'+per+'곡</b>'];
+      if(state.loops===0) parts.push('전체 반복 <b>계속</b> (한 바퀴 끝나면 '+(state.shuffle?'새로 섞어':'처음부터')+' 이어서 재생)');
+      else parts.push(state.loops===1?'전체 반복 <b>1번만</b>':'전체 반복 <b>'+state.loops+'번</b> → 모두 <b>'+(per*state.loops)+'곡</b>');
+      var line='<div>'+parts.join(' · ')+'</div>';
+      if(state.shuffle){
+        line+='<div>🔀 곡별 횟수만큼 풀에 넣어 무작위로 섞어요. 같은 곡이 연달아 나오지 않게 배치해요.</div>';
+      } else {
+        var ord=[], len=0;
+        for(var k=0;k<state.items.length;k++){
+          var s2=songs[state.items[k].vid]||{};
+          var piece=(s2.kr||s2.en||'')+(state.items[k].times>1?' ×'+state.items[k].times:'');
+          if(len+piece.length>80&&k<state.items.length-1){ ord.push('… 외 '+(state.items.length-k)+'곡'); break; }
+          ord.push(piece); len+=piece.length+3;
+        }
+        line+='<div>재생 순서: '+esc(ord.join(' → '))+'</div>';
+      }
+      if(state.timerMin>0) line+='<div>⏱️ 타이머 <b>'+state.timerMin+'분</b>'+(play.active&&play.timer?' 작동 중':' · 재생 시작과 함께 작동')+'</div>';
+      cartSummary.innerHTML=line;
+    }
+    updateClockUI();
+  }
+
+  /* ---------- 이벤트: 곡 담기 ---------- */
+  document.addEventListener('click',function(e){
+    var t=e.target, b=null;
+    while(t&&t!==document){ if(t.classList&&t.classList.contains('pick')){ b=t; break; } t=t.parentNode; }
+    if(!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var vid=b.getAttribute('data-vid');
+    if(!vid){ var art=b.closest?b.closest('.song'):null; if(art) vid=art.getAttribute('data-vid'); }
+    if(!vid||!songs[vid]) return;
+    if(hasItem(vid)){
+      state.items=state.items.filter(function(it){ return it.vid!==vid; });
+      save(); applyPicks();
+      if(!cartModal.hidden) renderCart();
+      showToast('장바구니에서 뺐어요');
+      if(!state.items.length&&play.active) stopPlayback('user');
+      updateBar();
+    } else {
+      state.items.push({vid:vid,times:1});
+      save(); applyPicks(); updateBar();
+      if(!cartModal.hidden) renderCart();
+      var s=songs[vid];
+      showToast('🛒 장바구니에 담았어요 · '+(s.kr||s.en));
+    }
+  },true);
+
+  /* ---------- 이벤트: 상단 바 ---------- */
+  if(sbCart) sbCart.addEventListener('click',openCart);
+  if(sbGo) sbGo.addEventListener('click',function(){ if(play.active) stopPlayback('user'); else startPlayback(); });
+  if(sbAdd5) sbAdd5.addEventListener('click',function(){ extendTimer(5); });
+  if(sbTmOff) sbTmOff.addEventListener('click',killTimer);
+
+  /* ---------- 이벤트: 장바구니 모달 ---------- */
+  if(cartClose) cartClose.addEventListener('click',closeCart);
+  if(cartModal) cartModal.addEventListener('click',function(e){ if(e.target===cartModal) closeCart(); });
+  if(cartClear) cartClear.addEventListener('click',function(){
+    if(!state.items.length) return;
+    state.items=[]; save(); applyPicks(); renderCart(); updateBar();
+    if(play.active) stopPlayback('user');
+    showToast('장바구니를 비웠어요');
+  });
+  if(cartList) cartList.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest?e.target.closest('button[data-act]'):null;
+    if(!b) return;
+    var ci=b.closest('.ci'); if(!ci) return;
+    var vid=ci.getAttribute('data-vid'), it=getItem(vid); if(!it) return;
+    var act=b.getAttribute('data-act'), idx=state.items.indexOf(it);
+    if(act==='dec'){ if(it.times>1) it.times--; }
+    else if(act==='inc'){ if(it.times<MAX_TIMES) it.times++; else showToast('최대 '+MAX_TIMES+'회까지 반복할 수 있어요'); }
+    else if(act==='up'&&idx>0){ state.items.splice(idx,1); state.items.splice(idx-1,0,it); }
+    else if(act==='down'&&idx<state.items.length-1){ state.items.splice(idx,1); state.items.splice(idx+1,0,it); }
+    else if(act==='del'){
+      state.items.splice(idx,1); showToast('장바구니에서 뺐어요');
+    }
+    save(); applyPicks(); updateBar(); renderCart();
+    if(!state.items.length&&play.active) stopPlayback('user');
+  });
+  if(swShuffle) swShuffle.addEventListener('click',function(){
+    state.shuffle=!state.shuffle; save(); renderCart(); updateBar();
+    showToast(state.shuffle?'🔀 섞어서 재생을 켰어요':'🔀 섞어서 재생을 껐어요');
+  });
+  if(loopChips) loopChips.addEventListener('click',function(e){
+    var c=e.target&&e.target.closest?e.target.closest('.chip'):null; if(!c) return;
+    var v=Number(c.getAttribute('data-loops')); if(LOOP_VALUES.indexOf(v)===-1) return;
+    state.loops=v; save(); renderCart(); updateBar();
+    showToast('🔁 전체 '+(v===0?'계속 반복':(v===1?'1번만':v+'번 반복'))+'으로 설정했어요');
+  });
+  if(timerChips) timerChips.addEventListener('click',function(e){
+    var c=e.target&&e.target.closest?e.target.closest('.chip'):null; if(!c) return;
+    setTimerMinutes(Number(c.getAttribute('data-min')));
+  });
+  if(timerApply) timerApply.addEventListener('click',function(){
+    var raw=timerCustom.value.trim(), m=parseInt(raw,10);
+    if(!raw||isNaN(m)||m<1||m>TIMER_MAX){ showToast('1~'+TIMER_MAX+'분 사이의 숫자를 입력해 주세요'); try{ timerCustom.focus(); }catch(e){} return; }
+    setTimerMinutes(m);
+  });
+  if(timerCustom) timerCustom.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); if(timerApply) timerApply.click(); } });
+  if(tmAdd5) tmAdd5.addEventListener('click',function(){ extendTimer(5); });
+  if(tmKill) tmKill.addEventListener('click',killTimer);
+  if(cartPlay) cartPlay.addEventListener('click',startPlayback);
+
+  /* ---------- 이벤트: 플레이어 모달 ---------- */
+  if(pmClose) pmClose.addEventListener('click',function(){
+    if(play.active) stopPlayback('user',true); else closePlayerModal();
+    updateBar();
+  });
+  if(pmStop) pmStop.addEventListener('click',function(){ stopPlayback('user'); });
+  if(pmPrev) pmPrev.addEventListener('click',goPrev);
+  if(pmNext) pmNext.addEventListener('click',function(){ nextTrack(); });
+  if(pmToggle) pmToggle.addEventListener('click',togglePause);
+  if(pmAdd5) pmAdd5.addEventListener('click',function(){ extendTimer(5); });
+  if(pmKill) pmKill.addEventListener('click',killTimer);
+  if(pmMsg) pmMsg.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest?e.target.closest('button[data-act]'):null; if(!b) return;
+    var act=b.getAttribute('data-act');
+    if(act==='again') startPlayback();
+    else if(act==='close'){ closePlayerModal(); updateBar(); }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape') return;
+    if(playerModal&&!playerModal.hidden){
+      if(play.active) stopPlayback('user',true); else closePlayerModal();
+      updateBar();
+    } else if(cartModal&&!cartModal.hidden){ closeCart(); }
+  });
+
+  /* ---------- 검색 결과 복제본과 동기화 ---------- */
+  var qEl=$('q'), resEl=$('resList');
+  if(qEl) qEl.addEventListener('input',function(){ setTimeout(applyPicks,0); });
+  if(resEl&&window.MutationObserver){
+    new MutationObserver(function(muts){
+      for(var i=0;i<muts.length;i++){ if(muts[i].addedNodes&&muts[i].addedNodes.length){ applyPicks(); return; } }
+    }).observe(resEl,{childList:true});
+  }
+  window.addEventListener('hashchange',function(){ setTimeout(applyPicks,0); });
+  window.addEventListener('resize',syncBarH);
+
+  /* ---------- 초기화 ---------- */
+  applyPicks();
+  updateBar();
+  if(window.ResizeObserver&&bar){ try{ new ResizeObserver(syncBarH).observe(bar); }catch(e){} }
+  setTimeout(syncBarH,60);
+  setTimeout(syncBarH,300);
+
+  /* 테스트/디버그용 읽기·조작 API */
+  window.SSSS={
+    getState:function(){ return JSON.parse(JSON.stringify(state)); },
+    perRound:perRound,
+    buildRound:buildRound,
+    buildFileQueue:buildFileQueue,
+    watchUrl:watchUrl,
+    start:startPlayback,
+    stop:function(){ stopPlayback('user'); },
+    openCart:openCart,
+    closeCart:closeCart,
+    isHttp:isHttp,
+    _play:function(){ return play; }
+  };
+})();
+</script>
+</body>
+</html>

@@ -901,7 +901,7 @@ body.modal-open{overflow:hidden}
 <div class="foot">
   이 파일은 <b>글자만으로 만든 목록</b>입니다. 그림·QR 코드 없이 텍스트로만 담아 가볍고, 인터넷 없이 열려도 그대로 보입니다. 영상·가사 링크를 누를 때만 인터넷을 씁니다.<br>
   <b>장바구니</b>에 곡을 여러 개 담고 곡별 반복 횟수(1~20회)를 정한 뒤, <b>🔀 섞어서 재생</b>과 <b>🔁 전체 반복</b>(1·2·3·5번 또는 계속), <b>⏱️ 타이머</b>를 골라 <b>▶ 재생 시작</b>을 누르면 차례대로 이어서 재생합니다. 담은 곡과 설정은 이 기기에 저장되어 다음에 열어도 그대로 남아 있어요.<br>
-  웹 주소(http/https)로 열면 페이지 안 플레이어에서 대기열을 재생하고, 타이머가 끝나면 재생을 자동으로 멈춥니다. 파일을 아이패드·휴대폰에 내려받아 바로 열면(로컬 파일) 유튜브 연속재생목록(최대 50곡) 탭으로 열리고, 이 화면의 타이머가 시간이 다 되면 알림음과 배너로 종료 시각을 알려 줍니다.<br>
+  웹 주소(http/https)로 열면 페이지 안 플레이어에서 대기열 전체를 유튜브 연속재생목록으로 한 번에 불러와 이어서 재생하고(최대 200곡), 타이머가 끝나면 재생을 자동으로 멈춥니다. 파일을 아이패드·휴대폰에 내려받아 바로 열면(로컬 파일) 유튜브 연속재생목록(최대 50곡) 탭으로 열리고, 이 화면의 타이머가 시간이 다 되면 알림음과 배너로 종료 시각을 알려 줍니다.<br>
   곡 정보 90곡은 Super Simple Songs 학습 자료를 정리한 목록이며, 영상과 가사·활동지의 저작권은 supersimple.com과 해당 제작자에게 있습니다.
 </div>
 
@@ -984,7 +984,7 @@ body.modal-open{overflow:hidden}
     <div class="pm-file" id="pmFile" hidden>
       <div class="pm-file-i" aria-hidden="true">🎵</div>
       <b id="pmFileTitle">유튜브 연속재생목록으로 열었어요</b>
-      <p id="pmFileDesc">로컬 파일에서는 유튜브 연속재생목록(최대 50곡)으로 열립니다.</p>
+      <p id="pmFileDesc">유튜브 연속재생목록은 최대 50곡까지 담겨서 유튜브 앱에서 바로 열립니다.</p>
       <a class="btn-sm pm-link" id="pmFileLink" href="#" target="_blank" rel="noopener noreferrer">▶ 유튜브에서 열기 ↗</a>
     </div>
     <div class="pm-info" id="pmInfo">
@@ -1098,7 +1098,7 @@ section[data-topic]{margin-top:26px}
 (function(){
   'use strict';
   var CART_KEY='sssCart1', OLD_KEY='sssPick1';
-  var MAX_TIMES=20, URL_CAP=50, TIMER_MAX=300;
+  var MAX_TIMES=20, URL_CAP=50, HTTP_CAP=200, TIMER_MAX=300;
   var TIMER_PRESETS=[0,5,10,15,20,30,45,60];
   var LOOP_VALUES=[1,2,3,5,0];
   var isHttp=/^https?:$/.test(location.protocol);
@@ -1204,6 +1204,25 @@ section[data-topic]{margin-top:26px}
     return ids;
   }
   function watchUrl(ids){ return 'https://www.youtube.com/watch_videos?video_ids='+ids.join(','); }
+  /* http/https: 페이지 안 플레이어에서 쓸 연속재생목록을 한 번에 만든다(최대 200곡).
+     loops>1이면 여러 바퀴를 합치고, 셔플이면 바퀴마다 새로 섞는다. 한 바퀴가 200곡을
+     넘으면 200곡까지만 담고, 다음 조각은 재생이 끝났을 때 이어서 만든다. */
+  function buildHttpPlaylist(maxRounds){
+    var limit=(maxRounds==null)?Infinity:maxRounds;
+    var ids=[], rounds=0;
+    while(rounds<limit){
+      var round=buildRound();
+      if(!round.length) break;
+      if(ids.length+round.length>HTTP_CAP) break;
+      for(var i=0;i<round.length;i++) ids.push(round[i]);
+      rounds++;
+    }
+    if(!ids.length){
+      var r0=buildRound();
+      if(r0.length){ ids=r0.slice(0,HTTP_CAP); rounds=1; }
+    }
+    return {ids:ids,rounds:rounds};
+  }
 
   /* ---------- DOM ---------- */
   var bar=$('sb'), sbTxt=$('sbTxt'), sbCart=$('sbCart'), sbGo=$('sbGo'), sbTm=$('sbTm'), sbClock=$('sbClock'), sbAdd5=$('sbAdd5'), sbTmOff=$('sbTmOff');
@@ -1227,7 +1246,8 @@ section[data-topic]{margin-top:26px}
   }
 
   /* ---------- 재생 상태 ---------- */
-  var play={active:false,mode:null,queue:[],idx:0,round:1,paused:false,timer:null,yt:null,errCount:0,skipTimer:null};
+  var play={active:false,mode:null,queue:[],idx:0,roundOffset:0,roundLen:0,paused:false,timer:null,yt:null,ytLoaded:false,errCount:0,skipTimer:null};
+  function roundNow(){ return (play.roundOffset||0)+Math.floor(play.idx/(play.roundLen||1))+1; }
   var tickIv=null, ytScriptEl=null;
   var ytWait=[];
 
@@ -1265,8 +1285,9 @@ section[data-topic]{margin-top:26px}
     if(play.active&&play.queue.length){
       var s=songs[play.queue[play.idx]]||{};
       var pos=(play.idx+1)+'/'+play.queue.length;
-      if(state.loops===0) pos+=' · '+play.round+'바퀴째';
-      else if(state.loops>1) pos+=' · '+play.round+'/'+state.loops+'번';
+      var rnd=roundNow();
+      if(state.loops===0) pos+=' · '+rnd+'바퀴째';
+      else if(state.loops>1) pos+=' · '+rnd+'/'+state.loops+'번';
       sbTxt.innerHTML='<b>♪ '+esc(s.kr||s.en||'')+'</b> <i>'+esc(pos)+'</i>';
       sbGo.textContent='■ 정지'; sbGo.classList.add('stop'); sbGo.disabled=false;
     } else if(state.items.length){
@@ -1359,8 +1380,8 @@ section[data-topic]{margin-top:26px}
     var label=play.timer?play.timer.label:state.timerMin;
     var mode=play.mode;
     chime();
+    play.active=false; play.paused=false; play.timer=null; play.ytLoaded=false; stopTick();
     if(play.yt&&mode==='http'){ try{ play.yt.stopVideo(); }catch(e){} }
-    play.active=false; play.paused=false; play.timer=null; stopTick();
     if(playerModal.hidden||mode==='file') openPlayerModal(mode);
     if(mode==='http'){
       showPmEnd('⏱️ 설정한 '+label+'분이 지나 재생을 멈췄어요','타이머가 0이 되어 재생을 자동으로 정지했어요.',true);
@@ -1415,19 +1436,21 @@ section[data-topic]{margin-top:26px}
   }
   function updatePlayerInfo(){
     if(play.mode==='file'||!play.queue.length) return;
+    if(play.idx<0||play.idx>=play.queue.length) play.idx=0;
     var s=songs[play.queue[play.idx]]||{};
     pmEm.textContent=s.em||'♪';
     pmKr.textContent=s.kr||s.en||'';
     pmEn.textContent=(s.kr&&s.en)?s.en:'';
     var pos=(play.idx+1)+' / '+play.queue.length;
-    if(state.loops===0) pos+=' · '+play.round+'바퀴째';
-    else if(state.loops>1) pos+=' · 전체 '+play.round+'/'+state.loops+'번';
+    var rnd=roundNow();
+    if(state.loops===0) pos+=' · '+rnd+'바퀴째';
+    else if(state.loops>1) pos+=' · 전체 '+rnd+'/'+state.loops+'번';
     pmPos.textContent=pos;
     updateToggle();
   }
   function fillFileModal(ids,noteMsg){
     var per=perRound();
-    var desc='로컬 파일에서는 유튜브 연속재생목록(최대 50곡)으로 열립니다.';
+    var desc='유튜브 연속재생목록은 최대 50곡까지 담겨서 유튜브 앱에서 바로 열립니다.';
     var want=state.loops===0?Infinity:per*state.loops;
     if(want>URL_CAP) desc+=' 대기열이 '+URL_CAP+'곡을 넘어 앞의 '+URL_CAP+'곡까지만 담았어요.';
     pmFileTitle.textContent='유튜브 연속재생목록으로 열었어요';
@@ -1444,7 +1467,7 @@ section[data-topic]{margin-top:26px}
     pmEn.textContent=sum;
   }
 
-  /* ---------- YouTube IFrame API ---------- */
+  /* ---------- YouTube IFrame Player API (연속재생목록 일괄 로드) ---------- */
   function ytApiFail(){
     var cbs=ytWait.splice(0);
     cbs.forEach(function(cb){ try{ cb.fail(); }catch(e){} });
@@ -1467,17 +1490,45 @@ section[data-topic]{margin-top:26px}
       if(ytScriptEl){ ytApiFail(); }
     },8000);
   }
+  function playerIndex(){
+    try{
+      if(play.yt&&typeof play.yt.getPlaylistIndex==='function'){
+        var i=play.yt.getPlaylistIndex();
+        if(typeof i==='number'&&i>=0&&i<play.queue.length) return i;
+      }
+    }catch(e){}
+    return play.idx;
+  }
+  function syncFromPlayer(){
+    var i=playerIndex();
+    if(i!==play.idx) play.idx=i;
+    updatePlayerInfo(); updateBar(); updateClockUI();
+  }
+  function loadPlaylistInPlayer(){
+    if(!play.yt||!play.queue.length) return;
+    play.ytLoaded=true;
+    try{ play.yt.loadPlaylist(play.queue.slice(0),0); }catch(e){}
+    updatePlayerInfo(); updateBar(); updateClockUI();
+  }
   function onYTReady(ev){
     if(!play.active||play.mode!=='http') return;
-    try{ ev.target.playVideo(); }catch(e){}
+    try{ if(ev&&ev.target) play.yt=ev.target; }catch(e){}
     play.errCount=0;
-    updatePlayerInfo();
+    if(!play.ytLoaded) loadPlaylistInPlayer();
+    else { try{ ev.target.playVideo(); }catch(e){} }
   }
   function onYTState(ev){
     if(!play.active||play.mode!=='http') return;
-    if(ev.data===0){ nextTrack(); }
-    else if(ev.data===1){ play.paused=false; play.errCount=0; clearPmNote(); updateToggle(); }
-    else if(ev.data===2){ play.paused=true; updateToggle(); }
+    var data=ev?ev.data:null;
+    if(data===0){
+      play.idx=playerIndex();
+      if(play.queue.length&&play.idx>=play.queue.length-1){ onPlaylistEnd(); return; }
+      updatePlayerInfo(); updateBar();
+      return;
+    }
+    if(data===1){ play.paused=false; play.errCount=0; clearPmNote(); syncFromPlayer(); updateToggle(); }
+    else if(data===2){ play.paused=true; updateToggle(); }
+    else if(data===3||data===5){ syncFromPlayer(); }
   }
   function onYTError(ev){
     if(!play.active||play.mode!=='http') return;
@@ -1491,14 +1542,20 @@ section[data-topic]{margin-top:26px}
     clearTimeout(play.skipTimer);
     play.skipTimer=setTimeout(function(){ if(play.active) nextTrack(); },1400);
   }
-  function playTrackHttp(){
-    var vid=play.queue[play.idx];
-    try{ play.yt.loadVideoById(vid); }catch(e){}
-    updatePlayerInfo(); updateBar(); updateClockUI();
+  function onPlaylistEnd(){
+    if(!play.active||play.mode!=='http') return;
+    var roundLen=play.roundLen||perRound()||1;
+    var playedRounds=Math.max(1,Math.ceil(play.queue.length/roundLen));
+    play.roundOffset=(play.roundOffset||0)+playedRounds;
+    if(state.loops>0&&play.roundOffset>=state.loops){ stopPlayback('done'); return; }
+    var chunk=buildHttpPlaylist(state.loops===0?Infinity:(state.loops-play.roundOffset));
+    if(!chunk.ids.length){ stopPlayback('done'); return; }
+    play.queue=chunk.ids; play.idx=0; play.paused=false;
+    loadPlaylistInPlayer();
   }
   function fallbackToFile(msg){
     if(play.mode==='http'&&play.yt){ try{ play.yt.stopVideo(); }catch(e){} }
-    play.mode='file';
+    play.mode='file'; play.ytLoaded=false;
     var ids=buildFileQueue();
     openPlayerModal('file');
     fillFileModal(ids,msg);
@@ -1510,24 +1567,28 @@ section[data-topic]{margin-top:26px}
     if(!state.items.length){ showToast('먼저 🛒 담기로 곡을 담아 주세요'); openCart(); return; }
     if(play.active) stopPlayback('user',true);
     clearTimeout(play.skipTimer);
-    play.active=true; play.paused=false; play.errCount=0; play.round=1; play.idx=0;
-    play.queue=buildRound();
-    if(!play.queue.length){ play.active=false; showToast('장바구니가 비어 있어요'); return; }
+    play.active=true; play.paused=false; play.errCount=0; play.roundOffset=0; play.idx=0; play.ytLoaded=false;
+    play.roundLen=perRound();
+    if(!play.roundLen){ play.active=false; showToast('장바구니가 비어 있어요'); return; }
     play.mode=isHttp?'http':'file';
     if(state.timerMin>0) play.timer={minutes:state.timerMin,label:state.timerMin,endAt:Date.now()+state.timerMin*60000};
     else play.timer=null;
     startTick();
     closeCart();
     if(play.mode==='http'){
+      var chunk=buildHttpPlaylist(state.loops===0?Infinity:state.loops);
+      play.queue=chunk.ids;
+      if(!play.queue.length){ play.active=false; stopTick(); showToast('장바구니가 비어 있어요'); return; }
       openPlayerModal('http');
       pmEm.textContent='♪'; pmKr.textContent='플레이어를 불러오는 중…'; pmEn.textContent=''; pmPos.textContent='';
       updateBar();
       loadYT(function(){
         if(!play.active||play.mode!=='http') return;
-        if(play.yt&&play.yt.loadVideoById){ playTrackHttp(); return; }
+        if(play.yt&&typeof play.yt.loadPlaylist==='function'){ loadPlaylistInPlayer(); return; }
         try{
           play.yt=new window.YT.Player('ytPlayer',{
-            width:'100%',height:'100%',videoId:play.queue[0],
+            width:'100%',height:'100%',
+            host:'https://www.youtube-nocookie.com',
             playerVars:{autoplay:1,rel:0,playsinline:1,modestbranding:1},
             events:{onReady:onYTReady,onStateChange:onYTState,onError:onYTError}
           });
@@ -1538,6 +1599,8 @@ section[data-topic]{margin-top:26px}
         fallbackToFile('유튜브 플레이어를 불러오지 못했어요.');
       });
     } else {
+      play.queue=buildRound();
+      if(!play.queue.length){ play.active=false; stopTick(); showToast('장바구니가 비어 있어요'); return; }
       var ids=buildFileQueue();
       var url=watchUrl(ids);
       try{ window.open(url,'_blank','noopener'); }catch(e){}
@@ -1549,8 +1612,8 @@ section[data-topic]{margin-top:26px}
   function stopPlayback(reason,silent){
     var mode=play.mode;
     clearTimeout(play.skipTimer);
+    play.active=false; play.paused=false; play.timer=null; play.ytLoaded=false; stopTick();
     if(play.yt&&mode==='http'){ try{ play.yt.stopVideo(); }catch(e){} }
-    play.active=false; play.paused=false; play.timer=null; stopTick();
     if(reason==='done'){
       if(playerModal.hidden) openPlayerModal(mode);
       showPmEnd('🎉 준비한 곡을 모두 재생했어요',state.loops===1?'전체 1번만 재생하도록 되어 있어요.':'전체 '+state.loops+'번 반복을 마쳤어요.',true);
@@ -1567,23 +1630,17 @@ section[data-topic]{margin-top:26px}
     updateBar();
   }
   function nextTrack(){
-    if(!play.active||play.mode!=='http') return;
-    if(play.idx+1<play.queue.length){ play.idx++; playTrackHttp(); return; }
-    if(state.loops===0||play.round<state.loops){
-      play.round++;
-      play.queue=buildRound();
-      if(!play.queue.length){ stopPlayback('user',true); return; }
-      play.idx=0; playTrackHttp();
-    } else {
-      stopPlayback('done');
-    }
+    if(!play.active||play.mode!=='http'||!play.yt) return;
+    if(play.idx+1>=play.queue.length){ onPlaylistEnd(); return; }
+    play.idx=Math.min(play.queue.length-1,play.idx+1);
+    try{ play.yt.nextVideo(); }catch(e){}
+    updatePlayerInfo(); updateBar(); updateClockUI();
   }
   function goPrev(){
-    if(!play.active||play.mode!=='http') return;
-    if(play.idx>0){ play.idx--; }
-    else if(play.round>1){ play.round--; play.queue=buildRound(); play.idx=play.queue.length-1; }
-    else play.idx=0;
-    playTrackHttp();
+    if(!play.active||play.mode!=='http'||!play.yt) return;
+    if(play.idx>0) play.idx--;
+    try{ play.yt.previousVideo(); }catch(e){}
+    updatePlayerInfo(); updateBar(); updateClockUI();
   }
   function togglePause(){
     if(!play.active||play.mode!=='http'||!play.yt) return;
@@ -1799,7 +1856,9 @@ section[data-topic]{margin-top:26px}
     perRound:perRound,
     buildRound:buildRound,
     buildFileQueue:buildFileQueue,
+    buildHttpPlaylist:buildHttpPlaylist,
     watchUrl:watchUrl,
+    roundNow:roundNow,
     start:startPlayback,
     stop:function(){ stopPlayback('user'); },
     openCart:openCart,

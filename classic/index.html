@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b14">
+<meta name="description" content="유명 클래식 명곡을 화면을 꺼도 배경음악으로 들을 수 있는 클래식 라디오. 《죽은 왕녀를 위한 파반느》 책 속 음악과 그림 코너 포함.">
+<title>🎻 클래식 라디오</title>
+<style>
+:root{
+  --bg:#070b14; --bg2:#0b1220; --card:#111a2b; --card2:#0d1524; --soft:rgba(255,255,255,.045);
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --ink:#f4efe4; --ink2:#cbd2e0; --muted:#8c97ad; --faint:#68738a;
+  --gold:#e8c47a; --gold2:#c8963f; --gold-soft:rgba(232,196,122,.14);
+  --blue:#8fb4ff; --blue-soft:rgba(143,180,255,.14);
+  --teal:#7fd4c1; --red:#ff8b7e;
+  --r:20px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0; min-height:100vh; color:var(--ink);
+  background:#070b14;
+  background-image:radial-gradient(120% 55% at 50% -8%, #1b2a4a 0%, #0d1628 42%, #070b14 100%);
+  background-attachment:fixed;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Helvetica Neue",sans-serif;
+  -webkit-text-size-adjust:100%;
+  line-height:1.5;
+}
+button,input,a{font-family:inherit}
+button{cursor:pointer}
+a{color:var(--gold)}
+[hidden]{display:none !important}
+.wrap{width:100%;max-width:600px;margin:0 auto;padding:0 16px calc(34px + env(safe-area-inset-bottom))}
+.ic{width:1em;height:1em;display:inline-block;vertical-align:-.12em;fill:currentColor;stroke:currentColor;stroke-width:0}
+
+/* ── 헤더 ── */
+.top{padding:calc(16px + env(safe-area-inset-top)) 0 10px}
+.brand{display:flex;align-items:center;gap:12px;padding:0 2px}
+.brand-mark{
+  flex:none;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:24px;
+  background:linear-gradient(160deg,#263a63 0%,#101a30 100%);
+  border:1px solid rgba(232,196,122,.28);
+  box-shadow:0 10px 24px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.08);
+}
+.brand-t h1{margin:0;font-size:21px;letter-spacing:-.4px;line-height:1.15;font-weight:800;color:var(--ink)}
+.brand-t p{margin:3px 0 0;font-size:12px;color:var(--muted);letter-spacing:-.1px}
+
+/* ── 탭 ── */
+.tabsbar{
+  position:sticky;top:0;z-index:30;margin:12px -16px 0;padding:8px 16px;
+  background:rgba(7,11,20,.86);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:15px;padding:4px}
+.tab{
+  appearance:none;border:0;background:transparent;color:var(--ink2);
+  min-height:42px;padding:6px 8px;border-radius:11px;font-size:13.5px;font-weight:800;letter-spacing:-.2px;
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  transition:background .15s ease,color .15s ease,transform .08s ease;
+}
+.tab:active{transform:scale(.98)}
+.tab[aria-selected="true"]{background:linear-gradient(180deg,#e8c47a,#c8963f);color:#22180a;box-shadow:0 6px 16px rgba(200,150,63,.32)}
+
+/* ── 라디오 레이아웃 ── */
+#view-radio{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding-top:16px}
+.player-col{min-width:0}
+.browse-col{min-width:0;display:flex;flex-direction:column;gap:14px}
+
+/* ── 지금 재생 ── */
+.now{
+  position:relative;overflow:hidden;border-radius:24px;padding:18px 16px 16px;
+  background:linear-gradient(180deg,#16213a 0%,#0e1628 58%,#0b1220 100%);
+  border:1px solid rgba(232,196,122,.18);
+  box-shadow:0 18px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);
+  text-align:center;
+}
+.now::before{content:"";position:absolute;inset:-40% -30% auto;height:70%;background:radial-gradient(closest-side,rgba(232,196,122,.16),transparent);pointer-events:none}
+.now-badges{position:relative;display:flex;justify-content:center;flex-wrap:wrap;gap:6px;min-height:26px}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:-.1px;line-height:1.3}
+.badge.mood{background:var(--gold-soft);color:var(--gold);border:1px solid rgba(232,196,122,.24)}
+.badge.pav{background:var(--blue-soft);color:var(--blue);border:1px solid rgba(143,180,255,.26)}
+.badge.film{background:rgba(255,139,126,.14);color:var(--red);border:1px solid rgba(255,139,126,.26)}
+
+.disc{
+  position:relative;width:132px;height:132px;border-radius:50%;margin:12px auto 14px;
+  background:
+    radial-gradient(circle at 50% 50%, #0b1220 0 11%, #e8c47a 11% 14%, #131d33 14% 27%, #0c1424 27% 29%,
+      #182642 29% 42%, #0c1424 42% 44%, #1c2d4e 44% 57%, #0c1424 57% 59%, #14213a 59% 100%);
+  border:1px solid rgba(232,196,122,.3);
+  box-shadow:0 16px 36px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.04);
+  display:grid;place-items:center;
+}
+.disc::after{
+  content:"♪";width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 36% 30%,#f6dda0,#c8963f);color:#2a1c07;font-size:24px;font-weight:800;
+  box-shadow:inset 0 -2px 6px rgba(0,0,0,.25);
+}
+.disc.playing{animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.disc.playing{animation:none}}
+
+.now-title{position:relative;margin:0;font-size:20px;line-height:1.3;letter-spacing:-.5px;font-weight:800;color:var(--ink);word-break:keep-all}
+.now-work{position:relative;margin:5px 0 0;font-size:12px;color:var(--muted);letter-spacing:-.1px}
+.now-comp{position:relative;margin:7px 0 0;font-size:15px;font-weight:800;color:var(--gold);letter-spacing:-.2px}
+.now-scene{position:relative;margin:8px 0 0;font-size:12px;line-height:1.55;color:var(--ink2);word-break:keep-all}
+
+.prog{position:relative;margin-top:16px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;background:transparent;margin:0;height:28px;display:block}
+input[type=range]:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--gold) var(--p,0%),rgba(255,255,255,.15) var(--p,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6.5px;border-radius:50%;background:#f8e6b8;border:2px solid #c8963f;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:rgba(255,255,255,.15)}
+input[type=range]::-moz-range-progress{height:5px;border-radius:3px;background:var(--gold)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#f8e6b8;border:2px solid #c8963f}
+.times{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:-4px}
+
+.controls{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px}
+.ctl{
+  appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.055);color:var(--ink);
+  width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:19px;
+  transition:transform .08s ease,background .15s ease,border-color .15s ease,color .15s ease;
+}
+.ctl svg{width:20px;height:20px}
+.ctl:active{transform:scale(.93)}
+.ctl.small{width:44px;height:44px;color:var(--muted);font-size:17px}
+.ctl.small svg{width:18px;height:18px}
+.ctl.small[aria-pressed="true"]{color:var(--gold);border-color:rgba(232,196,122,.45);background:var(--gold-soft)}
+.ctl.main{
+  width:72px;height:72px;border:0;color:#261a06;
+  background:radial-gradient(circle at 34% 26%,#fbe8b6 0%,#e8c47a 45%,#c8963f 100%);
+  box-shadow:0 10px 26px rgba(200,150,63,.42), inset 0 1px 0 rgba(255,255,255,.4);
+}
+.ctl.main svg{width:28px;height:28px}
+.ctl.main:active{transform:scale(.95)}
+
+.vol{position:relative;display:flex;align-items:center;gap:9px;margin-top:12px;padding:0 4px}
+.vol .vi{flex:none;color:var(--muted);font-size:15px;width:20px;text-align:center}
+.vol .vpct{flex:none;width:34px;text-align:right;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.vol input{flex:1;min-width:0}
+
+.sleep{position:relative;margin-top:10px;padding:10px 12px;border-radius:15px;background:rgba(255,255,255,.035);border:1px solid var(--line);text-align:left}
+.sleep-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sleep-l{font-size:12px;font-weight:800;color:var(--ink2);letter-spacing:-.1px}
+.sleep-btns{display:flex;gap:5px;flex-wrap:wrap}
+.sleep-btns button{
+  appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);
+  min-height:32px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:700;
+  transition:background .15s ease,color .15s ease,border-color .15s ease;
+}
+.sleep-btns button:active{transform:scale(.96)}
+.sleep-btns button.on{background:var(--gold-soft);color:var(--gold);border-color:rgba(232,196,122,.4)}
+.sleep-left{margin-top:7px;font-size:12px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:.2px}
+
+/* ── 필터 ── */
+.filters{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.filters::-webkit-scrollbar{display:none}
+.fchip{
+  appearance:none;flex:none;border:1px solid var(--line);background:rgba(255,255,255,.045);color:var(--ink2);
+  min-height:38px;padding:0 13px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:-.1px;white-space:nowrap;
+  transition:background .15s ease,color .15s ease,border-color .15s ease,transform .08s ease;
+}
+.fchip:active{transform:scale(.97)}
+.fchip.on{background:linear-gradient(180deg,#e8c47a,#c8963f);color:#22180a;border-color:transparent;box-shadow:0 5px 14px rgba(200,150,63,.3)}
+.fchip.pav.on{background:linear-gradient(180deg,#a9c4ff,#6e8fe0);color:#0c1730}
+
+.list-head{display:flex;align-items:baseline;justify-content:space-between;padding:2px 4px 0}
+.list-head h3{margin:0;font-size:15px;font-weight:800;letter-spacing:-.3px}
+.list-head span{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.tracks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.track{min-width:0}
+.tr-btn{
+  appearance:none;width:100%;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.02));
+  color:var(--ink);border-radius:15px;min-height:62px;padding:9px 12px;display:flex;align-items:center;gap:10px;text-align:left;
+  transition:border-color .15s ease,background .15s ease,transform .08s ease;
+}
+.tr-btn:active{transform:scale(.992);background:rgba(255,255,255,.075)}
+.track.current .tr-btn{border-color:rgba(232,196,122,.55);background:linear-gradient(180deg,rgba(232,196,122,.14),rgba(232,196,122,.05))}
+.tr-no{flex:none;width:26px;text-align:center;font-size:11.5px;color:var(--faint);font-variant-numeric:tabular-nums}
+.track.current .tr-no{display:none}
+.eq{flex:none;width:26px;height:26px;display:none;align-items:flex-end;justify-content:center;gap:2.5px}
+.eq i{display:block;width:3px;height:6px;border-radius:2px;background:var(--gold);animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.22s}
+.eq i:nth-child(3){animation-delay:.44s}
+.track.current .eq{display:flex}
+.track.current.paused .eq i{animation-play-state:paused;opacity:.55}
+@keyframes eq{0%,100%{height:5px}50%{height:17px}}
+.tr-tx{flex:1;min-width:0}
+.tr-tx b{display:block;font-size:14px;font-weight:800;letter-spacing:-.25px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr-tx small{display:block;margin-top:2px;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr-side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.tr-dur{font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums}
+.tr-tag{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:999px;background:var(--blue-soft);color:var(--blue);letter-spacing:.1px}
+.tr-tag.film{background:rgba(255,139,126,.14);color:var(--red)}
+
+.credits{border-radius:15px;border:1px solid var(--line);background:rgba(255,255,255,.025);padding:0 12px;font-size:11.5px;color:var(--muted)}
+.credits summary{cursor:pointer;padding:11px 0;font-weight:800;color:var(--ink2);font-size:12px;list-style:none;display:flex;align-items:center;gap:6px}
+.credits summary::before{content:"▸";color:var(--gold);transition:transform .15s ease}
+.credits[open] summary::before{transform:rotate(90deg)}
+.credits ul{margin:0 0 10px;padding:0 0 0 16px;display:flex;flex-direction:column;gap:5px}
+.credits li{line-height:1.5;word-break:break-word}
+.credits a{color:var(--ink2);text-decoration:underline;text-decoration-color:rgba(232,196,122,.4);text-underline-offset:2px}
+.credits p{margin:0 0 12px;line-height:1.6}
+
+/* ── 파반느 코너 ── */
+#view-pavane{padding-top:16px;display:flex;flex-direction:column;gap:18px}
+.pv-hero{
+  border-radius:24px;padding:20px 18px;position:relative;overflow:hidden;
+  background:linear-gradient(150deg,#1a2440 0%,#11182c 55%,#0c1220 100%);
+  border:1px solid rgba(232,196,122,.2);box-shadow:0 16px 36px rgba(0,0,0,.4);
+}
+.pv-hero::after{content:"🎻";position:absolute;right:-8px;bottom:-18px;font-size:104px;opacity:.08;transform:rotate(-14deg);pointer-events:none}
+.pv-kicker{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.4px;color:var(--gold);background:var(--gold-soft);border:1px solid rgba(232,196,122,.24);padding:4px 10px;border-radius:999px}
+.pv-hero h2{margin:12px 0 0;font-size:21px;line-height:1.3;letter-spacing:-.5px;font-weight:800;word-break:keep-all}
+.pv-hero p{margin:9px 0 0;font-size:12.5px;line-height:1.65;color:var(--ink2);word-break:keep-all;max-width:46ch}
+.pv-hero p b{color:var(--gold);font-weight:800}
+
+.pv-sec{min-width:0}
+.pv-sec > h3{margin:0 0 10px;font-size:16px;font-weight:800;letter-spacing:-.3px;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.pv-sec > h3 small{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:0}
+.pv-note{margin:-4px 0 12px;font-size:11.5px;color:var(--muted);line-height:1.55}
+
+.pv-cards{display:flex;flex-direction:column;gap:10px}
+.pv-card{
+  border-radius:18px;padding:14px 14px 13px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+  display:flex;flex-direction:column;gap:7px;min-width:0;
+}
+.pv-card.playing{border-color:rgba(232,196,122,.5);background:linear-gradient(180deg,rgba(232,196,122,.12),rgba(255,255,255,.02))}
+.pv-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pv-page{
+  display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;
+  background:rgba(232,196,122,.15);border:1px solid rgba(232,196,122,.3);color:var(--gold);
+  font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.1px;
+}
+.pv-tag{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font-size:10.5px;font-weight:800;background:var(--blue-soft);color:var(--blue);border:1px solid rgba(143,180,255,.22)}
+.pv-tag.film{background:rgba(255,139,126,.13);color:var(--red);border-color:rgba(255,139,126,.24)}
+.pv-card h4{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.3px;line-height:1.35;word-break:keep-all}
+.pv-comp{margin:0;font-size:12.5px;font-weight:700;color:var(--gold);letter-spacing:-.1px}
+.pv-sub{margin:-2px 0 0;font-size:11px;color:var(--muted);line-height:1.5}
+.pv-scene{margin:1px 0 2px;font-size:12.5px;line-height:1.6;color:var(--ink2);word-break:keep-all}
+.pv-btn{
+  appearance:none;align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:44px;padding:0 16px;border-radius:999px;border:0;
+  background:linear-gradient(180deg,#e8c47a,#c8963f);color:#231807;font-size:13px;font-weight:800;letter-spacing:-.1px;
+  box-shadow:0 6px 16px rgba(200,150,63,.28);text-decoration:none;
+  transition:transform .08s ease,filter .15s ease;
+}
+.pv-btn:active{transform:scale(.96)}
+.pv-btn svg{width:13px;height:13px}
+.pv-btn.playing{background:linear-gradient(180deg,#fbe8b6,#e8c47a)}
+.pv-btn.yt{background:linear-gradient(180deg,#ff6b6b,#d93b3b);color:#fff;box-shadow:0 6px 16px rgba(217,59,59,.28)}
+
+.pv-art{display:flex;flex-direction:column;gap:12px}
+.art-card{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02))}
+.art-img{display:block;position:relative;background:#0a1120;aspect-ratio:16/10;overflow:hidden}
+.art-img img{width:100%;height:100%;object-fit:cover;display:block}
+.art-img.noimg img{display:none}
+.art-img.noimg::after{content:"그림 이미지를 불러오지 못했어요. 아래 링크로 감상해 주세요.";position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;font-size:12px;color:var(--muted)}
+.art-tx{padding:14px 15px 15px;display:flex;flex-direction:column;gap:6px}
+.art-tx h4{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.35px;line-height:1.3;word-break:keep-all}
+.art-info{margin:0;font-size:12px;font-weight:700;color:var(--gold)}
+.art-tx p.art-scene{margin:2px 0 4px;font-size:12.5px;line-height:1.65;color:var(--ink2);word-break:keep-all}
+.art-links{display:flex;flex-wrap:wrap;gap:7px}
+.art-links a{
+  display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;
+  border:1px solid var(--line2);background:rgba(255,255,255,.05);color:var(--ink);
+  font-size:12px;font-weight:700;text-decoration:none;letter-spacing:-.1px;
+}
+.art-links a:active{transform:scale(.97)}
+
+.pv-sub-h{margin:8px 0 0;font-size:14px;font-weight:800;letter-spacing:-.25px;color:var(--ink)}
+.painters{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.painter{
+  border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.035);
+  padding:11px 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.painter-tx{flex:1;min-width:150px}
+.painter-tx b{display:block;font-size:14px;font-weight:800;letter-spacing:-.25px}
+.painter-tx small{display:block;margin-top:2px;font-size:11.5px;color:var(--muted);line-height:1.45}
+.painter-links{display:flex;gap:6px;flex:none}
+.painter-links a{
+  display:inline-flex;align-items:center;min-height:36px;padding:0 11px;border-radius:999px;
+  border:1px solid var(--line2);background:rgba(255,255,255,.05);color:var(--ink2);
+  font-size:11.5px;font-weight:700;text-decoration:none;white-space:nowrap;
+}
+.painter-links a:active{transform:scale(.97)}
+
+/* ── 미니 플레이어 (파반느 탭 하단) ── */
+.mini{
+  position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  width:min(568px,calc(100% - 24px));z-index:40;
+  display:flex;align-items:center;gap:10px;padding:9px 10px 9px 13px;border-radius:19px;
+  background:rgba(16,25,44,.94);border:1px solid rgba(232,196,122,.32);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  box-shadow:0 14px 36px rgba(0,0,0,.55);
+}
+.mini-ic{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 36% 30%,#f6dda0,#c8963f);color:#2a1c07;font-size:16px}
+.mini-tx{flex:1;min-width:0}
+.mini-tx b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-tx small{display:block;font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini button{
+  appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);
+  height:42px;min-width:42px;padding:0 12px;border-radius:13px;font-size:12px;font-weight:800;display:grid;place-items:center;
+}
+.mini button.play{background:linear-gradient(180deg,#e8c47a,#c8963f);color:#22180a;border:0}
+.mini button svg{width:18px;height:18px}
+
+/* ── 토스트 ── */
+.toast{
+  position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
+  max-width:calc(100% - 32px);padding:10px 15px;border-radius:14px;
+  background:rgba(20,30,52,.96);border:1px solid var(--line2);color:var(--ink);
+  font-size:12.5px;font-weight:700;letter-spacing:-.1px;line-height:1.45;text-align:center;
+  box-shadow:0 12px 30px rgba(0,0,0,.5);
+  opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;z-index:60;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ── 넓은 화면 ── */
+@media (min-width:560px){
+  .wrap{padding-left:20px;padding-right:20px}
+  .tabsbar{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}
+  .pv-cards{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+  .pv-card{height:100%}
+  .pv-card .pv-btn{margin-top:auto}
+  .pv-art{display:grid;grid-template-columns:1fr;gap:14px}
+}
+@media (min-width:940px){
+  .wrap{max-width:1040px;padding-bottom:48px}
+  .tabsbar{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:calc(50vw - 500px);padding-right:calc(50vw - 500px)}
+  #view-radio{grid-template-columns:390px minmax(0,1fr);gap:22px;align-items:start}
+  .player-col{position:sticky;top:78px}
+  .now{padding:20px 18px 18px}
+  .pv-hero{padding:26px 26px}
+  .pv-hero h2{font-size:25px}
+  #view-pavane{max-width:900px;margin:0 auto}
+  .tracks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .filters{flex-wrap:wrap;overflow:visible;padding-bottom:0}
+  .credits{grid-column:1 / -1}
+  .art-card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  .art-img{aspect-ratio:auto;min-height:260px;height:100%}
+  .art-tx{padding:18px 20px;justify-content:center}
+  .mini{width:560px}
+}
+</style>
+</head>
+<body>
+
+<!-- SVG 아이콘 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.2-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4.4" height="16" rx="1.4"/><rect x="13.6" y="4" width="4.4" height="16" rx="1.4"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M19.5 4.6v14.8a1 1 0 0 1-1.55.83L8 13.2v6.3H5V4.5h3v6.3l9.95-7.03a1 1 0 0 1 1.55.83z"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M4.5 4.6v14.8a1 1 0 0 0 1.55.83L16 13.2v6.3h3V4.5h-3v6.3L6.05 3.77A1 1 0 0 0 4.5 4.6z"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M17 3.5 21 7l-4 3.5V8.2h-2.1c-2 0-3.2 1-4.4 2.9-1.3 2-2.8 3.7-5.4 3.7H2v-2.4h3.1c1.8 0 2.8-1 4-2.8 1.4-2.2 3.1-3.8 5.8-3.8H17V3.5zM17 13.3V11l4 3.5-4 3.5v-2.3h-2.1c-1.5 0-2.6-.5-3.6-1.4.5-.7.9-1.4 1.3-2 .7.6 1.4.9 2.3.9H17zM2 15h3.1c.9 0 1.6-.3 2.3-.9l1.3-2c-1-1-2.1-1.5-3.6-1.5H2V15z"/></symbol>
+  <symbol id="i-repeat1" viewBox="0 0 24 24"><path d="M7 4h10a5 5 0 0 1 5 5v1h-2.2V9A2.8 2.8 0 0 0 17 6.2H7A2.8 2.8 0 0 0 4.2 9v1H2V9a5 5 0 0 1 5-5zm10 16H7a5 5 0 0 1-5-5v-1h2.2v1A2.8 2.8 0 0 0 7 17.8h10a2.8 2.8 0 0 0 2.8-2.8v-1H22v1a5 5 0 0 1-5 5zm-1.5-11v6h-1.7V10.9l-1.6.5V9.9l3-1h.3z" opacity=".95"/><path d="M17.4 4.2 14.9 2l4.4-.3-.2 4.4z"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4.5V4.5L8 9H4zm12.2 3a4.4 4.4 0 0 0-2.2-3.8v7.6a4.4 4.4 0 0 0 2.2-3.8zm-2.2-8.3v2.1a6.6 6.6 0 0 1 0 12.4v2.1a8.7 8.7 0 0 0 0-16.6z"/></symbol>
+</svg>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">🎻</span>
+      <div class="brand-t">
+        <h1>클래식 라디오</h1>
+        <p>화면을 꺼도 흐르는 배경음악</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="tabsbar">
+    <nav class="tabs" role="tablist" aria-label="화면 선택">
+      <button class="tab" id="tab-radio" role="tab" aria-selected="true" aria-controls="view-radio" type="button">🎻 클래식 라디오</button>
+      <button class="tab" id="tab-pavane" role="tab" aria-selected="false" aria-controls="view-pavane" type="button">📖 파반느 책 속 음악</button>
+    </nav>
+  </div>
+
+  <!-- ═══════════ 클래식 라디오 ═══════════ -->
+  <main class="view" id="view-radio" role="tabpanel" aria-labelledby="tab-radio">
+    <div class="player-col">
+      <section class="now" id="nowCard" aria-label="지금 재생">
+        <div class="now-badges">
+          <span class="badge mood" id="nowMood">잔잔한 피아노·야상곡</span>
+          <span class="badge pav" id="nowPage" hidden>📖 p.0</span>
+        </div>
+        <div class="disc" id="disc" aria-hidden="true"></div>
+        <h2 class="now-title" id="nowTitle">곡을 불러오는 중…</h2>
+        <p class="now-work" id="nowWork"></p>
+        <p class="now-comp" id="nowComp"></p>
+        <p class="now-scene" id="nowScene" hidden></p>
+
+        <div class="prog">
+          <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="재생 위치">
+          <div class="times"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
+        </div>
+
+        <div class="controls">
+          <button class="ctl small" id="btnShuffle" type="button" aria-pressed="true" aria-label="셔플" title="셔플"><svg><use href="#i-shuffle"/></svg></button>
+          <button class="ctl" id="btnPrev" type="button" aria-label="이전 곡" title="이전 곡"><svg><use href="#i-prev"/></svg></button>
+          <button class="ctl main" id="btnPlay" type="button" aria-label="재생" title="재생"><svg><use href="#i-play"/></svg></button>
+          <button class="ctl" id="btnNext" type="button" aria-label="다음 곡" title="다음 곡"><svg><use href="#i-next"/></svg></button>
+          <button class="ctl small" id="btnRepeat" type="button" aria-pressed="false" aria-label="한 곡 반복" title="한 곡 반복"><svg><use href="#i-repeat1"/></svg></button>
+        </div>
+
+        <div class="vol">
+          <span class="vi"><svg class="ic"><use href="#i-vol"/></svg></span>
+          <input type="range" id="vol" min="0" max="100" value="80" step="1" aria-label="볼륨">
+          <span class="vpct" id="volPct">80</span>
+        </div>
+
+        <div class="sleep">
+          <div class="sleep-top">
+            <span class="sleep-l">⏰ 수면 타이머</span>
+            <div class="sleep-btns" id="sleepBtns" role="group" aria-label="수면 타이머 시간">
+              <button type="button" data-min="0" class="on">끔</button>
+              <button type="button" data-min="15">15분</button>
+              <button type="button" data-min="30">30분</button>
+              <button type="button" data-min="60">60분</button>
+              <button type="button" data-min="90">90분</button>
+            </div>
+          </div>
+          <div class="sleep-left" id="sleepLeft" hidden>남은 시간 15:00</div>
+        </div>
+      </section>
+    </div>
+
+    <div class="browse-col">
+      <section class="filters" id="filters" aria-label="분위기 필터">
+        <button class="fchip on" type="button" data-filter="all">전체</button>
+        <button class="fchip" type="button" data-filter="piano">🎹 잔잔한 피아노·야상곡</button>
+        <button class="fchip" type="button" data-filter="strings">🎻 상쾌한 현악·바로크</button>
+        <button class="fchip" type="button" data-filter="grand">🎺 웅장한·오케스트라</button>
+        <button class="fchip pav" type="button" data-filter="pavane">📖 파반느</button>
+      </section>
+
+      <section class="list-wrap" aria-label="곡 목록">
+        <div class="list-head">
+          <h3 id="listTitle">전체 곡</h3>
+          <span id="listCount"></span>
+        </div>
+        <ol class="tracks" id="trackList"></ol>
+      </section>
+
+      <details class="credits">
+        <summary>음원 출처 및 라이선스</summary>
+        <ul id="creditList"></ul>
+        <p>Wikimedia Commons에 공개된 퍼블릭 도메인·CC0·CC 라이선스 연주 음원과 Internet Archive 공개 음원을 스트리밍합니다. 화면을 꺼도 재생이 이어지며, 잠금화면·알림창에서 곡 정보와 재생 버튼을 쓸 수 있어요.</p>
+      </details>
+    </div>
+  </main>
+
+  <!-- ═══════════ 파반느 책 속 음악 ═══════════ -->
+  <main class="view" id="view-pavane" role="tabpanel" aria-labelledby="tab-pavane" hidden>
+    <section class="pv-hero">
+      <span class="pv-kicker">📖 파반느 책 속 음악</span>
+      <h2>박민규 《죽은 왕녀를 위한 파반느》</h2>
+      <p>소설의 장면마다 흐르는 클래식과 팝·록·가요, 그리고 책 속에 나오는 그림을 모았습니다. 페이지는 <b>2009년 예담 초판</b> 기준이며, 판본에 따라 조금 다를 수 있어요.</p>
+    </section>
+
+    <section class="pv-sec">
+      <h3>🎧 바로 듣는 클래식 <small>버튼을 누르면 이어서 재생</small></h3>
+      <div class="pv-cards" id="pvClassics"></div>
+    </section>
+
+    <section class="pv-sec">
+      <h3>💿 소설 속 팝·록·가요 <small>유튜브에서 듣기</small></h3>
+      <p class="pv-note">검색 결과로 연결되니 원하는 공식 음원이나 라이브를 골라 들으세요.</p>
+      <div class="pv-cards" id="pvSongs"></div>
+    </section>
+
+    <section class="pv-sec">
+      <h3>🎨 책 속 그림과 화가</h3>
+      <div class="pv-art" id="pvPaintings"></div>
+      <h4 class="pv-sub-h">소설에 함께 언급되는 화가들</h4>
+      <ul class="painters" id="pvPainters" style="margin-top:10px"></ul>
+    </section>
+  </main>
+</div>
+
+<!-- 파반느 탭의 미니 플레이어 -->
+<div class="mini" id="mini" hidden>
+  <span class="mini-ic" aria-hidden="true">♪</span>
+  <div class="mini-tx"><b id="miniTitle"></b><small id="miniComp"></small></div>
+  <button class="play" id="miniPlay" type="button" aria-label="재생/일시정지"><svg><use id="miniPlayUse" href="#i-play"/></svg></button>
+  <button id="miniOpen" type="button">라디오</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<audio id="audio" preload="metadata" playsinline></audio>
+
+<script>
+(function(){
+"use strict";
+const DATA = {"tracks": [{"id": "vivaldi-spring", "title": "사계 중 '봄' (La primavera)", "work": "Concerto No.1 in E Major Op.8 No.1 · 전 악장", "composer": "안토니오 비발디", "mood": "strings", "credit": "연주: Omega13a · Wikimedia Commons", "lic": "CC BY 4.0", "n": 0, "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/25/Concerto_No.1_in_E_Major_%28%22Spring%22%29_Op.8%2C_No.1_-_Antonio_Vivaldi.oga/Concerto_No.1_in_E_Major_%28%22Spring%22%29_Op.8%2C_No.1_-_Antonio_Vivaldi.oga.mp3", "dur": 585, "page_url": "https://commons.wikimedia.org/wiki/File%3AConcerto_No.1_in_E_Major_%28%22Spring%22%29_Op.8%2C_No.1_-_Antonio_Vivaldi.oga", "pavane": false, "film": false, "page": "", "scene": ""}, {"id": "mozart-nachtmusik", "title": "아이네 클라이네 나흐트무지크 1악장", "work": "세레나데 13번 G장조 K.525 · Allegro", "composer": "볼프강 아마데우스 모차르트", "mood": "strings", "credit": "Wikimedia Commons", "lic": "Public domain", "n": 1, "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/68/Mozart_K525_Serenade_in_G_Major_1_-_Allegro.ogg/Mozart_K525_Serenade_in_G_Major_1_-_Allegro.ogg.mp3", "dur": 253, "page_url": "https://commons.wikimedia.org/wiki/File%3AMozart_K525_Serenade_in_G_Major_1_-_Allegro.ogg", "pavane": false, "film": false, "page": "", "scene": ""}, {"id": "mozart-turkish", "title": "터키 행진곡", "work": "피아노 소나타 11번 A장조 K.331 3악장 · Rondo alla turca", "composer": "볼프강 아마데우스 모차르트", "mood": "piano", "credit": "Wikimedia Commons", "lic": "Public domain", "n": 2, "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bd/Rondo_Alla_Turka.ogg/Rondo_Alla_Turka.ogg.mp3", "dur": 225, "page_url": "https://commons.wikimedia.org/wiki/File%3ARondo_Alla_Turka.ogg", "pavane": false, "film": false, "page": "", "scene": ""}, {"id": "mozart-k545", "title": "피아노 소나타 16번 C장조 K.545 1악장", "work": "Allegro", "composer": "볼프강 아마데우스 모차르트", "mood": "piano", "credit": "Wikimedia Commons", "lic": "Public domain", "n": 3, "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/38/Wolfgang_Amadeus_Mozart_-_sonata_no._16_in_c_major%2C_k.545_%27sonata_facile%27_-_i._allegro.ogg/Wolfgang_Amadeus_Mozart_-_sonata_no._16_in_c_major%2C_k.545_%27sonata_facile%27_-_i._allegro.ogg.mp3", "dur": 134, "page_url": "https://commons.wikimedia.org/wiki/File%3AWolfgang_Amadeus_Mozart_-_sonata_no._16_in_c_major%2C_k.545_%27sonata_facile%27_-_i._allegro.ogg", "pavane": false, "film": false, "page": "", "scene": ""}, {"id": "beethoven-moonlight", "title": "월광 소나타 1악장", "work": "피아노 소나타 14번 올림다단조 Op.27 No.2 · Adagio sostenuto", "composer": "루트비히 판 베토벤", "mood": "piano", "credit": "연주: Paul Pitman (Musopen) · Wikimedia Commons", "lic": "Public domain", "n": 4, "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/48/Ludwig_van_Beethoven_-_sonata_no._14_in_c_sharp_minor_%27moonlight%27%2C_op._27_no._2_-_i._adagio_sostenuto.ogg/Ludwig_van_Beethoven_-_sonata_no._14_in_c_sharp_minor_%27moonlight%27%2C_op._27_no._2_-_i._adagio_sostenuto.ogg.mp3", "dur": 336, "page_url": "https://commons.wikimedia.org/wiki/File%3ALudwig_van_Beethoven_-_sonata_no._14_in_c_sharp_minor_%27moonlight%27%2C_op._27_no._2_-_i._adagio_sostenuto.ogg", "pavane": false, "film": false, "page": "", "scene": ""}, {"id": "beethoven-elise", "title": "엘리제를 위하여", "work": "WoO 59 · Für Elise", "composer": "루트비히 판 베토벤", "mood": "piano", "credit": "Wikimedia Commons", "lic": "Public domain", "n": 5, "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7b/FurElise.ogg/FurElise.ogg.mp3", "dur": 177, "page_url": "https://commons.wikimedia.org/wiki/File%3AFurElise.ogg", "pavane": false, "film": false, "page": "", "scene": ""}, {"id": "beethoven-pathetique", "title": "비창 소나타 2악장", "work": "피아노 소나타 8번 다단조 Op.13 · Adagio cantabile", "composer": "루트비히 판 베토벤", "mood": "piano", "credit": "Wikimedia Commons", "lic": "CC0", "n": 6, "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/63/Beethoven%2C_Sonata_No._8_in_C_Minor_Pathetique%2C_Op._13_-_II._Adagio_cantabile.ogg/Beethoven%2C_Sonata_No._8_in_C_Minor_Pathetique%2C_Op._13_-_II._Adagio_cantabile.ogg.mp3", "dur": 298, "page_url": "https://commons.wikimedia.org/wiki/File%3ABeethoven%2C_Sonata_No._8_in_C_Minor_Pathetique%2C_Op._13_-_II._Adagio_cantabile.ogg", "pavane": false, "film": false, "page": "", "scene": ""}, {"id": "chopin-nocturne9-2", "title": "녹턴 Op.9 No.2", "work": "내림마장조", "composer": "프리드리히 쇼팽", "mood": "piano", "credit": "Wikimedia Commons", "lic": "Public domain", "n": 7, "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5c/Frederic_Chopin_-_Nocturne_Eb_major_Opus_9%2C_number_2.ogg/Frederic_Chopin_-_Nocturne_Eb_major_Opus_9%2C_number_2.ogg.mp3", "dur": 253, "page_url": "https://commons.wikimedia.org/wiki/File%3AFrederic_Chopin_-_Nocturne_Eb_major_Opus_9%2C_number_2.ogg", "pavane": false, "film": false, "page": "", "scene": ""}, {"id": "chopin-minute", "title": "왈츠 Op.64 No.1 '강아지 왈츠'", "work": "내림라장조 · Minute Waltz", "composer": "프리드리히 쇼팽", "mood": "piano", "credit": "Wikimedia Commons", "lic": "Public domain", "n": 8, "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e5/Chopin_Minute_Waltz.ogg/Chopin_Minute_Waltz.ogg.mp3", "dur": 100, "page_url": "https://commons.wikimedia.org/wiki/File%3AChopin_Minute_Waltz.ogg", "pavane": false, "film": false, "page": "", "scene": ""}, {"id": "bach-air", "title": "G선상의 아리아", "work": "관현악 모음곡 3번 D장조 BWV 1068 · Air", "composer": "요한 제바스티안 바흐", "mood": "strings", "credit": "Wikimedia Commons", "lic": "Public domain", "n": 9, "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1e/Air_%28Bach%29.ogg/Air_%28Bach%29.ogg.mp3", "dur": 260, "page_url": "https://commons.wikimedia.org/wiki/File%3AAir_%28Bach%29.ogg", "pavane": false, "film": false, "page": "", "scene": ""}, {"id": "bach-goldberg-aria", "title": "골드베르크 변주곡 — 아리아", "work": "BWV 988", "composer": "요한 제바스티안 바흐", "mood": "piano", "credit": "연주: Shelley Katz · Wikimedia Commons", "lic": "Public domain", "n": 10, "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e6/Bach%2C_J_S_-_Goldberg_Variations%2C_BWV988_-_01._Aria_%28Shelley_Katz%29.flac/Bach%2C_J_S_-_Goldberg_Variations%2C_BWV988_-_01._Aria_%28Shelley_Katz%29.flac.mp3", "dur": 292, "page_url": "https://commons.wikimedia.org/wiki/File%3ABach%2C_J_S_-_Goldberg_Variations%2C_BWV988_-_01._Aria_%28Shelley_Katz%29.flac", "pavane": false, "film": false, "page": "", "scene": ""}, {"id": "bach-cello1", "title": "무반주 첼로 모음곡 1번 — 프렐류드", "work": "G장조 BWV 1007", "composer": "요한 제바스티안 바흐", "mood": "strings", "credit": "Wikimedia Commons", "lic": "Public domain", "n": 11, "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9d/Bach_-_Cello_Suite_no._1_in_G_major%2C_BWV_1007_-_I._Pr%C3%A9lude.ogg/Bach_-_Cello_Suite_no._1_in_G_major%2C_BWV_1007_-_I._Pr%C3%A9lude.ogg.mp3", "dur": 150, "page_url": "https://commons.wikimedia.org/wiki/File%3ABach_-_Cello_Suite_no._1_in_G_major%2C_BWV_1007_-_I._Pr%C3%A9lude.ogg", "pavane": false, "film": false, "page": "", "scene": ""}, {"id": "debussy-clair", "title": "달빛 (Clair de lune)", "work": "베르가마스크 모음곡 3악장", "composer": "클로드 드뷔시", "mood": "piano", "credit": "Wikimedia Commons", "lic": "Public domain", "n": 12, "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/be/Clair_de_lune_%28Claude_Debussy%29_Suite_bergamasque.ogg/Clair_de_lune_%28Claude_Debussy%29_Suite_bergamasque.ogg.mp3", "dur": 304, "page_url": "https://commons.wikimedia.org/wiki/File%3AClair_de_lune_%28Claude_Debussy%29_Suite_bergamasque.ogg", "pavane": false, "film": false, "page": "", "scene": ""}, {"id": "pachelbel-canon", "title": "캐논", "work": "라장조 P.37", "composer": "요한 파헬벨", "mood": "strings", "credit": "연주: Michael Fischer v. Mollard · Wikimedia Commons", "lic": "CC BY 4.0", "n": 13, "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d5/Pachelbel%27s_Canon_per_3_violini_e_basso.ogg/Pachelbel%27s_Canon_per_3_violini_e_basso.ogg.mp3", "dur": 247, "page_url": "https://commons.wikimedia.org/wiki/File%3APachelbel%27s_Canon_per_3_violini_e_basso.ogg", "pavane": false, "film": false, "page": "", "scene": ""}, {"id": "satie-gymnop1", "title": "짐노페디 1번", "work": "Lent et douloureux", "composer": "에릭 사티", "mood": "piano", "credit": "연주: Robin Alciatore · Wikimedia Commons", "lic": "Public domain", "pavane": true, "page": "p.254", "scene": "중후반부 주인공들의 내면과 고요한 여운을 감싸는 클래식", "n": 14, "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/90/Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg/Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg.mp3", "dur": 184, "page_url": "https://commons.wikimedia.org/wiki/File%3AErik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg", "film": false}, {"id": "schumann-traumerei", "title": "트로이메라이 (꿈)", "work": "어린이 정경 Op.15 No.7 · Träumerei", "composer": "로베르트 슈만", "mood": "piano", "credit": "Wikimedia Commons", "lic": "Public domain", "n": 15, "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/06/Robert_Schumann_-_scenes_from_childhood%2C_op._15_-_vii._dreaming.ogg/Robert_Schumann_-_scenes_from_childhood%2C_op._15_-_vii._dreaming.ogg.mp3", "dur": 203, "page_url": "https://commons.wikimedia.org/wiki/File%3ARobert_Schumann_-_scenes_from_childhood%2C_op._15_-_vii._dreaming.ogg", "pavane": false, "film": false, "page": "", "scene": ""}, {"id": "saint-saens-swan", "title": "백조 (Le Cygne)", "work": "동물의 사육제 13곡", "composer": "카미유 생상스", "mood": "strings", "credit": "첼로: Alisa Weilerstein · Wikimedia Commons", "lic": "Public domain", "n": 16, "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2a/20091104_Alisa_Weilerstein_and_Jason_Yoder_-_Saint_Sa%C3%ABns%27_The_Swan.ogg/20091104_Alisa_Weilerstein_and_Jason_Yoder_-_Saint_Sa%C3%ABns%27_The_Swan.ogg.mp3", "dur": 176, "page_url": "https://commons.wikimedia.org/wiki/File%3A20091104_Alisa_Weilerstein_and_Jason_Yoder_-_Saint_Sa%C3%ABns%27_The_Swan.ogg", "pavane": false, "film": false, "page": "", "scene": ""}, {"id": "ravel-pavane", "title": "죽은 왕녀를 위한 파반느", "work": "Pavane pour une infante défunte · 피아노", "composer": "모리스 라벨", "mood": "piano", "credit": "피아노: Thérèse Dussaut · Wikimedia Commons", "lic": "CC BY-SA 2.0", "pavane": true, "page": "p.26", "scene": "소설 제목이자 전체를 관통하는 테마. 벨라스케스 그림 속 왕녀와 시녀의 시선, 주인공들의 사랑과 상실을 비추는 곡", "n": 17, "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d6/Maurice_Ravel_-_Th%C3%A9r%C3%A8se_Dussaut_-_Pavane_pour_une_infante_d%C3%A9funte.ogg/Maurice_Ravel_-_Th%C3%A9r%C3%A8se_Dussaut_-_Pavane_pour_une_infante_d%C3%A9funte.ogg.mp3", "dur": 308, "page_url": "https://commons.wikimedia.org/wiki/File%3AMaurice_Ravel_-_Th%C3%A9r%C3%A8se_Dussaut_-_Pavane_pour_une_infante_d%C3%A9funte.ogg", "film": false}, {"id": "rach-pc2", "title": "피아노 협주곡 2번 1악장", "work": "Op.18 · Moderato", "composer": "세르게이 라흐마니노프", "mood": "grand", "credit": "Wikimedia Commons", "lic": "Public domain", "pavane": true, "page": "p.16", "scene": "소설 도입부, 묵직한 정서로 문을 열며 처음 등장하는 클래식", "n": 18, "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/63/Sergei_Rachmaninoff_-_piano_concerto_no._2_in_c_minor%2C_op._18_-_i._moderato.ogg/Sergei_Rachmaninoff_-_piano_concerto_no._2_in_c_minor%2C_op._18_-_i._moderato.ogg.mp3", "dur": 654, "page_url": "https://commons.wikimedia.org/wiki/File%3ASergei_Rachmaninoff_-_piano_concerto_no._2_in_c_minor%2C_op._18_-_i._moderato.ogg", "film": false}, {"id": "schubert-lindenbaum", "title": "겨울 나그네 중 '보리수'", "work": "Winterreise D.911 No.5 · Der Lindenbaum", "composer": "프란츠 슈베르트", "mood": "piano", "credit": "Wikimedia Commons", "lic": "Public domain", "pavane": true, "page": "p.232", "scene": "요한이 단골 호프집에서 과거와 깊은 외로움을 떠올리는 대목과 맞닿아 흐르는 곡", "n": 19, "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/86/05_-_Der_Lindenbaum_%28CK_2950-2%2C_ES_384%29.flac/05_-_Der_Lindenbaum_%28CK_2950-2%2C_ES_384%29.flac.mp3", "dur": 256, "page_url": "https://commons.wikimedia.org/wiki/File%3A05_-_Der_Lindenbaum_%28CK_2950-2%2C_ES_384%29.flac", "film": false}, {"id": "ravel-mamere", "title": "어미 거위 — 잠자는 숲속의 미녀의 파반느", "work": "Ma mère l'Oye · 1곡 (피아노 연탄)", "composer": "모리스 라벨", "mood": "piano", "credit": "연주: Duo Campion/Vachon · Wikimedia Commons", "lic": "CC BY-SA 3.0", "pavane": true, "page": "p.190", "scene": "샤를 페로의 동화집 《어미 거위》와 함께, 외모와 세상의 시선을 비추는 대목에 언급", "n": 20, "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/12/Ravel_Duo_Campion-Vachon_Ma_Mere_l%27oye_1_Pavane_de_la_Belle_au_bois_dormant.OGG/Ravel_Duo_Campion-Vachon_Ma_Mere_l%27oye_1_Pavane_de_la_Belle_au_bois_dormant.OGG.mp3", "dur": 98, "page_url": "https://commons.wikimedia.org/wiki/File%3ARavel_Duo_Campion-Vachon_Ma_Mere_l%27oye_1_Pavane_de_la_Belle_au_bois_dormant.OGG", "film": false}, {"id": "debussy-arabesque1", "title": "아라베스크 1번", "work": "Deux Arabesques L.66 No.1", "composer": "클로드 드뷔시", "mood": "piano", "credit": "피아노: Patrizia Prati · Wikimedia Commons", "lic": "CC BY-SA 4.0", "pavane": true, "film": true, "page": "", "scene": "2026년 동명 영화 〈파반느〉에서 경록과 미정의 설렘·감정선을 따라 흐르는 클래식", "n": 21, "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0f/Claude_Debussy_-_Premi%C3%A8re_Arabesque_-_Patrizia_Prati.ogg/Claude_Debussy_-_Premi%C3%A8re_Arabesque_-_Patrizia_Prati.ogg.mp3", "dur": 293, "page_url": "https://commons.wikimedia.org/wiki/File%3AClaude_Debussy_-_Premi%C3%A8re_Arabesque_-_Patrizia_Prati.ogg"}, {"id": "chopin-nocturne21", "title": "녹턴 21번 (유작)", "work": "C단조 B.108", "composer": "프리드리히 쇼팽", "mood": "piano", "credit": "피아노: Diana Hughes · Wikimedia Commons", "lic": "CC0", "pavane": true, "film": true, "page": "", "scene": "2026년 동명 영화 〈파반느〉에서 경록과 미정의 설렘·감정선을 따라 흐르는 클래식", "n": 22, "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a0/Chopin_Nocturne_21_in_C_minor_Posthumous_Diana_Hughes.ogg/Chopin_Nocturne_21_in_C_minor_Posthumous_Diana_Hughes.ogg.mp3", "dur": 193, "page_url": "https://commons.wikimedia.org/wiki/File%3AChopin_Nocturne_21_in_C_minor_Posthumous_Diana_Hughes.ogg"}, {"id": "waldteufel-patineurs", "title": "스케이터즈 왈츠 (Les Patineurs)", "work": "Op.183", "composer": "에밀 발퇴펠", "mood": "grand", "credit": "스웨덴 국립도서관 음원 · Wikimedia Commons", "lic": "CC0", "pavane": true, "film": true, "page": "", "scene": "2026년 동명 영화 〈파반느〉에서 경록과 미정의 설렘·감정선을 따라 흐르는 클래식", "n": 23, "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/80/Schlittschuhl%C3%A4ufer_ZS_V78-0129.wav/Schlittschuhl%C3%A4ufer_ZS_V78-0129.wav.mp3", "dur": 168, "page_url": "https://commons.wikimedia.org/wiki/File%3ASchlittschuhl%C3%A4ufer_ZS_V78-0129.wav"}, {"id": "schubert-forelle", "title": "송어 (Die Forelle)", "work": "D.550", "composer": "프란츠 슈베르트", "mood": "piano", "credit": "바리톤: Heinrich Schlusnus (1924) · Internet Archive", "lic": "Public domain mark", "pavane": true, "page": "p.236", "scene": "중후반부 주인공들의 내면을 감싸는 클래식", "src_override": "https://archive.org/download/schlusnus-forelle/Schlusnus%20Forelle.mp3", "page_url": "https://archive.org/details/schlusnus-forelle", "n": 24, "src": "https://archive.org/download/schlusnus-forelle/Schlusnus%20Forelle.mp3", "dur": 154, "film": false}, {"id": "tchaikovsky-pasdedeux", "title": "호두까기 인형 중 '파 드 되'", "work": "The Nutcracker Op.71 · Pas de deux (Andante maestoso)", "composer": "표트르 차이코프스키", "mood": "grand", "credit": "Orchestre de la Suisse Romande · Ernest Ansermet (1958) · Internet Archive", "lic": "Internet Archive", "pavane": true, "page": "", "scene": "소설에 등장하는 〈호두까기 인형〉의 우아한 파 드 되", "src_override": "https://archive.org/download/NutcrackerNo.14PasDeDeuxansermet/Nutcracker14ansermet.mp3", "page_url": "https://archive.org/details/NutcrackerNo.14PasDeDeuxansermet", "n": 25, "src": "https://archive.org/download/NutcrackerNo.14PasDeDeuxansermet/Nutcracker14ansermet.mp3", "dur": 569, "film": false}], "pavaneClassics": [{"tid": "rach-pc2", "page": "p.16", "tag": "소설", "composer": "세르게이 라흐마니노프", "title": "피아노 협주곡 2번", "scene": "소설 도입부, 묵직한 정서로 문을 열며 처음 등장하는 클래식", "n": 18}, {"tid": "ravel-pavane", "page": "p.26", "tag": "소설", "composer": "모리스 라벨", "title": "죽은 왕녀를 위한 파반느", "scene": "소설 제목이자 전체를 관통하는 테마. 벨라스케스의 〈시녀들〉 속 왕녀와 시녀의 시선, 주인공들의 사랑과 상실을 비추는 곡", "n": 17}, {"tid": "ravel-mamere", "page": "p.190", "tag": "소설", "composer": "모리스 라벨", "title": "〈어미 거위〉 중 '잠자는 숲속의 미녀의 파반느'", "sub": "소설에는 〈어미 거위〉 중 '난쟁이' 대목이 언급 · 수록 음원은 1곡", "scene": "샤를 페로의 동화집 《어미 거위》와 함께, 외모와 세상의 시선을 비추는 대목에 언급", "n": 20}, {"tid": "schubert-lindenbaum", "page": "p.232", "tag": "소설", "composer": "프란츠 슈베르트", "title": "〈겨울 나그네〉 중 '보리수'", "scene": "요한이 단골 호프집에서 과거와 깊은 외로움을 떠올리는 대목과 맞닿아 흐르는 곡", "n": 19}, {"tid": "schubert-forelle", "page": "p.236", "tag": "소설", "composer": "프란츠 슈베르트", "title": "송어 (Die Forelle)", "scene": "중후반부 주인공들의 내면을 감싸는 클래식", "n": 24}, {"tid": "satie-gymnop1", "page": "p.254", "tag": "소설", "composer": "에릭 사티", "title": "짐노페디 1번", "scene": "중후반부 주인공들의 내면과 고요한 여운을 감싸는 클래식", "n": 14}, {"tid": "tchaikovsky-pasdedeux", "page": "", "tag": "소설", "composer": "표트르 차이코프스키", "title": "〈호두까기 인형〉 중 '파 드 되 (안단테 마에스토소)'", "scene": "소설에 등장하는 〈호두까기 인형〉의 우아한 파 드 되", "n": 25}, {"tid": "debussy-arabesque1", "page": "", "tag": "영화 추가", "composer": "클로드 드뷔시", "title": "아라베스크 1번", "scene": "2026년 동명 영화 〈파반느〉에서 경록과 미정의 설렘·감정선을 따라 흐르는 클래식", "n": 21}, {"tid": "chopin-nocturne21", "page": "", "tag": "영화 추가", "composer": "프리드리히 쇼팽", "title": "녹턴 21번 (유작)", "scene": "2026년 동명 영화 〈파반느〉에서 경록과 미정의 설렘·감정선을 따라 흐르는 클래식", "n": 22}, {"tid": "waldteufel-patineurs", "page": "", "tag": "영화 추가", "composer": "에밀 발퇴펠", "title": "스케이터즈 왈츠 (Les Patineurs)", "scene": "2026년 동명 영화 〈파반느〉에서 경록과 미정의 설렘·감정선을 따라 흐르는 클래식", "n": 23}], "pavaneSongs": [{"page": "p.17", "artist": "빙 크로스비", "title": "White Christmas", "q": "Bing Crosby White Christmas", "scene": "크리스마스의 공기를 환기하는 클래식 캐럴 팝", "url": "https://www.youtube.com/results?search_query=Bing+Crosby+White+Christmas"}, {"page": "p.34", "artist": "브리트니 스피어스", "title": "...Baby One More Time", "q": "Britney Spears Baby One More Time", "scene": "1990년대 말 대중음악의 풍경을 비추는 틴 팝", "url": "https://www.youtube.com/results?search_query=Britney+Spears+Baby+One+More+Time"}, {"page": "p.69", "artist": "로베르타 플랙", "title": "The First Time Ever I Saw Your Face", "q": "Roberta Flack The First Time Ever I Saw Your Face", "scene": "잔잔하게 가라앉는 소울 발라드", "url": "https://www.youtube.com/results?search_query=Roberta+Flack+The+First+Time+Ever+I+Saw+Your+Face"}, {"page": "p.97", "artist": "조용필", "title": "킬리만자로의 표범", "q": "조용필 킬리만자로의 표범", "scene": "80년대 서울의 공기 속에서 고독한 인물의 내면을 비추듯 등장하는 가요", "url": "https://www.youtube.com/results?search_query=%EC%A1%B0%EC%9A%A9%ED%95%84+%ED%82%AC%EB%A6%AC%EB%A7%8C%EC%9E%90%EB%A1%9C%EC%9D%98+%ED%91%9C%EB%B2%94"}, {"page": "p.120", "artist": "존 레논 / 비틀즈", "title": "Lucy in the Sky with Diamonds", "q": "The Beatles Lucy in the Sky with Diamonds", "scene": "세 청춘이 백화점과 일상을 오가며 마음과 취향을 나누는 중반부 흐름에 등장", "url": "https://www.youtube.com/results?search_query=The+Beatles+Lucy+in+the+Sky+with+Diamonds"}, {"page": "p.126", "artist": "닐 영", "title": "Heart of Gold", "q": "Neil Young Heart of Gold", "scene": "담백한 어쿠스틱 포크 록", "url": "https://www.youtube.com/results?search_query=Neil+Young+Heart+of+Gold"}, {"page": "p.133", "artist": "비틀즈", "title": "Something", "q": "The Beatles Something", "scene": "마음과 취향을 나누는 중반부 흐름에 등장하는 사랑 노래", "url": "https://www.youtube.com/results?search_query=The+Beatles+Something"}, {"page": "p.142", "artist": "딥 퍼플", "title": "Smoke on the Water", "q": "Deep Purple Smoke on the Water", "scene": "록 기타 리프로 유명한 하드 록", "url": "https://www.youtube.com/results?search_query=Deep+Purple+Smoke+on+the+Water"}, {"page": "p.142", "artist": "재니스 조플린", "title": "Summertime", "q": "Janis Joplin Summertime", "scene": "재즈와 블루스가 섞인 허스키한 목소리의 명곡", "url": "https://www.youtube.com/results?search_query=Janis+Joplin+Summertime"}, {"page": "p.150", "artist": "비틀즈", "title": "Blackbird", "q": "The Beatles Blackbird", "scene": "조용한 어쿠스틱 기타 위에 얹힌 비틀즈의 포크 발라드", "url": "https://www.youtube.com/results?search_query=The+Beatles+Blackbird"}, {"page": "p.150", "artist": "핑크 플로이드", "title": "The Dark Side of the Moon", "q": "Pink Floyd The Dark Side of the Moon", "scene": "1973년 프로그레시브 록의 대표 음반", "url": "https://www.youtube.com/results?search_query=Pink+Floyd+The+Dark+Side+of+the+Moon"}, {"page": "p.183", "artist": "엘비스 프레슬리", "title": "Love Me Tender", "q": "Elvis Presley Love Me Tender", "scene": "부드러운 발라드로 남은 엘비스의 대표곡", "url": "https://www.youtube.com/results?search_query=Elvis+Presley+Love+Me+Tender"}, {"page": "p.184", "artist": "이시다 아유미", "title": "Blue Light Yokohama", "q": "이시다 아유미 Blue Light Yokohama", "scene": "밤거리의 정취를 담은 1960년대 말 일본 가요", "url": "https://www.youtube.com/results?search_query=%EC%9D%B4%EC%8B%9C%EB%8B%A4+%EC%95%84%EC%9C%A0%EB%AF%B8+Blue+Light+Yokohama"}, {"page": "p.196", "artist": "비틀즈", "title": "Strawberry Fields Forever", "q": "The Beatles Strawberry Fields Forever", "scene": "요한이 '관념 속에서 살아가는 인간'과 현실에서 벗어나고 싶은 마음을 이야기할 때 중요하게 등장", "url": "https://www.youtube.com/results?search_query=The+Beatles+Strawberry+Fields+Forever"}, {"page": "p.242", "artist": "마이클 잭슨", "title": "Billie Jean", "q": "Michael Jackson Billie Jean", "scene": "1980년대 팝의 상징 같은 댄스 팝", "url": "https://www.youtube.com/results?search_query=Michael+Jackson+Billie+Jean"}, {"page": "p.292", "artist": "밥 딜런", "title": "Blowin' in the Wind", "q": "Bob Dylan Blowin' in the Wind", "scene": "소설 후반부, 요한과 '나'가 시대와 삶을 돌아보는 대목에서 연달아 등장하는 포크 명곡", "url": "https://www.youtube.com/results?search_query=Bob+Dylan+Blowin%27+in+the+Wind"}, {"page": "p.303", "artist": "밥 딜런", "title": "Don't Think Twice, It's All Right", "q": "Bob Dylan Don't Think Twice It's All Right", "scene": "시대와 삶을 돌아보는 후반부에 이어지는 밥 딜런의 포크 발라드", "url": "https://www.youtube.com/results?search_query=Bob+Dylan+Don%27t+Think+Twice+It%27s+All+Right"}, {"page": "p.314", "artist": "밥 딜런", "title": "A Hard Rain's A-Gonna Fall", "q": "Bob Dylan A Hard Rain's A-Gonna Fall", "scene": "시대와 삶을 돌아보는 후반부 흐름을 닫는 포크 명곡", "url": "https://www.youtube.com/results?search_query=Bob+Dylan+A+Hard+Rain%27s+A-Gonna+Fall"}], "paintings": [{"title": "라스 메니나스 (시녀들)", "artist": "디에고 벨라스케스", "info": "1656 · 마드리드 프라도 미술관", "scene": "소설의 핵심 모티브. 라벨이 영감을 받은 왕녀 마르가리타 곁에 선 키 작은 시녀의 모습을 통해 '중심과 주변, 아름다움의 시선'을 이야기하는 작품.", "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg/960px-Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg", "links": [["프라도 미술관", "https://www.museodelprado.es/en/the-collection/art-work/las-meninas/9fdc7800-9ade-48b0-ab8b-edee94ea877f"], ["위키백과 〈시녀들〉", "https://ko.wikipedia.org/wiki/%EC%8B%9C%EB%85%80%EB%93%A4"], ["Commons에서 크게 보기", "https://commons.wikimedia.org/wiki/File:Las_Meninas,_by_Diego_Vel%C3%A1zquez,_from_Prado_in_Google_Earth.jpg"]]}, {"title": "푸른 드레스를 입은 마르가리타 테레사 왕녀", "artist": "디에고 벨라스케스", "info": "1659 · 빈 미술사 박물관", "scene": "모리스 라벨이 루브르에서 보고 〈죽은 왕녀를 위한 파반느〉에 영감을 받은 스페인 왕녀 초상화.", "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Diego_Rodriguez_de_Silva_y_Vel%C3%A1zquez_-_Infanta_Margarita_Teresa_in_a_Blue_Dress_-_Google_Art_Project.jpg/960px-Diego_Rodriguez_de_Silva_y_Vel%C3%A1zquez_-_Infanta_Margarita_Teresa_in_a_Blue_Dress_-_Google_Art_Project.jpg", "links": [["빈 미술사 박물관", "https://www.khm.at/kunstwerke/infantin-margarita-1651-1673-in-blauem-kleid-2027"], ["위키백과 (영문)", "https://en.wikipedia.org/wiki/Infanta_Margarita_Teresa_in_a_Blue_Dress"], ["Commons에서 크게 보기", "https://commons.wikimedia.org/wiki/File:Diego_Rodriguez_de_Silva_y_Vel%C3%A1zquez_-_Infanta_Margarita_Teresa_in_a_Blue_Dress_-_Google_Art_Project.jpg"]]}], "painters": [{"name": "장프랑수아 밀레", "works": "〈이삭줍기〉, 〈만종〉", "wiki": "https://ko.wikipedia.org/wiki/%EC%9E%A5%ED%94%84%EB%9E%91%EC%88%98%EC%95%84_%EB%B0%80%EB%A0%88", "search": "https://ko.wikipedia.org/w/index.php?search=%EC%9E%A5%ED%94%84%EB%9E%91%EC%88%98%EC%95%84+%EB%B0%80%EB%A0%88+%EC%9D%B4%EC%82%AD%EC%A4%8D%EA%B8%B0"}, {"name": "렘브란트", "works": "〈야경〉, 〈자화상〉", "wiki": "https://ko.wikipedia.org/wiki/%EB%A0%98%EB%B8%8C%EB%9E%80%ED%8A%B8", "search": "https://ko.wikipedia.org/w/index.php?search=%EB%A0%98%EB%B8%8C%EB%9E%80%ED%8A%B8+%EC%95%BC%EA%B2%BD"}, {"name": "빈센트 반 고흐", "works": "〈별이 빛나는 밤〉, 〈해바라기〉", "wiki": "https://ko.wikipedia.org/wiki/%EB%B9%88%EC%84%BC%ED%8A%B8_%EB%B0%98_%EA%B3%A0%ED%9D%90", "search": "https://ko.wikipedia.org/w/index.php?search=%EB%B9%88%EC%84%BC%ED%8A%B8+%EB%B0%98+%EA%B3%A0%ED%9D%90+%EB%B3%84%EC%9D%B4+%EB%B9%9B%EB%82%98%EB%8A%94+%EB%B0%A4"}, {"name": "파블로 피카소", "works": "〈게르니카〉, 〈아비뇽의 처녀들〉", "wiki": "https://ko.wikipedia.org/wiki/%ED%8C%8C%EB%B8%94%EB%A1%9C_%ED%94%BC%EC%B9%B4%EC%86%8C", "search": "https://ko.wikipedia.org/w/index.php?search=%ED%8C%8C%EB%B8%94%EB%A1%9C+%ED%94%BC%EC%B9%B4%EC%86%8C+%EA%B2%8C%EB%A5%B4%EB%8B%88%EC%B9%B4"}, {"name": "폴 고갱", "works": "〈우리는 어디서 왔는가, 우리는 무엇인가, 우리는 어디로 가는가〉", "wiki": "https://ko.wikipedia.org/wiki/%ED%8F%B4_%EA%B3%A0%EA%B0%B1", "search": "https://ko.wikipedia.org/w/index.php?search=%ED%8F%B4+%EA%B3%A0%EA%B0%B1+%EC%9A%B0%EB%A6%AC%EB%8A%94+%EC%96%B4%EB%94%94%EC%84%9C+%EC%99%94%EB%8A%94%EA%B0%80"}, {"name": "프랜시스 베이컨", "works": "〈교황 인노첸시오 10세의 초상에 대한 연구〉", "wiki": "https://ko.wikipedia.org/wiki/%ED%94%84%EB%9E%9C%EC%8B%9C%EC%8A%A4_%EB%B2%A0%EC%9D%B4%EC%BB%A8", "search": "https://ko.wikipedia.org/w/index.php?search=%ED%94%84%EB%9E%9C%EC%8B%9C%EC%8A%A4+%EB%B2%A0%EC%9D%B4%EC%BB%A8+%EA%B5%90%ED%99%A9+%EC%9D%B8%EB%85%B8%EC%B2%B8%EC%8B%9C%EC%98%A4+10%EC%84%B8%EC%9D%98+%EC%B4%88%EC%83%81"}, {"name": "알베르토 자코메티", "works": "〈걷는 사람〉", "wiki": "https://ko.wikipedia.org/wiki/%EC%95%8C%EB%B2%A0%EB%A5%B4%ED%86%A0_%EC%9E%90%EC%BD%94%EB%A9%94%ED%8B%B0", "search": "https://ko.wikipedia.org/w/index.php?search=%EC%95%8C%EB%B2%A0%EB%A5%B4%ED%86%A0+%EC%9E%90%EC%BD%94%EB%A9%94%ED%8B%B0+%EA%B1%B7%EB%8A%94+%EC%82%AC%EB%9E%8C"}, {"name": "밥 로스", "works": "〈The Joy of Painting〉", "wiki": "https://ko.wikipedia.org/wiki/%EB%B0%A5_%EB%A1%9C%EC%8A%A4", "search": "https://ko.wikipedia.org/w/index.php?search=%EB%B0%A5+%EB%A1%9C%EC%8A%A4+The+Joy+of+Painting"}]};
+const TRACKS = DATA.tracks;
+const MOODS = {
+  piano:  { label: "잔잔한 피아노·야상곡", short: "피아노·야상곡" },
+  strings:{ label: "상쾌한 현악·바로크",   short: "현악·바로크" },
+  grand:  { label: "웅장한·오케스트라",   short: "오케스트라" }
+};
+const FILTER_LABEL = { all:"전체 곡", piano:"잔잔한 피아노·야상곡", strings:"상쾌한 현악·바로크", grand:"웅장한·오케스트라", pavane:"📖 파반느" };
+
+const $ = (id)=>document.getElementById(id);
+const audio = $("audio");
+const el = {
+  nowCard:$("nowCard"), nowMood:$("nowMood"), nowPage:$("nowPage"), disc:$("disc"),
+  nowTitle:$("nowTitle"), nowWork:$("nowWork"), nowComp:$("nowComp"), nowScene:$("nowScene"),
+  seek:$("seek"), tCur:$("tCur"), tDur:$("tDur"),
+  btnPlay:$("btnPlay"), btnPrev:$("btnPrev"), btnNext:$("btnNext"), btnShuffle:$("btnShuffle"), btnRepeat:$("btnRepeat"),
+  vol:$("vol"), volPct:$("volPct"), sleepLeft:$("sleepLeft"), sleepBtns:$("sleepBtns"),
+  filters:$("filters"), trackList:$("trackList"), listTitle:$("listTitle"), listCount:$("listCount"), creditList:$("creditList"),
+  tabRadio:$("tab-radio"), tabPavane:$("tab-pavane"), viewRadio:$("view-radio"), viewPavane:$("view-pavane"),
+  pvClassics:$("pvClassics"), pvSongs:$("pvSongs"), pvPaintings:$("pvPaintings"), pvPainters:$("pvPainters"),
+  mini:$("mini"), miniTitle:$("miniTitle"), miniComp:$("miniComp"), miniPlay:$("miniPlay"), miniPlayUse:$("miniPlayUse"), miniOpen:$("miniOpen"),
+  toast:$("toast")
+};
+
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem("classic-radio:"+k); return v===null?d:JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem("classic-radio:"+k, JSON.stringify(v)); }catch(e){} }
+};
+
+const state = {
+  view: "radio",
+  filter: "all",
+  shuffle: store.get("shuffle", true),
+  repeat: store.get("repeat", false),
+  idx: 0,
+  history: [],
+  errStreak: 0,
+  seeking: false,
+  sleepMin: 0,
+  sleepEnd: 0,
+  sleepTick: null,
+  fadeTimer: null
+};
+
+/* ── 유틸 ── */
+function fmt(s){
+  if(!isFinite(s) || s < 0) s = 0;
+  s = Math.floor(s);
+  const h = Math.floor(s/3600), m = Math.floor((s%3600)/60), sec = s%60;
+  const p2 = n => (n<10?"0":"")+n;
+  return h>0 ? h+":"+p2(m)+":"+p2(sec) : m+":"+p2(sec);
+}
+function setRangeFill(input, pct){
+  input.style.setProperty("--p", pct + "%");
+}
+let toastTimer = null;
+function toast(msg, ms){
+  el.toast.textContent = msg;
+  el.toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.toast.classList.remove("show"), ms || 2600);
+}
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+/* ── 풀(필터별 재생 목록) ── */
+function pool(){
+  if(state.filter === "all") return TRACKS.map((_,i)=>i);
+  if(state.filter === "pavane") return TRACKS.map((t,i)=>t.pavane?i:-1).filter(i=>i>=0);
+  return TRACKS.map((t,i)=>t.mood===state.filter?i:-1).filter(i=>i>=0);
+}
+
+/* ── 목록 그리기 ── */
+function renderList(){
+  const p = pool();
+  el.listTitle.textContent = FILTER_LABEL[state.filter] || "전체 곡";
+  el.listCount.textContent = p.length + "곡";
+  el.trackList.innerHTML = "";
+  p.forEach((ti)=>{
+    const t = TRACKS[ti];
+    const li = document.createElement("li");
+    li.className = "track" + (ti===state.idx ? " current" : "") + (audio.paused ? " paused" : "");
+    li.dataset.idx = ti;
+    const tag = t.film ? '<span class="tr-tag film">영화</span>' : (t.pavane ? '<span class="tr-tag">파반느' + (t.page ? " "+esc(t.page) : "") + '</span>' : "");
+    li.innerHTML =
+      '<button class="tr-btn" type="button" data-play="'+ti+'" aria-label="'+esc(t.title)+' 재생">' +
+        '<span class="tr-no">'+String(ti+1).padStart(2,"0")+'</span>' +
+        '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>' +
+        '<span class="tr-tx"><b>'+esc(t.title)+'</b><small>'+esc(t.composer)+' · '+esc(t.work)+'</small></span>' +
+        '<span class="tr-side"><span class="tr-dur">'+fmt(t.dur)+'</span>'+tag+'</span>' +
+      '</button>';
+    el.trackList.appendChild(li);
+  });
+  syncCurrentRows();
+}
+function syncCurrentRows(){
+  el.trackList.querySelectorAll(".track").forEach(li=>{
+    const on = Number(li.dataset.idx) === state.idx;
+    li.classList.toggle("current", on);
+    li.classList.toggle("paused", audio.paused);
+  });
+}
+
+/* ── 출처 목록 ── */
+function renderCredits(){
+  el.creditList.innerHTML = TRACKS.map(t=>{
+    return '<li><a href="'+esc(t.page_url)+'" target="_blank" rel="noopener">'+esc(t.composer)+' — '+esc(t.title)+'</a> · '+esc(t.credit)+' ('+esc(t.lic)+')</li>';
+  }).join("");
+}
+
+/* ── 현재 곡 표시 ── */
+function updateNow(){
+  const t = TRACKS[state.idx];
+  el.nowMood.textContent = MOODS[t.mood].label;
+  if(t.pavane && t.page){ el.nowPage.hidden = false; el.nowPage.textContent = "📖 " + t.page; }
+  else if(t.film){ el.nowPage.hidden = false; el.nowPage.textContent = "🎬 영화 〈파반느〉"; }
+  else if(t.pavane){ el.nowPage.hidden = false; el.nowPage.textContent = "📖 파반느"; }
+  else { el.nowPage.hidden = true; }
+  el.nowTitle.textContent = t.title;
+  el.nowWork.textContent = t.work;
+  el.nowComp.textContent = t.composer;
+  if(t.scene){ el.nowScene.hidden = false; el.nowScene.textContent = t.scene; } else { el.nowScene.hidden = true; }
+  el.tDur.textContent = fmt(t.dur);
+  el.tCur.textContent = "0:00";
+  el.seek.value = 0; setRangeFill(el.seek, 0);
+  el.miniTitle.textContent = t.title;
+  el.miniComp.textContent = t.composer + (t.page ? " · " + t.page : (t.film ? " · 영화 추가" : ""));
+  document.title = audio.paused ? "🎻 클래식 라디오" : "▶ " + t.title + " — 클래식 라디오";
+  updateMediaMeta(t);
+  syncCurrentRows();
+  syncPavanePlaying();
+}
+
+/* ── 재생 제어 ── */
+function loadTrack(i, opts){
+  opts = opts || {};
+  if(i < 0 || i >= TRACKS.length) return;
+  state.idx = i;
+  const t = TRACKS[i];
+  audio.src = t.src;
+  audio.load();
+  if(!opts.keepErr) state.errStreak = 0;
+  updateNow();
+  if(opts.autoplay){
+    const p = audio.play();
+    if(p && p.catch) p.catch(()=>{ /* 자동재생 차단 시 조용히 대기 */ });
+  }
+}
+function playIndex(i, opts){
+  opts = opts || {};
+  if(i === state.idx && audio.src){
+    if(audio.paused){ audio.play().catch(()=>{}); } else if(opts.toggle){ audio.pause(); }
+    return;
+  }
+  if(state.history[state.history.length-1] !== state.idx) state.history.push(state.idx);
+  if(state.history.length > 60) state.history.shift();
+  loadTrack(i, { autoplay: opts.autoplay !== false });
+}
+function nextIndex(){
+  const p = pool();
+  if(!p.length) return state.idx;
+  if(state.shuffle && p.length > 1){
+    let cand = p[Math.floor(Math.random()*p.length)];
+    let guard = 0;
+    while(cand === state.idx && guard++ < 20) cand = p[Math.floor(Math.random()*p.length)];
+    return cand;
+  }
+  const at = p.indexOf(state.idx);
+  if(at < 0) return p[0];
+  return p[(at+1) % p.length];
+}
+function next(auto){
+  state.history.push(state.idx);
+  if(state.history.length > 60) state.history.shift();
+  const ni = nextIndex();
+  loadTrack(ni, { autoplay: true, keepErr: !!auto });
+}
+function prev(){
+  if(audio.currentTime > 3 || state.repeat){ audio.currentTime = 0; return; }
+  const p = pool();
+  if(state.shuffle && state.history.length){
+    const h = state.history.pop();
+    loadTrack(h, { autoplay: !audio.paused });
+    return;
+  }
+  const at = p.indexOf(state.idx);
+  const pi = at <= 0 ? p[p.length-1] : p[at-1];
+  loadTrack(pi, { autoplay: !audio.paused });
+}
+function togglePlay(){
+  if(!audio.src){ loadTrack(state.idx, { autoplay:true }); return; }
+  if(audio.paused) audio.play().catch(()=>{});
+  else audio.pause();
+}
+
+/* ── 버튼 상태 ── */
+function syncPlayUI(){
+  const playing = !audio.paused;
+  el.btnPlay.innerHTML = '<svg><use href="'+(playing?"#i-pause":"#i-play")+'"/></svg>';
+  el.btnPlay.setAttribute("aria-label", playing ? "일시정지" : "재생");
+  el.btnPlay.title = playing ? "일시정지" : "재생";
+  el.disc.classList.toggle("playing", playing);
+  el.miniPlayUse.setAttribute("href", playing ? "#i-pause" : "#i-play");
+  el.viewPavane.querySelectorAll("[data-play]").forEach(b=>{
+    const on = Number(b.dataset.play) === state.idx && playing;
+    b.classList.toggle("playing", on);
+    b.innerHTML = on ? '<svg><use href="#i-pause"/></svg> 일시정지' : '<svg><use href="#i-play"/></svg> 바로 재생';
+  });
+  const t = TRACKS[state.idx];
+  document.title = playing ? ("▶ " + t.title + " — 클래식 라디오") : "🎻 클래식 라디오";
+  if("mediaSession" in navigator){ try{ navigator.mediaSession.playbackState = playing ? "playing" : "paused"; }catch(e){} }
+  syncCurrentRows();
+}
+function syncToggles(){
+  el.btnShuffle.setAttribute("aria-pressed", state.shuffle ? "true" : "false");
+  el.btnRepeat.setAttribute("aria-pressed", state.repeat ? "true" : "false");
+  store.set("shuffle", state.shuffle); store.set("repeat", state.repeat);
+}
+
+/* ── 진행 바 ── */
+function updateProgress(){
+  const d = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : (TRACKS[state.idx].dur || 0);
+  if(!state.seeking && d > 0){
+    const p = Math.min(1000, Math.max(0, audio.currentTime / d * 1000));
+    el.seek.value = p;
+    setRangeFill(el.seek, p/10);
+  }
+  el.tCur.textContent = fmt(audio.currentTime || 0);
+  if(d > 0) el.tDur.textContent = fmt(d);
+  if("mediaSession" in navigator && navigator.mediaSession.setPositionState && d > 0){
+    try{ navigator.mediaSession.setPositionState({ duration:d, position:Math.min(audio.currentTime||0, d), playbackRate:audio.playbackRate||1 }); }catch(e){}
+  }
+}
+
+/* ── Media Session API ── */
+function updateMediaMeta(t){
+  if(!("mediaSession" in navigator) || typeof MediaMetadata === "undefined") return;
+  try{
+    const art = t.pavane ? [{ src:"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg/512px-Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg", sizes:"512x590", type:"image/jpeg" }] : [];
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: t.title,
+      artist: t.composer + (t.page ? " · " + t.page : ""),
+      album: t.pavane ? "클래식 라디오 · 《죽은 왕녀를 위한 파반느》 책 속 음악" : "클래식 라디오 · " + MOODS[t.mood].label,
+      artwork: art
+    });
+  }catch(e){}
+}
+function setupMediaSession(){
+  if(!("mediaSession" in navigator)) return;
+  const ms = navigator.mediaSession;
+  const safe = (name, fn)=>{ try{ ms.setActionHandler(name, fn); }catch(e){} };
+  safe("play", ()=>audio.play().catch(()=>{}));
+  safe("pause", ()=>audio.pause());
+  safe("previoustrack", ()=>prev());
+  safe("nexttrack", ()=>next(false));
+  safe("seekto", (d)=>{ if(d && d.seekTime != null && isFinite(audio.duration)) audio.currentTime = d.seekTime; });
+  safe("seekbackward", (d)=>{ audio.currentTime = Math.max(0, audio.currentTime - ((d && d.seekOffset) || 10)); });
+  safe("seekforward", (d)=>{ audio.currentTime = Math.min(audio.duration || 1e9, audio.currentTime + ((d && d.seekOffset) || 10)); });
+}
+
+/* ── 수면 타이머 ── */
+function stopFade(){
+  if(state.fadeTimer){ clearInterval(state.fadeTimer); state.fadeTimer = null; }
+}
+function setSleep(min){
+  stopFade();
+  clearInterval(state.sleepTick); state.sleepTick = null;
+  el.sleepBtns.querySelectorAll("button").forEach(b=>b.classList.toggle("on", Number(b.dataset.min) === min));
+  state.sleepMin = min;
+  if(!min){
+    state.sleepEnd = 0;
+    el.sleepLeft.hidden = true;
+    return;
+  }
+  state.sleepEnd = Date.now() + min*60000;
+  el.sleepLeft.hidden = false;
+  const paint = ()=>{
+    const left = Math.max(0, state.sleepEnd - Date.now());
+    el.sleepLeft.textContent = "남은 시간 " + fmt(Math.ceil(left/1000));
+    if(left <= 0){
+      clearInterval(state.sleepTick); state.sleepTick = null;
+      fadeOutAndPause();
+    }
+  };
+  paint();
+  state.sleepTick = setInterval(paint, 1000);
+}
+function fadeOutAndPause(){
+  const startVol = audio.volume;
+  const start = Date.now(), dur = 8000;
+  stopFade();
+  state.fadeTimer = setInterval(()=>{
+    const k = Math.min(1, (Date.now()-start)/dur);
+    audio.volume = Math.max(0, startVol * (1-k));
+    el.vol.value = Math.round(audio.volume*100);
+    el.volPct.textContent = el.vol.value;
+    setRangeFill(el.vol, el.vol.value);
+    if(k >= 1){
+      stopFade();
+      audio.pause();
+      const v = Number(store.get("vol", 80));
+      audio.volume = v/100; el.vol.value = v; el.volPct.textContent = v; setRangeFill(el.vol, v);
+      setSleep(0);
+      toast("⏰ 수면 타이머가 끝나 재생을 멈췄어요");
+    }
+  }, 200);
+}
+
+/* ── 파반느 코너 그리기 ── */
+function renderPavane(){
+  el.pvClassics.innerHTML = DATA.pavaneClassics.map(p=>{
+    const t = TRACKS[p.n];
+    const tag = p.tag === "영화 추가" ? '<span class="pv-tag film">🎬 영화 추가</span>' : '<span class="pv-tag">📖 소설 수록</span>';
+    const page = p.page ? '<span class="pv-page">'+esc(p.page)+'</span>' : '';
+    return '<article class="pv-card" data-card="'+p.n+'">' +
+      '<div class="pv-top">'+page+tag+'</div>' +
+      '<h4>'+esc(p.title)+'</h4>' +
+      '<p class="pv-comp">'+esc(p.composer)+'</p>' +
+      (p.sub ? '<p class="pv-sub">'+esc(p.sub)+'</p>' : '') +
+      '<p class="pv-scene">'+esc(p.scene)+'</p>' +
+      '<button class="pv-btn" type="button" data-play="'+p.n+'"><svg><use href="#i-play"/></svg> 바로 재생</button>' +
+    '</article>';
+  }).join("");
+
+  el.pvSongs.innerHTML = DATA.pavaneSongs.map(s=>{
+    return '<article class="pv-card">' +
+      '<div class="pv-top"><span class="pv-page">'+esc(s.page)+'</span></div>' +
+      '<h4>'+esc(s.title)+'</h4>' +
+      '<p class="pv-comp">'+esc(s.artist)+'</p>' +
+      '<p class="pv-scene">'+esc(s.scene)+'</p>' +
+      '<a class="pv-btn yt" href="'+esc(s.url)+'" target="_blank" rel="noopener">▶ 유튜브에서 듣기</a>' +
+    '</article>';
+  }).join("");
+
+  el.pvPaintings.innerHTML = DATA.paintings.map(a=>{
+    const links = a.links.map(l=>'<a href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+'</a>').join("");
+    return '<article class="art-card">' +
+      '<a class="art-img" href="'+esc(a.links[a.links.length-1][1])+'" target="_blank" rel="noopener" aria-label="'+esc(a.title)+' 크게 보기">' +
+        '<img src="'+esc(a.img)+'" alt="'+esc(a.artist)+' 〈'+esc(a.title)+'〉" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add(\'noimg\')">' +
+      '</a>' +
+      '<div class="art-tx">' +
+        '<h4>'+esc(a.artist)+' 〈'+esc(a.title)+'〉</h4>' +
+        '<p class="art-info">'+esc(a.info)+'</p>' +
+        '<p class="art-scene">'+esc(a.scene)+'</p>' +
+        '<div class="art-links">'+links+'</div>' +
+      '</div>' +
+    '</article>';
+  }).join("");
+
+  el.pvPainters.innerHTML = DATA.painters.map(p=>{
+    return '<li class="painter">' +
+      '<div class="painter-tx"><b>'+esc(p.name)+'</b><small>'+esc(p.works)+'</small></div>' +
+      '<div class="painter-links">' +
+        '<a href="'+esc(p.wiki)+'" target="_blank" rel="noopener">위키백과</a>' +
+        '<a href="'+esc(p.search)+'" target="_blank" rel="noopener">작품 검색</a>' +
+      '</div>' +
+    '</li>';
+  }).join("");
+}
+function syncPavanePlaying(){
+  if(!el.viewPavane) return;
+  el.viewPavane.querySelectorAll(".pv-card[data-card]").forEach(c=>{
+    c.classList.toggle("playing", Number(c.dataset.card) === state.idx && !audio.paused);
+  });
+}
+
+/* ── 탭 전환 ── */
+function setView(v){
+  state.view = v;
+  const radio = v === "radio";
+  el.viewRadio.hidden = !radio;
+  el.viewPavane.hidden = radio;
+  el.tabRadio.setAttribute("aria-selected", radio ? "true" : "false");
+  el.tabPavane.setAttribute("aria-selected", radio ? "false" : "true");
+  el.mini.hidden = radio;
+  window.scrollTo(0, 0);
+}
+
+/* ── 이벤트 연결 ── */
+function bind(){
+  el.btnPlay.addEventListener("click", togglePlay);
+  el.btnPrev.addEventListener("click", prev);
+  el.btnNext.addEventListener("click", ()=>next(false));
+  el.btnShuffle.addEventListener("click", ()=>{ state.shuffle = !state.shuffle; syncToggles(); toast(state.shuffle ? "🔀 셔플 켜짐" : "➡️ 순서대로 재생"); });
+  el.btnRepeat.addEventListener("click", ()=>{ state.repeat = !state.repeat; syncToggles(); toast(state.repeat ? "🔁 한 곡 반복 켜짐" : "한 곡 반복 꺼짐"); });
+
+  el.vol.addEventListener("input", ()=>{
+    const v = Number(el.vol.value);
+    audio.volume = v/100;
+    el.volPct.textContent = String(v);
+    setRangeFill(el.vol, v);
+    store.set("vol", v);
+  });
+  el.seek.addEventListener("pointerdown", ()=>{ state.seeking = true; });
+  el.seek.addEventListener("input", ()=>{
+    setRangeFill(el.seek, Number(el.seek.value)/10);
+    const d = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : TRACKS[state.idx].dur;
+    if(d > 0) el.tCur.textContent = fmt(d * Number(el.seek.value)/1000);
+  });
+  el.seek.addEventListener("change", ()=>{
+    const d = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : TRACKS[state.idx].dur;
+    if(d > 0 && audio.readyState > 0) audio.currentTime = d * Number(el.seek.value)/1000;
+    state.seeking = false;
+  });
+
+  el.filters.addEventListener("click", (e)=>{
+    const b = e.target.closest(".fchip"); if(!b) return;
+    state.filter = b.dataset.filter;
+    el.filters.querySelectorAll(".fchip").forEach(x=>x.classList.toggle("on", x === b));
+    renderList();
+  });
+  el.trackList.addEventListener("click", (e)=>{
+    const b = e.target.closest("[data-play]"); if(!b) return;
+    const i = Number(b.dataset.play);
+    if(i === state.idx && !audio.paused) audio.pause();
+    else playIndex(i, { autoplay:true });
+  });
+  el.viewPavane.addEventListener("click", (e)=>{
+    const b = e.target.closest("button[data-play]"); if(!b) return;
+    const i = Number(b.dataset.play);
+    if(i === state.idx && !audio.paused) audio.pause();
+    else playIndex(i, { autoplay:true });
+  });
+  el.sleepBtns.addEventListener("click", (e)=>{
+    const b = e.target.closest("button[data-min]"); if(!b) return;
+    const m = Number(b.dataset.min);
+    if(m === 0){ setSleep(0); toast("수면 타이머 꺼짐"); }
+    else { setSleep(m); toast("⏰ " + m + "분 뒤 서서히 멈춰요"); }
+  });
+  el.tabRadio.addEventListener("click", ()=>setView("radio"));
+  el.tabPavane.addEventListener("click", ()=>setView("pavane"));
+  el.miniPlay.addEventListener("click", togglePlay);
+  el.miniOpen.addEventListener("click", ()=>setView("radio"));
+
+  audio.addEventListener("play", syncPlayUI);
+  audio.addEventListener("pause", syncPlayUI);
+  audio.addEventListener("loadedmetadata", ()=>{
+    updateProgress();
+    if(isFinite(audio.duration) && audio.duration > 0) el.tDur.textContent = fmt(audio.duration);
+  });
+  audio.addEventListener("timeupdate", updateProgress);
+  audio.addEventListener("ended", ()=>{
+    if(state.repeat){ audio.currentTime = 0; audio.play().catch(()=>{}); }
+    else next(true);
+  });
+  audio.addEventListener("error", ()=>{
+    if(!audio.src) return;
+    state.errStreak++;
+    if(state.errStreak >= TRACKS.length){
+      state.errStreak = 0;
+      toast("음원을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.", 3600);
+      return;
+    }
+    toast("이 곡을 불러오지 못해 다음 곡으로 넘어가요");
+    setTimeout(()=>{ next(true); }, 350);
+  });
+  audio.addEventListener("stalled", ()=>{ /* 스트리밍 버퍼링: 브라우저가 자동 재시도 */ });
+  document.addEventListener("keydown", (e)=>{
+    if(e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if(e.code === "Space"){ e.preventDefault(); togglePlay(); }
+    else if(e.code === "ArrowRight" && e.shiftKey) next(false);
+    else if(e.code === "ArrowLeft" && e.shiftKey) prev();
+  });
+}
+
+/* ── 시작 ── */
+function init(){
+  const v = Math.max(0, Math.min(100, Number(store.get("vol", 80))));
+  el.vol.value = v; audio.volume = v/100; el.volPct.textContent = String(v); setRangeFill(el.vol, v);
+  el.seek.value = 0; setRangeFill(el.seek, 0);
+  el.sleepLeft.hidden = true;
+
+  renderCredits();
+  renderList();
+  renderPavane();
+  syncToggles();
+  setupMediaSession();
+  bind();
+
+  state.idx = 0;
+  const t = TRACKS[0];
+  audio.src = t.src;
+  audio.preload = "metadata";
+  updateNow();
+  syncPlayUI();
+
+  /* 테스트용 공개 핸들 (동작에는 영향 없음) */
+  window.ClassicRadio = { tracks: TRACKS, state, audio, playIndex, loadTrack, togglePlay, next, prev, setSleep, setView, pool, DATA };
+}
+init();
+})();
+</script>
+</body>
+</html>

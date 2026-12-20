@@ -270,6 +270,50 @@
     }
     .cnum{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   }
+
+  /* ===== ⏱ 10분 자동 종료 (기본 600초) ===== */
+  #tlBadge{
+    position:fixed; left:50%; transform:translateX(-50%);
+    top: calc(env(safe-area-inset-top, 0px) + clamp(52px, 6.4vmin, 74px));
+    z-index:40; pointer-events:none;
+    font-size: clamp(11px, 1.75vmin, 18px); font-weight:900; letter-spacing:.02em;
+    color:#fff; background: rgba(14,24,48,.62); border:1.5px solid rgba(255,255,255,.42);
+    border-radius:999px; padding:.16em .82em .24em; line-height:1.25;
+    font-variant-numeric: tabular-nums; text-shadow:0 1px 2px rgba(0,0,0,.5);
+    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+    white-space:nowrap; font-family: ui-rounded, "Apple SD Gothic Neo", "Noto Sans CJK KR", "Malgun Gothic", system-ui, -apple-system, sans-serif;
+  }
+  #tlBadge.warn{ color:#ffe066; border-color:#ffd23e; background: rgba(120,40,10,.78); animation: tl-pulse 1s ease-in-out infinite; }
+  @keyframes tl-pulse{ 0%,100%{ transform: translateX(-50%) scale(1); } 50%{ transform: translateX(-50%) scale(1.08); } }
+  #tlOverlay{
+    position:fixed; inset:0; z-index:60; display:flex; align-items:center; justify-content:center;
+    padding: calc(env(safe-area-inset-top, 0px) + 16px) calc(env(safe-area-inset-right, 0px) + 16px) calc(env(safe-area-inset-bottom, 0px) + 16px) calc(env(safe-area-inset-left, 0px) + 16px);
+    background: radial-gradient(ellipse at 50% 28%, rgba(46,58,122,.985) 0%, rgba(16,22,56,.992) 58%, rgba(6,10,28,.998) 100%);
+    color:#fff; text-align:center; overflow-y:auto; -webkit-overflow-scrolling:touch; touch-action: pan-y;
+    font-family: ui-rounded, "Apple SD Gothic Neo", "Noto Sans CJK KR", "Malgun Gothic", system-ui, -apple-system, sans-serif;
+  }
+  #tlOverlay *{ box-sizing:border-box; }
+  #tlOverlay.hidden{ display:none !important; }
+  .tl-card{ max-width: min(92vw, 560px); margin:auto; display:flex; flex-direction:column; align-items:center; gap: clamp(6px, 1.2vmin, 12px); }
+  .tl-emoji{ font-size: clamp(52px, 11vmin, 110px); line-height:1; filter: drop-shadow(0 6px 18px rgba(255,220,120,.35)); animation: tl-float 2.6s ease-in-out infinite; }
+  @keyframes tl-float{ 0%,100%{ transform: translateY(0) rotate(-4deg); } 50%{ transform: translateY(-8px) rotate(4deg); } }
+  .tl-title{ margin:0; font-size: clamp(28px, 6.4vmin, 64px); font-weight:900; letter-spacing:-.02em; line-height:1.1; color:#ffe066; text-shadow:0 3px 0 rgba(100,60,0,.6); }
+  .tl-sub{ margin:0; font-size: clamp(16px, 3.2vmin, 32px); font-weight:900; color:#d7e6ff; word-break:keep-all; }
+  .tl-summary{ display:flex; flex-direction:column; gap: clamp(4px, .9vmin, 8px); margin-top: clamp(6px, 1.4vmin, 14px); width:100%; }
+  .tl-summary.hidden{ display:none !important; }
+  .tl-row{ display:flex; align-items:center; justify-content:space-between; gap:14px; padding: clamp(6px, 1.2vmin, 12px) clamp(12px, 2vmin, 22px);
+    background: rgba(255,255,255,.08); border:1.5px solid rgba(255,255,255,.18); border-radius:16px; }
+  .tl-lbl{ font-size: clamp(13px, 2.2vmin, 22px); font-weight:900; color:#9fc4ff; }
+  .tl-val{ font-size: clamp(16px, 2.7vmin, 28px); font-weight:900; color:#fff; font-variant-numeric: tabular-nums; }
+  .tl-rest{ margin: clamp(6px, 1.4vmin, 14px) 0 0; font-size: clamp(13px, 2.3vmin, 22px); font-weight:800; color:#cfe0ff; word-break:keep-all; }
+  .tl-again{
+    margin-top: clamp(14px, 3vmin, 30px); font-size: clamp(10px, 1.5vmin, 14px); font-weight:700;
+    color: rgba(255,255,255,.38); text-decoration: underline; text-underline-offset: 2px;
+    background: none; border: 0; padding: .4em .8em; cursor: pointer; pointer-events: auto; font-family: inherit;
+  }
+  .tl-again:active{ color: rgba(255,255,255,.7); }
+  @media print{ #tlBadge, #tlOverlay{ display:none !important; } }
+
 </style>
 </head>
 <body>
@@ -325,6 +369,156 @@
     </div>
   </main>
 </div>
+
+
+<!-- ===== ⏱ 10분 자동 종료 (기본 600초) ===== -->
+<div id="tlBadge" role="timer" aria-label="남은 놀이 시간">⏱ 10:00</div>
+<div id="tlOverlay" class="hidden" role="dialog" aria-modal="true" aria-label="놀이 시간 끝">
+  <div class="tl-card">
+    <div class="tl-emoji" aria-hidden="true">⏰</div>
+    <h2 class="tl-title">10분 놀이 끝!</h2>
+    <p class="tl-sub">눈 쉬는 시간이에요 🌙</p>
+    <div class="tl-summary hidden" id="tlSummary"></div>
+    <p class="tl-rest">잠깐 눈을 감고 쉬었다가 다시 놀아요!</p>
+    <button type="button" id="tlAgain" class="tl-again">부모님용 · 새로고침 (10분 더)</button>
+  </div>
+</div>
+
+<script>
+/* ===== ⏱ 공통 10분 자동 종료 타이머 (기본 600초) ===== */
+(function(){
+  'use strict';
+  var DEFAULT_LIMIT = 600;      // 기본값은 항상 600초(10분)
+  var LIMIT = DEFAULT_LIMIT;
+  // 테스트 전용: ?limit=3 처럼 짧은 제한을 줄 수 있다. (1~3600초만 허용, 없으면 무조건 600초)
+  try {
+    var m = /[?&]limit=([0-9]+(?:\.[0-9]+)?)/.exec(location.search || '');
+    if (m){
+      var v = parseFloat(m[1]);
+      if (isFinite(v) && v >= 1 && v <= 3600) LIMIT = v;
+    }
+  } catch (e){}
+
+  var badgeEl = document.getElementById('tlBadge');
+  var overlayEl = document.getElementById('tlOverlay');
+  var summaryEl = document.getElementById('tlSummary');
+  var againEl = document.getElementById('tlAgain');
+  var state = 'armed';          // armed(아직 시작 전) → running → ended
+  var endAt = 0;
+  var tickId = 0;
+  var lastText = '';
+
+  function fmt(remMs){
+    var s = Math.ceil(Math.max(0, remMs) / 1000);
+    var maxS = Math.ceil(LIMIT);
+    if (s > maxS) s = maxS;
+    var mm = Math.floor(s / 60), ss = s % 60;
+    return '⏱ ' + mm + ':' + (ss < 10 ? '0' : '') + ss;
+  }
+  function paint(remMs){
+    if (!badgeEl) return;
+    var txt = fmt(remMs);
+    if (txt !== lastText){ badgeEl.textContent = txt; lastText = txt; }
+    badgeEl.classList.toggle('warn', state === 'running' && remMs <= 60000 && remMs > 0);
+  }
+  function remainingMs(){
+    if (state === 'running') return Math.max(0, endAt - Date.now());
+    if (state === 'armed') return LIMIT * 1000;
+    return 0;
+  }
+  function tick(){
+    if (state !== 'running') return;
+    var rem = endAt - Date.now();
+    if (rem <= 0){ expire(); return; }
+    paint(rem);
+  }
+
+  function buildSummary(){
+    var rows = [];
+    try {
+      if (window.__tlGame && typeof window.__tlGame.summary === 'function') rows = window.__tlGame.summary() || [];
+    } catch (e){ rows = []; }
+    if (!summaryEl) return;
+    var html = '';
+    for (var i = 0; i < rows.length; i++){
+      var r = rows[i];
+      if (!r) continue;
+      html += '<div class="tl-row"><span class="tl-lbl">' + String(r.label) + '</span><span class="tl-val">' + String(r.value) + '</span></div>';
+    }
+    summaryEl.innerHTML = html;
+    summaryEl.classList.toggle('hidden', !html);
+  }
+
+  function expire(){
+    if (state === 'ended') return;
+    state = 'ended';
+    window.__tenMinEnded = true;
+    try { clearInterval(tickId); tickId = 0; } catch (e){}
+    paint(0);
+    try {
+      if (window.__tlGame && typeof window.__tlGame.stop === 'function') window.__tlGame.stop();
+    } catch (e){}
+    buildSummary();
+    if (overlayEl) overlayEl.classList.remove('hidden');
+    try { document.documentElement.classList.add('tl-ended'); } catch (e){}
+  }
+
+  function begin(){
+    if (state !== 'armed') return;   // 이미 시작(또는 종료) → '다시하기'로 연장되지 않는다
+    state = 'running';
+    endAt = Date.now() + LIMIT * 1000;
+    tickId = setInterval(tick, 200);
+    paint(endAt - Date.now());
+  }
+
+  // 만료 뒤에는 게임 쪽 입력·오디오 핸들러(keydown, pointerdown, wakeAudio 등)가 다시 살아나지 않게 막는다.
+  function blockWhenEnded(e){
+    if (state !== 'ended') return;
+    var t = e.target;
+    var inOverlay = !!(t && t.closest && t.closest('#tlOverlay'));
+    if (e.type === 'click'){
+      if (inOverlay) return;     // 오버레이 안쪽 '새로고침' 버튼만 허용
+    } else if (inOverlay){
+      // 오버레이 위 포인터/키 이벤트를 게임 리스너로 전달하지 않는다 (preventDefault는 하지 않아 click/스크롤 유지)
+      e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      return;
+    }
+    e.stopPropagation();
+    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    if (e.cancelable) e.preventDefault();
+  }
+  var blockedTypes = ['keydown','keyup','keypress','pointerdown','pointermove','pointerup','pointercancel',
+    'touchstart','touchmove','touchend','mousedown','mouseup','mousemove','wheel','contextmenu'];
+  for (var i = 0; i < blockedTypes.length; i++) window.addEventListener(blockedTypes[i], blockWhenEnded, true);
+  window.addEventListener('click', blockWhenEnded, true);
+
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden && state === 'running') tick();
+  });
+
+  if (againEl){
+    againEl.addEventListener('click', function(e){
+      e.preventDefault();
+      location.reload();   // 부모용: 새로고침 = 새 10분 세션 시작
+    });
+  }
+
+  window.TL = {
+    begin: begin,
+    expire: expire,
+    isEnded: function(){ return state === 'ended'; },
+    isRunning: function(){ return state === 'running'; },
+    state: function(){ return state; },
+    remainingMs: remainingMs,
+    limit: LIMIT,
+    defaultLimit: DEFAULT_LIMIT,
+    text: function(){ return badgeEl ? badgeEl.textContent : ''; }
+  };
+
+  paint(state === 'armed' ? LIMIT * 1000 : 0);
+})();
+</script>
 
 <script>
 (function(){
@@ -782,6 +976,7 @@
   }
 
   function init(){
+    if (window.TL) window.TL.begin();   // 이 페이지는 로드 즉시 놀이 화면
     buildLevels();
     initHome();
 
@@ -845,6 +1040,20 @@
 
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+
+  /* ===== ⏱ 10분 자동 종료 훅 ===== */
+  window.__tlGame = {
+    stop: function(){
+      // 화면 전체를 덮는 오버레이(#tlOverlay)가 버튼·인쇄를 가려 더 이상 누를 수 없다.
+    },
+    summary: function(){
+      var L = LEVELS[S.level-1];
+      return [
+        { label: '미로 난이도', value: L.name + ' · ' + L.size + '×' + L.size },
+        { label: '오늘의 미로', value: '4문제' }
+      ];
+    }
+  };
 })();
 </script>
 </body>

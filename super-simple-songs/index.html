@@ -85,9 +85,11 @@ a:focus-visible,button:focus-visible{outline:2.5px solid #e2564c;outline-offset:
 .sb-t b{color:#20242e;font-size:13.5px;letter-spacing:-.02em}
 .sb-t i{font-style:normal;color:#9aa1b0;font-size:11.5px}
 .sb-btns{display:flex;align-items:center;gap:7px;flex:0 0 auto;margin-left:auto}
-.sb-cart,.sb-go{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:0 13px;border-radius:12px;font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;touch-action:manipulation;transition:transform .08s,filter .12s,background .12s}
+.sb-cart,.sb-rand,.sb-go{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:0 13px;border-radius:12px;font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;touch-action:manipulation;transition:transform .08s,filter .12s,background .12s}
 .sb-cart{border:1.5px solid #e7ddcb;background:#fff;color:#454d5e}
 .sb-cart:active{background:#f5eee0;transform:scale(.98)}
+.sb-rand{border:1.5px solid #f0c98a;background:#fff6e3;color:#a06a08}
+.sb-rand:active{background:#fae9c8;transform:scale(.98)}
 .sb-go{border:0;background:#e2564c;color:#fff;box-shadow:0 6px 14px -8px #e2564c}
 .sb-go:active{filter:brightness(.93);transform:scale(.98)}
 .sb-go:disabled{background:#e9dfd2;color:#a8aebc;box-shadow:none;cursor:default}
@@ -101,8 +103,9 @@ a:focus-visible,button:focus-visible{outline:2.5px solid #e2564c;outline-offset:
   .sb-t{flex:1 1 100%;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   .sb-btns{flex:1 1 100%;margin-left:0}
   .sb-cart,.sb-go{flex:1 1 0}
+  .sb-rand{flex:1.25 1 0;padding:0 9px}
 }
-@media(max-width:359px){ .sb-btns{gap:5px} .sb-cart,.sb-go{padding:0 6px;font-size:12px} .sb-mini{padding:0 9px} }
+@media(max-width:359px){ .sb-btns{gap:5px} .sb-cart,.sb-rand,.sb-go{padding:0 6px;font-size:12px} .sb-mini{padding:0 9px} }
 
 /* ===== 곡 카드 담기 버튼 ===== */
 .song .hd{align-items:center}
@@ -194,6 +197,8 @@ body.modal-open{overflow:hidden}
 .sh-go{width:100%;min-height:50px;border:0;border-radius:14px;background:#e2564c;color:#fff;font-family:inherit;font-size:15px;font-weight:800;letter-spacing:-.02em;cursor:pointer;box-shadow:0 8px 18px -10px #e2564c;touch-action:manipulation}
 .sh-go:active{filter:brightness(.93)}
 .sh-go:disabled{background:#e9dfd2;color:#a8aebc;box-shadow:none;cursor:default}
+.sh-rand{background:#fff6e3;color:#a06a08;border:1.5px solid #f0c98a;box-shadow:none;margin-bottom:8px}
+.sh-rand:active{background:#fae9c8;filter:none}
 
 /* ===== 플레이어 모달 ===== */
 .sheet.pm{max-width:600px}
@@ -252,6 +257,7 @@ body.modal-open{overflow:hidden}
   <div class="sb-in">
     <div class="sb-t" id="sbTxt">노래 카드의 <b>🛒 담기</b>를 눌러 장바구니에 담아 보세요</div>
     <div class="sb-btns">
+      <button class="sb-rand" id="sbRand" type="button" aria-label="랜덤 30분 재생">🔀 랜덤 30분</button>
       <button class="sb-cart" id="sbCart" type="button">🛒 장바구니</button>
       <button class="sb-go" id="sbGo" type="button" disabled>▶ 재생 시작</button>
     </div>
@@ -903,8 +909,8 @@ body.modal-open{overflow:hidden}
 
 <div class="foot">
   이 파일은 <b>글자만으로 만든 목록</b>입니다. 그림·QR 코드 없이 텍스트로만 담아 가볍고, 인터넷 없이 열려도 그대로 보입니다. 영상·가사 링크를 누를 때만 인터넷을 씁니다.<br>
-  <b>장바구니</b>에 곡을 여러 개 담고 곡별 반복 횟수(1~20회)를 정한 뒤, <b>🔀 섞어서 재생</b>과 <b>🔁 전체 반복</b>(1·2·3·5번 또는 계속), <b>⏱️ 타이머</b>를 골라 <b>▶ 재생 시작</b>을 누르면 차례대로 이어서 재생합니다. 담은 곡과 설정은 이 기기에 저장되어 다음에 열어도 그대로 남아 있어요.<br>
-  웹 주소(http/https)로 열면 페이지 안 플레이어에서 대기열 전체를 유튜브 연속재생목록으로 한 번에 불러와 이어서 재생하고(최대 200곡), 타이머가 끝나면 재생을 자동으로 멈춥니다. 파일을 아이패드·휴대폰에 내려받아 바로 열면(로컬 파일) 유튜브 연속재생목록(최대 50곡) 탭으로 열리고, 이 화면의 타이머가 시간이 다 되면 알림음과 배너로 종료 시각을 알려 줍니다.<br>
+  <b>장바구니</b>에 곡을 여러 개 담고 곡별 반복 횟수(1~20회)를 정한 뒤, <b>🔀 섞어서 재생</b>과 <b>🔁 전체 반복</b>(1·2·3·5번 또는 계속), <b>⏱️ 타이머</b>를 골라 <b>▶ 재생 시작</b>을 누르면 차례대로 이어서 재생합니다. 담은 곡과 설정은 이 기기에 저장되어 다음에 열어도 그대로 남아 있어요. <b>🔀 랜덤 30분</b> 버튼을 누르면 담긴 곡(담긴 곡이 없으면 전체 90곡)을 섞어 계속 반복하며 30분 타이머로 바로 재생해요.<br>
+  웹 주소(http/https)로 열면 페이지 안 플레이어에서 대기열의 곡을 한 곡씩 이어서 재생하고(최대 200곡을 준비해 두고, 끝나면 다음 묶음을 이어서 계속), 타이머가 끝나면 재생을 자동으로 멈춥니다. 파일을 아이패드·휴대폰에 내려받아 바로 열면(로컬 파일) 유튜브 연속재생목록(최대 50곡) 탭으로 열리고, 이 화면의 타이머가 시간이 다 되면 알림음과 배너로 종료 시각을 알려 줍니다.<br>
   곡 정보 90곡은 Super Simple Songs 학습 자료를 정리한 목록이며, 영상과 가사·활동지의 저작권은 supersimple.com과 해당 제작자에게 있습니다.
 </div>
 
@@ -933,11 +939,11 @@ body.modal-open{overflow:hidden}
         </div>
         <div class="opt-sub">🔁 전체 반복</div>
         <div class="chips" id="loopChips" role="group" aria-label="전체 반복 횟수">
-          <button class="chip" type="button" data-loops="1" aria-pressed="true">1번만</button>
+          <button class="chip" type="button" data-loops="1" aria-pressed="false">1번만</button>
           <button class="chip" type="button" data-loops="2" aria-pressed="false">2번</button>
           <button class="chip" type="button" data-loops="3" aria-pressed="false">3번</button>
           <button class="chip" type="button" data-loops="5" aria-pressed="false">5번</button>
-          <button class="chip" type="button" data-loops="0" aria-pressed="false">계속</button>
+          <button class="chip on" type="button" data-loops="0" aria-pressed="true">계속</button>
         </div>
         <div class="sum" id="cartSummary"></div>
       </div>
@@ -971,6 +977,7 @@ body.modal-open{overflow:hidden}
       </div>
     </div>
     <div class="sh-ft">
+      <button class="sh-go sh-rand" id="cartRand" type="button">🔀 랜덤 30분 바로재생</button>
       <button class="sh-go" id="cartPlay" type="button">▶ 재생 시작</button>
     </div>
   </div>
@@ -1101,7 +1108,7 @@ section[data-topic]{margin-top:26px}
 <script>
 (function(){
   'use strict';
-  var CART_KEY='sssCart1', OLD_KEY='sssPick1';
+  var CART_KEY='sssCart2', OLD_CART_KEY='sssCart1', OLD_KEY='sssPick1';
   var MAX_TIMES=20, URL_CAP=50, HTTP_CAP=200, TIMER_MAX=300;
   var TIMER_PRESETS=[0,5,10,15,20,30,45,60];
   var LOOP_VALUES=[1,2,3,5,0];
@@ -1131,7 +1138,7 @@ section[data-topic]{margin-top:26px}
   });
 
   /* ---------- 저장 상태 ---------- */
-  function defaults(){ return {items:[],shuffle:false,loops:1,timerMin:0}; }
+  function defaults(){ return {items:[],shuffle:false,loops:0,timerMin:0}; }
   function sanitize(raw){
     var s=defaults(); if(!raw||typeof raw!=='object') return s;
     if(Array.isArray(raw.items)){
@@ -1143,7 +1150,7 @@ section[data-topic]{margin-top:26px}
       });
     }
     s.shuffle=!!raw.shuffle;
-    s.loops=LOOP_VALUES.indexOf(Number(raw.loops))>-1?Number(raw.loops):1;
+    s.loops=LOOP_VALUES.indexOf(Number(raw.loops))>-1?Number(raw.loops):0;
     s.timerMin=clamp(raw.timerMin,0,TIMER_MAX);
     return s;
   }
@@ -1152,19 +1159,33 @@ section[data-topic]{margin-top:26px}
     try{ var t=localStorage.getItem(CART_KEY); if(t!=null){ has=true; raw=JSON.parse(t); } }catch(e){}
     var s=sanitize(raw);
     if(!has){
-      /* 이전 버전(sssPick1)에 고른 곡이 있으면 장바구니(1회)로 이관 */
+      var hadOld=false;
+      /* 이전 키(sssCart1)의 장바구니·설정을 새 키(sssCart2)로 한 번 이관한다.
+         이전 버전의 기본값이던 loops:1('1번만')은 새 기본값 0('계속')으로 바꾼다.
+         이관 뒤 사용자가 직접 1번만을 고르면 새 키에 그대로 저장돼 유지된다. */
       try{
-        var o=JSON.parse(localStorage.getItem(OLD_KEY)||'null');
-        if(o&&o.vid&&songs[o.vid]){ s.items.push({vid:o.vid,times:1}); try{ localStorage.removeItem(OLD_KEY); }catch(e){} }
+        var oc=JSON.parse(localStorage.getItem(OLD_CART_KEY)||'null');
+        if(oc&&typeof oc==='object'){
+          hadOld=true; s=sanitize(oc);
+          if(s.loops===1) s.loops=0;
+        }
       }catch(e){}
+      if(!hadOld){
+        /* 더 이전 버전(sssPick1)에 고른 곡이 있으면 장바구니(1회)로 이관 */
+        try{
+          var o=JSON.parse(localStorage.getItem(OLD_KEY)||'null');
+          if(o&&o.vid&&songs[o.vid]){ s.items.push({vid:o.vid,times:1}); try{ localStorage.removeItem(OLD_KEY); }catch(e){} }
+        }catch(e){}
+      }
       try{ localStorage.setItem(CART_KEY,JSON.stringify(s)); }catch(e){}
+      if(hadOld){ try{ localStorage.removeItem(OLD_CART_KEY); }catch(e){} }
     }
     return s;
   })();
   function save(){ try{ localStorage.setItem(CART_KEY,JSON.stringify(state)); }catch(e){} }
   function hasItem(vid){ for(var i=0;i<state.items.length;i++) if(state.items[i].vid===vid) return true; return false; }
   function getItem(vid){ for(var i=0;i<state.items.length;i++) if(state.items[i].vid===vid) return state.items[i]; return null; }
-  function perRound(){ var n=0; for(var i=0;i<state.items.length;i++) n+=state.items[i].times; return n; }
+  function perRound(items){ items=items||state.items; var n=0; for(var i=0;i<items.length;i++) n+=items[i].times; return n; }
 
   /* ---------- 재생 큐 ---------- */
   function flatPool(items){
@@ -1198,7 +1219,8 @@ section[data-topic]{margin-top:26px}
     }
     return out;
   }
-  function buildRound(){ return state.shuffle?shuffledPool(state.items):flatPool(state.items); }
+  function poolItems(){ return (play&&play.tempItems)||state.items; }
+  function buildRound(){ var items=poolItems(); return state.shuffle?shuffledPool(items):flatPool(items); }
   function buildFileQueue(){
     var ids=[], maxRounds=state.loops===0?1000:state.loops;
     for(var r=0;r<maxRounds&&ids.length<URL_CAP;r++){
@@ -1229,7 +1251,7 @@ section[data-topic]{margin-top:26px}
   }
 
   /* ---------- DOM ---------- */
-  var bar=$('sb'), sbTxt=$('sbTxt'), sbCart=$('sbCart'), sbGo=$('sbGo'), sbTm=$('sbTm'), sbClock=$('sbClock'), sbAdd5=$('sbAdd5'), sbTmOff=$('sbTmOff');
+  var bar=$('sb'), sbTxt=$('sbTxt'), sbCart=$('sbCart'), sbGo=$('sbGo'), sbTm=$('sbTm'), sbClock=$('sbClock'), sbAdd5=$('sbAdd5'), sbTmOff=$('sbTmOff'), sbRand=$('sbRand'), cartRand=$('cartRand');
   var cartModal=$('cartModal'), cartClose=$('cartClose'), cartList=$('cartList'), cartCount=$('cartCount'), cartClear=$('cartClear'),
       swShuffle=$('swShuffle'), loopChips=$('loopChips'), cartSummary=$('cartSummary'),
       tmLive=$('tmLive'), cartClock=$('cartClock'), tmAdd5=$('tmAdd5'), tmKill=$('tmKill'),
@@ -1251,7 +1273,7 @@ section[data-topic]{margin-top:26px}
   }
 
   /* ---------- 재생 상태 ---------- */
-  var play={active:false,mode:null,queue:[],idx:0,roundOffset:0,roundLen:0,paused:false,timer:null,yt:null,ytLoaded:false,errCount:0,skipTimer:null,appUrl:null};
+  var play={active:false,mode:null,queue:[],idx:0,roundOffset:0,roundLen:0,paused:false,timer:null,yt:null,ytLoaded:false,ytReady:false,errCount:0,skipTimer:null,appUrl:null,tempItems:null};
   function roundNow(){ return (play.roundOffset||0)+Math.floor(play.idx/(play.roundLen||1))+1; }
   var tickIv=null, ytScriptEl=null;
   var ytWait=[];
@@ -1314,8 +1336,8 @@ section[data-topic]{margin-top:26px}
   /* 플레이어 모달의 '유튜브 앱으로 열기' 버튼: 재생 중일 때만 보이고, 곡 수를 표시한다 */
   function updateAppBtn(){
     if(!pmApp) return;
-    var per=perRound();
-    var show=!!(play.active&&state.items.length&&per);
+    var per=perRound(poolItems());
+    var show=!!(play.active&&per);
     if(pmApp.hidden===show) pmApp.hidden=!show;
     if(!show) return;
     var want=state.loops===0?Infinity:per*state.loops;
@@ -1399,7 +1421,7 @@ section[data-topic]{margin-top:26px}
     var label=play.timer?play.timer.label:state.timerMin;
     var mode=play.mode;
     chime();
-    play.active=false; play.paused=false; play.timer=null; play.ytLoaded=false; stopTick();
+    play.active=false; play.paused=false; play.timer=null; play.ytLoaded=false; play.tempItems=null; stopTick();
     if(play.yt&&mode==='http'){ try{ play.yt.stopVideo(); }catch(e){} }
     if(playerModal.hidden||mode==='file') openPlayerModal(mode);
     if(mode==='http'){
@@ -1472,7 +1494,7 @@ section[data-topic]{margin-top:26px}
     updateToggle();
   }
   function fillFileModal(ids,noteMsg,fromApp){
-    var per=perRound();
+    var per=perRound(poolItems());
     var desc='유튜브 연속재생목록은 최대 50곡까지 담겨서 유튜브 앱에서 바로 열립니다.';
     var want=state.loops===0?Infinity:per*state.loops;
     if(want>URL_CAP) desc+=' 대기열이 '+URL_CAP+'곡을 넘어 앞의 '+URL_CAP+'곡까지만 담았어요.';
@@ -1513,40 +1535,38 @@ section[data-topic]{margin-top:26px}
       if(ytScriptEl){ ytApiFail(); }
     },8000);
   }
-  function playerIndex(){
-    try{
-      if(play.yt&&typeof play.yt.getPlaylistIndex==='function'){
-        var i=play.yt.getPlaylistIndex();
-        if(typeof i==='number'&&i>=0&&i<play.queue.length) return i;
-      }
-    }catch(e){}
-    return play.idx;
-  }
+  /* 웹 플레이어는 연속재생목록(loadPlaylist)을 한 번에 불러오지 않고 현재 곡
+     (play.queue[play.idx])을 loadVideoById로 1곡씩 재생한다. 영상이 끝나면(ENDED)
+     play.idx를 올려 다음 곡을 다시 loadVideoById로 재생하므로, 1곡만 담았거나 같은
+     곡이 연속으로 놓여도 반복이 끊기지 않는다. */
   function syncFromPlayer(){
-    var i=playerIndex();
-    if(i!==play.idx) play.idx=i;
     updatePlayerInfo(); updateBar(); updateClockUI();
   }
-  function loadPlaylistInPlayer(){
+  function loadCurrentInPlayer(){
     if(!play.yt||!play.queue.length) return;
+    if(play.idx<0||play.idx>=play.queue.length) play.idx=0;
     play.ytLoaded=true;
-    try{ play.yt.loadPlaylist(play.queue.slice(0),0); }catch(e){}
+    var vid=play.queue[play.idx];
+    try{ play.yt.loadVideoById(vid); }
+    catch(e){ try{ play.yt.loadVideoById(play.queue[0]); }catch(e2){} }
     updatePlayerInfo(); updateBar(); updateClockUI();
   }
   function onYTReady(ev){
-    if(!play.active||play.mode!=='http') return;
     try{ if(ev&&ev.target) play.yt=ev.target; }catch(e){}
+    play.ytReady=true;
+    if(!play.active||play.mode!=='http') return;
     play.errCount=0;
-    if(!play.ytLoaded) loadPlaylistInPlayer();
+    if(!play.ytLoaded) loadCurrentInPlayer();
     else { try{ ev.target.playVideo(); }catch(e){} }
   }
   function onYTState(ev){
     if(!play.active||play.mode!=='http') return;
     var data=ev?ev.data:null;
     if(data===0){
-      play.idx=playerIndex();
       if(play.queue.length&&play.idx>=play.queue.length-1){ onPlaylistEnd(); return; }
-      updatePlayerInfo(); updateBar();
+      play.idx++;
+      play.paused=false;
+      loadCurrentInPlayer();
       return;
     }
     if(data===1){ play.paused=false; play.errCount=0; clearPmNote(); syncFromPlayer(); updateToggle(); }
@@ -1567,14 +1587,14 @@ section[data-topic]{margin-top:26px}
   }
   function onPlaylistEnd(){
     if(!play.active||play.mode!=='http') return;
-    var roundLen=play.roundLen||perRound()||1;
+    var roundLen=play.roundLen||perRound(poolItems())||1;
     var playedRounds=Math.max(1,Math.ceil(play.queue.length/roundLen));
     play.roundOffset=(play.roundOffset||0)+playedRounds;
     if(state.loops>0&&play.roundOffset>=state.loops){ stopPlayback('done'); return; }
     var chunk=buildHttpPlaylist(state.loops===0?Infinity:(state.loops-play.roundOffset));
     if(!chunk.ids.length){ stopPlayback('done'); return; }
     play.queue=chunk.ids; play.idx=0; play.paused=false;
-    loadPlaylistInPlayer();
+    loadCurrentInPlayer();
   }
   function fallbackToFile(msg){
     if(play.mode==='http'&&play.yt){ try{ play.yt.stopVideo(); }catch(e){} }
@@ -1589,7 +1609,8 @@ section[data-topic]{margin-top:26px}
      watch_videos 링크(최대 50곡)를 새 창/유튜브 앱으로 연다. 타이머는 그대로 이어가고,
      모달은 file 안내 모드로 바꿔 타이머 만료 때 알림음·종료 배너·다시 열기 링크를 보여준다. */
   function openInYoutubeApp(){
-    if(!state.items.length){ showToast('먼저 🛒 담기로 곡을 담아 주세요'); return; }
+    var items=poolItems();
+    if(!items.length){ showToast('먼저 🛒 담기로 곡을 담아 주세요'); return; }
     var ids=buildFileQueue();
     if(!ids.length){ showToast('장바구니가 비어 있어요'); return; }
     var url=watchUrl(ids), wasHttp=(play.mode==='http'), note=null;
@@ -1599,7 +1620,7 @@ section[data-topic]{margin-top:26px}
       play.mode='file'; play.ytLoaded=false; play.paused=false;
       if(play.yt){ try{ play.yt.stopVideo(); }catch(e){} }
       play.active=true;
-      play.queue=buildRound(); play.idx=0; play.roundOffset=0; play.roundLen=perRound()||play.queue.length;
+      play.queue=buildRound(); play.idx=0; play.roundOffset=0; play.roundLen=perRound(items)||play.queue.length;
       if(!play.timer&&state.timerMin>0) play.timer={minutes:state.timerMin,label:state.timerMin,endAt:Date.now()+state.timerMin*60000};
       startTick();
       note='웹 플레이어를 멈추고 유튜브 앱으로 열었어요.'+(play.timer?' 타이머는 그대로 이어가요.':'');
@@ -1613,13 +1634,18 @@ section[data-topic]{margin-top:26px}
   }
 
   /* ---------- 재생 시작/정지 ---------- */
-  function startPlayback(){
-    if(!state.items.length){ showToast('먼저 🛒 담기로 곡을 담아 주세요'); openCart(); return; }
+  /* keepTemp=true: 장바구니 대신 임시 전체 90곡 풀(play.tempItems)로 재생한다(랜덤 30분, 장바구니가 비었을 때). */
+  function startPlayback(keepTemp){
+    var temp=(keepTemp===true)?(play.tempItems||null):null;
+    play.tempItems=temp;
+    var items=temp||state.items;
+    if(!items.length){ showToast('먼저 🛒 담기로 곡을 담아 주세요'); openCart(); return; }
     if(play.active) stopPlayback('user',true);
+    play.tempItems=temp;
     clearTimeout(play.skipTimer);
     play.appUrl=null;
     play.active=true; play.paused=false; play.errCount=0; play.roundOffset=0; play.idx=0; play.ytLoaded=false;
-    play.roundLen=perRound();
+    play.roundLen=perRound(items);
     if(!play.roundLen){ play.active=false; showToast('장바구니가 비어 있어요'); return; }
     play.mode=isHttp?'http':'file';
     if(state.timerMin>0) play.timer={minutes:state.timerMin,label:state.timerMin,endAt:Date.now()+state.timerMin*60000};
@@ -1635,8 +1661,13 @@ section[data-topic]{margin-top:26px}
       updateBar();
       loadYT(function(){
         if(!play.active||play.mode!=='http') return;
-        if(play.yt&&typeof play.yt.loadPlaylist==='function'){ loadPlaylistInPlayer(); return; }
+        if(play.yt){
+          /* 이미 만든 플레이어가 준비됐으면 그대로 재사용하고, 아직이면 onYTReady가 이어서 곡을 불러온다 */
+          if(play.ytReady&&typeof play.yt.loadVideoById==='function'){ loadCurrentInPlayer(); }
+          return;
+        }
         try{
+          play.ytReady=false;
           play.yt=new window.YT.Player('ytPlayer',{
             width:'100%',height:'100%',
             host:'https://www.youtube-nocookie.com',
@@ -1665,7 +1696,7 @@ section[data-topic]{margin-top:26px}
     var mode=play.mode;
     clearTimeout(play.skipTimer);
     play.active=false; play.paused=false; play.timer=null; play.ytLoaded=false; stopTick();
-    play.appUrl=null;
+    play.appUrl=null; play.tempItems=null;
     if(play.yt&&mode==='http'){ try{ play.yt.stopVideo(); }catch(e){} }
     if(reason==='done'){
       if(playerModal.hidden) openPlayerModal(mode);
@@ -1685,19 +1716,38 @@ section[data-topic]{margin-top:26px}
   function nextTrack(){
     if(!play.active||play.mode!=='http'||!play.yt) return;
     if(play.idx+1>=play.queue.length){ onPlaylistEnd(); return; }
-    play.idx=Math.min(play.queue.length-1,play.idx+1);
-    try{ play.yt.nextVideo(); }catch(e){}
-    updatePlayerInfo(); updateBar(); updateClockUI();
+    play.idx++;
+    play.paused=false;
+    loadCurrentInPlayer();
   }
   function goPrev(){
     if(!play.active||play.mode!=='http'||!play.yt) return;
     if(play.idx>0) play.idx--;
-    try{ play.yt.previousVideo(); }catch(e){}
-    updatePlayerInfo(); updateBar(); updateClockUI();
+    play.paused=false;
+    loadCurrentInPlayer();
   }
   function togglePause(){
     if(!play.active||play.mode!=='http'||!play.yt) return;
     try{ if(play.paused) play.yt.playVideo(); else play.yt.pauseVideo(); }catch(e){}
+  }
+
+  /* ---------- 🔀 랜덤 30분 바로재생 ---------- */
+  function startRandom30(){
+    var hasCart=state.items.length>0;
+    state.shuffle=true; state.loops=0; state.timerMin=30;
+    save();
+    if(hasCart){
+      play.tempItems=null;
+    } else {
+      var pool=[];
+      for(var vid in songs){ if(Object.prototype.hasOwnProperty.call(songs,vid)) pool.push({vid:vid,times:1}); }
+      play.tempItems=pool;
+    }
+    if(!cartModal.hidden) renderCart();
+    showToast(hasCart
+      ? ('🔀 담긴 '+state.items.length+'곡을 랜덤으로 30분 재생을 시작해요')
+      : ('🔀 전체 90곡 랜덤 30분 재생을 시작해요'));
+    startPlayback(true);
   }
 
   /* ---------- 장바구니 모달 ---------- */
@@ -1807,6 +1857,7 @@ section[data-topic]{margin-top:26px}
 
   /* ---------- 이벤트: 상단 바 ---------- */
   if(sbCart) sbCart.addEventListener('click',openCart);
+  if(sbRand) sbRand.addEventListener('click',startRandom30);
   if(sbGo) sbGo.addEventListener('click',function(){ if(play.active) stopPlayback('user'); else startPlayback(); });
   if(sbAdd5) sbAdd5.addEventListener('click',function(){ extendTimer(5); });
   if(sbTmOff) sbTmOff.addEventListener('click',killTimer);
@@ -1858,7 +1909,8 @@ section[data-topic]{margin-top:26px}
   if(timerCustom) timerCustom.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); if(timerApply) timerApply.click(); } });
   if(tmAdd5) tmAdd5.addEventListener('click',function(){ extendTimer(5); });
   if(tmKill) tmKill.addEventListener('click',killTimer);
-  if(cartPlay) cartPlay.addEventListener('click',startPlayback);
+  if(cartPlay) cartPlay.addEventListener('click',function(){ startPlayback(); });
+  if(cartRand) cartRand.addEventListener('click',startRandom30);
 
   /* ---------- 이벤트: 플레이어 모달 ---------- */
   if(pmClose) pmClose.addEventListener('click',function(){
@@ -1875,7 +1927,7 @@ section[data-topic]{margin-top:26px}
   if(pmMsg) pmMsg.addEventListener('click',function(e){
     var b=e.target&&e.target.closest?e.target.closest('button[data-act]'):null; if(!b) return;
     var act=b.getAttribute('data-act');
-    if(act==='again') startPlayback();
+    if(act==='again'){ if(!state.items.length) startRandom30(); else startPlayback(); }
     else if(act==='close'){ closePlayerModal(); updateBar(); }
   });
   document.addEventListener('keydown',function(e){
@@ -1913,7 +1965,8 @@ section[data-topic]{margin-top:26px}
     buildHttpPlaylist:buildHttpPlaylist,
     watchUrl:watchUrl,
     roundNow:roundNow,
-    start:startPlayback,
+    start:function(){ startPlayback(); },
+    random30:startRandom30,
     openInApp:openInYoutubeApp,
     stop:function(){ stopPlayback('user'); },
     openCart:openCart,

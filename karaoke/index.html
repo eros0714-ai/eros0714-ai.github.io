@@ -965,7 +965,7 @@ function toggleRepeatK(){
 /* ═══════════════════════ 유튜브 노래방 ═══════════════════════ */
 var STORE_KEY='karaoke.yt.v1';
 var YT={items:[], tag:'동요', cur:null, player:null, ready:false, loading:false, queue:[],
-        loopOne:false, loopA:null, loopB:null, rate:1, apiFail:false, apiReady:false, pendingVid:null, timer:0, loadTimer:null, playingState:-1};
+        loopOne:false, loopA:null, loopB:null, rate:1, apiFail:false, apiReady:false, pendingVid:null, loadedVid:null, timer:0, loadTimer:null, playingState:-1};
 function loadItems(){
   try{ var raw=localStorage.getItem(STORE_KEY); var arr=raw?JSON.parse(raw):[]; if(Array.isArray(arr)) YT.items=arr; }catch(e){ YT.items=[]; }
 }
@@ -1117,6 +1117,7 @@ function ensurePlayer(vid){
     $('ytHolder').innerHTML=''; $('ytHolder').appendChild(slot);
     var pvars={ rel:0, modestbranding:1, playsinline:1, controls:0, iv_load_policy:3, fs:0, disablekb:1, autoplay:0 };
     if(/^https?:/.test(location.origin)) pvars.origin=location.origin;
+    YT.loadedVid=vid;
     YT.player=new window.YT.Player('ytPlayerSlot',{
       width:'100%', height:'100%', videoId:vid,
       playerVars:pvars,
@@ -1125,7 +1126,8 @@ function ensurePlayer(vid){
           YT.ready=true;
           if(YT.loadTimer){ clearTimeout(YT.loadTimer); YT.loadTimer=null; }
           try{ YT.player.setPlaybackRate(YT.rate); }catch(e){}
-          if(YT.pendingVid){ var pv=YT.pendingVid; YT.pendingVid=null; try{ YT.player.loadVideoById(pv); }catch(e){} }
+          var pv=YT.pendingVid; YT.pendingVid=null;
+          if(pv && pv!==YT.loadedVid){ YT.loadedVid=pv; try{ YT.player.loadVideoById(pv); }catch(e){} }
           ytCover(null); try{ YT.player.playVideo(); }catch(e){}
         },
         onStateChange:function(e){
@@ -1171,6 +1173,7 @@ function openYtSong(id){
     ensurePlayer(item.id);
   } else if(YT.ready){
     try{
+      YT.loadedVid=item.id;
       YT.player.loadVideoById(item.id);
       YT.player.setPlaybackRate(YT.rate);
     }catch(e){ showYtError('other'); }

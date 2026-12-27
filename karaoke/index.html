@@ -168,6 +168,58 @@
   .progTrack{ position:relative; height:10px; background:#f1e6d2; border-radius:999px; overflow:hidden; margin-top:12px; }
   .progTrack i{ position:absolute; left:0; top:0; bottom:0; width:0; background:linear-gradient(90deg,#ffcf5c,#ff8f6b); border-radius:999px; }
 
+  /* ───── 동요 v2: 큰 그림·동작 카드 ───── */
+  .picArea{
+    position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:clamp(8px,1.4vw,16px);
+    min-height:clamp(200px,31vh,320px); padding: clamp(8px,1.4vw,16px) 0 4px;
+  }
+  .picRow{ display:flex; flex-wrap:wrap; justify-content:center; align-items:stretch; gap:clamp(6px,1.15vw,14px); width:100%; }
+  .picCard{
+    position:relative; overflow:hidden; flex:1 1 auto; min-width:clamp(82px,11.5vw,150px); max-width:min(34vw,210px);
+    display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:2px;
+    padding: clamp(10px,1.5vw,20px) clamp(6px,1vw,14px) clamp(8px,1.2vw,14px);
+    background:linear-gradient(180deg,#fffdf8,#fff6e7); border:3px solid #fff; border-radius:clamp(20px,2.6vw,32px);
+    box-shadow:0 5px 0 rgba(160,120,70,.13), 0 10px 22px rgba(160,120,70,.13);
+    transition:transform .12s ease, box-shadow .12s ease, border-color .12s ease, background .12s ease;
+    will-change:transform;
+  }
+  .picRow[data-n="1"] .picCard{ min-width:min(60vw,260px); }
+  .picRow[data-n="2"] .picCard{ min-width:min(38vw,220px); }
+  .picRow[data-n="3"] .picCard{ min-width:min(27vw,200px); }
+  .picRow[data-n="8"] .picCard, .picRow[data-n="9"] .picCard{ min-width:clamp(62px,8.6vw,112px); padding-left:4px; padding-right:4px; }
+  .pcFill{ position:absolute; left:0; right:0; bottom:0; height:0%; background:var(--fillBg, rgba(255,170,80,.30)); pointer-events:none; transition:height .07s linear; }
+  .pcPic{ position:relative; z-index:1; font-size:clamp(42px,7.4vw,98px); line-height:1.02; filter:drop-shadow(0 4px 5px rgba(140,90,30,.15)); }
+  .picCard.letter .pcPic{ font-weight:900; font-size:clamp(62px,12vw,160px); line-height:.95; color:#4a2f14; letter-spacing:-.02em; text-shadow:0 3px 0 #ffe2b0; }
+  .picRow[data-n="8"] .pcPic, .picRow[data-n="9"] .pcPic{ font-size:clamp(38px,6.2vw,86px); }
+  .picRow[data-n="8"] .picCard.letter .pcPic, .picRow[data-n="9"] .picCard.letter .pcPic{ font-size:clamp(46px,8vw,108px); }
+  .pcHint{
+    position:relative; z-index:1; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+    font-size:clamp(12px,1.55vw,20px); font-weight:900; color:#8a6a48;
+    background:rgba(255,255,255,.78); border-radius:999px; padding:1px 8px;
+  }
+  .pcEn{ position:relative; z-index:1; display:none; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:clamp(12px,1.3vw,16px); font-weight:800; color:#a48e73; }
+  .stage.showEn .pcEn{ display:block; }
+  .stage.hideHint .pcHint{ display:none; }
+  .picCard.done{ border-color:#ffe1a8; background:linear-gradient(180deg,#fff8e8,#ffefcf); }
+  .picCard.active{ transform:scale(1.06); border-color:var(--stageAccent,#ffb26b); box-shadow:0 7px 0 rgba(160,120,70,.15), 0 14px 28px rgba(160,120,70,.22); }
+  @keyframes pcPop{ 0%{transform:scale(1.06) rotate(0deg)} 35%{transform:scale(1.19) rotate(-2.5deg)} 70%{transform:scale(1.03) rotate(1.5deg)} 100%{transform:scale(1.06) rotate(0deg)} }
+  .picCard.pop{ animation:pcPop .26s ease-out; }
+  .beatBalls{ display:flex; align-items:center; justify-content:center; gap:clamp(8px,1.7vw,18px); min-height:30px; margin-top:1px; }
+  .ball{ width:clamp(14px,2vw,22px); height:clamp(14px,2vw,22px); border-radius:50%; background:#f3e2c7; box-shadow:inset 0 -3px 0 rgba(160,120,70,.12); transition:transform .1s ease, background .1s ease; }
+  .ball.done{ background:#ffdfae; }
+  .ball.on{ background:var(--stageAccent,#ffb26b); transform:translateY(-6px) scale(1.16); }
+  @keyframes ballPop{ 0%{transform:translateY(0) scale(1)} 40%{transform:translateY(-12px) scale(1.26)} 100%{transform:translateY(-6px) scale(1.16)} }
+  .ball.pop{ animation:ballPop .24s ease-out; }
+  .enLine{ display:none; text-align:center; font-size:clamp(19px,2.7vw,34px); font-weight:900; color:#5a4531; letter-spacing:-.01em; line-height:1.2; padding:0 6px; word-break:keep-all; }
+  .stage.showEn .enLine{ display:block; }
+  .nextWrap{ display:flex; align-items:center; justify-content:center; gap:6px; font-size:clamp(14px,1.8vw,20px); font-weight:900; color:#a7947b; min-height:1.4em; flex-wrap:wrap; }
+  .nextWrap .lab{ font-size:.72em; font-weight:900; color:#c2b099; background:#f5ecdb; border-radius:999px; padding:2px 9px; white-space:nowrap; }
+  .nextTxt{ word-break:keep-all; }
+  .textToggleRow{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 10px; }
+  .textToggleRow .ttl{ font-size:14px; font-weight:900; color:var(--sub); padding-left:4px; }
+  .textToggleRow .ttip{ flex:1 1 auto; text-align:right; font-size:13px; font-weight:900; color:#a08a70; }
+  @media (max-width:620px){ .textToggleRow .ttip{ display:none; } }
+
   .ctrlRow{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px; margin-top:14px; }
   .btn.big{ min-height:72px; min-width:min(240px,72vw); font-size:clamp(21px,2.8vw,27px); padding:12px 26px; border-radius:999px; }
   .btn.play{ background:linear-gradient(180deg,#ffb05c,#ff8a3a); border-color:#f08a35; color:#fff; box-shadow:0 6px 0 #d97728; }
@@ -208,6 +260,7 @@
   .ytCard .thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
   .ytCard .info{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:4px; }
   .ytCard .ytTitle{ font-size:clamp(15px,1.9vw,19px); font-weight:900; line-height:1.25; color:#3c331f; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; word-break:break-word; }
+  .ytCard .ytKr{ font-size:13px; font-weight:800; color:#6e7f8f; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .ytCard .ytMeta{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
   .badge{ font-size:12px; font-weight:900; border-radius:999px; padding:3px 9px; border:1.5px solid transparent; white-space:nowrap; }
   .badge.ext{ white-space:normal; line-height:1.25; }
@@ -229,6 +282,75 @@
   .ytEmpty p{ margin:4px auto; max-width:560px; font-size:clamp(13px,1.7vw,16px); font-weight:800; color:#6a7d8f; line-height:1.55; word-break:keep-all; }
   .steps{ display:inline-flex; flex-direction:column; gap:6px; text-align:left; margin-top:8px; }
   .steps span{ font-size:clamp(13px,1.7vw,16px); font-weight:900; color:#3f5a73; }
+
+  /* ───── 슈심송 90곡 골라 담기 (v2) ───── */
+  .sssBanner{
+    margin:0 0 14px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+    background:linear-gradient(135deg,#e8f7ff 0%,#eaf9ef 55%,#fff0db 100%);
+    border:3px solid #fff; border-radius:26px; box-shadow:var(--shadow); padding:clamp(12px,2vw,20px);
+  }
+  .sssBanner .sb-emo{ font-size:clamp(34px,5vw,54px); line-height:1; }
+  .sssBanner .sb-txt{ flex:1 1 220px; min-width:0; }
+  .sssBanner h3{ margin:0; font-size:clamp(18px,2.4vw,26px); font-weight:900; color:#2f4d63; letter-spacing:-.01em; }
+  .sssBanner p{ margin:3px 0 0; font-size:clamp(12px,1.6vw,16px); font-weight:800; color:#5f7b8e; line-height:1.45; word-break:keep-all; }
+  #btnSssOpen{ min-height:56px; font-size:clamp(16px,2vw,21px); padding:10px 20px; }
+  .ytFilterRow{ display:flex; justify-content:flex-end; align-items:center; gap:8px; margin-top:14px; flex-wrap:wrap; }
+  .ytFilterRow .spacer{ flex:1 1 auto; }
+  .ytOpen.mini{ font-size:12px; padding:3px 9px; min-height:30px; background:#fff; border:1.5px solid #cfe0ee; color:#3a6f9a; }
+  .ytCard.isBlocked{ border-color:#ffd5dd; background:#fff8f9; }
+  .ytCard.isHiddenItem{ opacity:.72; }
+  .ytEmpty .steps small{ font-size:clamp(12px,1.5vw,14px); font-weight:800; color:#7d8fa0; }
+
+  .sssOverlay{
+    position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center;
+    padding:calc(env(safe-area-inset-top,0px) + 8px) 8px calc(env(safe-area-inset-bottom,0px) + 8px);
+    background:rgba(24,32,48,.58); backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px);
+  }
+  .sssSheet{
+    width:min(920px,100%); height:min(100%, 860px); max-height:100%; display:flex; flex-direction:column; overflow:hidden;
+    background:linear-gradient(180deg,#fffdf8,#fff6e8); border:4px solid #fff; border-radius:clamp(22px,3vw,34px);
+    box-shadow:0 18px 50px rgba(20,30,50,.35);
+  }
+  .sssHead{ display:flex; align-items:flex-start; gap:10px; padding:clamp(12px,2vw,20px) clamp(12px,2vw,22px) 8px; }
+  .sssHead .sh-txt{ flex:1 1 auto; min-width:0; }
+  .sssHead h3{ margin:0; font-size:clamp(19px,2.8vw,30px); font-weight:900; color:#27465d; letter-spacing:-.02em; }
+  .sssHead p{ margin:4px 0 0; font-size:clamp(12px,1.5vw,15px); font-weight:800; color:#688196; line-height:1.4; word-break:keep-all; }
+  #sssClose{ flex:0 0 auto; white-space:nowrap; }
+  .sssSearchRow{ padding:0 clamp(12px,2vw,22px) 8px; }
+  .sssSearchRow .ytInput{ background:#fff; }
+  .sssChips{ display:flex; gap:7px; flex-wrap:wrap; padding:0 clamp(12px,2vw,22px) 10px; }
+  .sssChip{
+    font-size:clamp(13px,1.5vw,15px); font-weight:900; color:#4f6b80; background:#fff;
+    border:2px solid #dbe8f1; border-radius:999px; padding:7px 12px; min-height:40px; white-space:nowrap;
+  }
+  .sssChip.on{ background:#1f6f9e; border-color:#1a5f88; color:#fff; }
+  .sssChip .cnt{ opacity:.72; font-size:.86em; margin-left:3px; }
+  .sssList{ flex:1 1 auto; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:2px clamp(10px,1.8vw,20px) 10px; display:flex; flex-direction:column; gap:8px; }
+  .sssRow{
+    display:flex; align-items:center; gap:10px; background:#fff; border:2px solid #edf2f6; border-radius:18px;
+    padding:8px 10px; box-shadow:0 3px 0 rgba(120,140,160,.08);
+  }
+  .sssRow .sr-thumb{ flex:0 0 auto; width:clamp(86px,15vw,140px); aspect-ratio:16/9; border-radius:11px; overflow:hidden; background:#e4edf4; display:flex; align-items:center; justify-content:center; }
+  .sssRow .sr-thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .sssRow .sr-info{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:2px; }
+  .sssRow .sr-kr{ font-size:clamp(14px,1.8vw,19px); font-weight:900; color:#2c3f52; line-height:1.25; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; word-break:break-word; }
+  .sssRow .sr-title{ font-size:clamp(12px,1.45vw,15px); font-weight:800; color:#5b7388; line-height:1.25; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .sssRow .sr-learn{ font-size:12px; font-weight:800; color:#94a6b5; line-height:1.25; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .sssRow .sr-acts{ flex:0 0 auto; display:flex; flex-direction:column; gap:5px; min-width:96px; }
+  .sssRow .sr-acts button{ width:100%; justify-content:center; text-align:center; min-height:42px; font-size:14px; padding:5px 10px; border-radius:999px; }
+  .sssRow .addBtn{ font-weight:900; color:#fff; background:linear-gradient(180deg,#5ec4f5,#3b9be6); box-shadow:0 3px 0 #2b7fbf; }
+  .sssRow .addBtn:active{ transform:translateY(2px); box-shadow:0 1px 0 #2b7fbf; }
+  .sssRow .addBtn.on{ background:linear-gradient(180deg,#8fe0c2,#4fc5a0); box-shadow:0 3px 0 #37a282; color:#0d4f3b; }
+  .sssRow .goBtn{ font-weight:900; color:#1c6fb0; background:#eaf5ff; border:1.5px solid #bfe0f8; }
+  .sssFoot{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:space-between; padding:8px clamp(12px,2vw,22px) calc(env(safe-area-inset-bottom,0px) + 12px); border-top:2px solid #f0e2cb; }
+  .sssFoot #sssCount{ font-size:13px; font-weight:900; color:#7d8c99; }
+  .sssEmpty{ text-align:center; padding:26px 10px; font-size:16px; font-weight:900; color:#7d8c99; }
+  @media (max-width:620px){
+    .sssSheet{ width:100%; height:100%; border-radius:22px; }
+    .sssRow .sr-thumb{ width:76px; }
+    .sssRow .sr-acts{ min-width:82px; }
+    .sssRow .sr-acts button{ font-size:13px; padding:4px 6px; }
+  }
 
   /* 유튜브 플레이어 */
   .ytStageWrap{ position:relative; background:#1c1b22; border-radius:clamp(18px,2.6vw,28px); overflow:hidden; box-shadow:var(--shadow); }
@@ -287,15 +409,15 @@
     <button class="door kids" id="doorKids" type="button">
       <span class="big-emoji" aria-hidden="true">🎹</span>
       <span class="d-title">동요 노래방</span>
-      <span class="d-desc">동요 8곡을 피아노·실로폰 반주로<br>가사를 따라 색칠하며 불러요</span>
-      <span class="d-tags"><span class="tagchip">🎵 8곡</span><span class="tagchip">📶 인터넷 없이 OK</span><span class="tagchip">🎨 가사 색칠</span></span>
+      <span class="d-desc">동요 8곡을 피아노·실로폰 반주로<br>큰 그림 카드를 따라 부르며 불러요</span>
+      <span class="d-tags"><span class="tagchip">🎵 8곡</span><span class="tagchip">🖼️ 큰 그림 카드</span><span class="tagchip">🇰🇷 한글 발음</span><span class="tagchip">📶 인터넷 없이 OK</span></span>
       <span class="go">문 열기 <span aria-hidden="true">▶</span></span>
     </button>
     <button class="door yt" id="doorYt" type="button">
       <span class="big-emoji" aria-hidden="true">🎬</span>
       <span class="d-title">유튜브 노래방</span>
-      <span class="d-desc">유튜브 링크를 붙여 넣어<br>창작동요·MR·파닉스 노래를 추가해요</span>
-      <span class="d-tags"><span class="tagchip">🔗 링크 붙여넣기</span><span class="tagchip">💾 내 기기에 저장</span><span class="tagchip" id="ytCountChip">➕ 내 노래 추가</span></span>
+      <span class="d-desc">슈심송 90곡을 골라 담고, 링크를 붙여<br>파닉스·동요를 내 노래 목록에 모아요</span>
+      <span class="d-tags"><span class="tagchip">🎵 슈심송 90곡</span><span class="tagchip">🔗 링크 붙여넣기</span><span class="tagchip">💾 내 기기에 저장</span><span class="tagchip" id="ytCountChip">➕ 내 노래 추가</span></span>
       <span class="go">문 열기 <span aria-hidden="true">▶</span></span>
     </button>
   </div>
@@ -322,16 +444,22 @@
       <div class="pTitle" id="kTitle">—</div>
     </div>
 
+    <div class="textToggleRow" id="textRow">
+      <span class="ttl">글자 보기</span>
+      <button class="btn small on" id="btnHint" type="button" aria-pressed="true">🇰🇷 한글 발음 숨기기</button>
+      <button class="btn small" id="btnEn" type="button" aria-pressed="false">🔤 영어 가사 보기</button>
+      <span class="ttip">그림 카드가 먼저, 글자는 보조!</span>
+    </div>
+
     <div class="stage" id="stage">
       <div class="stageTop">
         <div class="stageArt" aria-hidden="true"><span id="kEmoji">🎵</span> <span class="n1">🎵</span> <span class="n2">🎶</span></div>
         <div class="stageMeta"><div id="kMeta">—</div></div>
       </div>
-      <div class="lyricArea" id="lyricArea">
-        <div class="lyricWrap" id="lyricWrap">
-          <div class="lyricBase" id="lyricBase"></div>
-          <div class="lyricFill" id="lyricFill" aria-hidden="true"></div>
-        </div>
+      <div class="picArea" id="picArea">
+        <div class="picRow" id="picRow" aria-live="polite"></div>
+        <div class="beatBalls" id="beatBalls" aria-hidden="true"></div>
+        <div class="enLine" id="enLine"></div>
         <div class="nextWrap"><span class="lab">다음</span><span class="nextTxt" id="nextLine"></span></div>
       </div>
       <div class="progTrack"><i id="progFill"></i></div>
@@ -373,6 +501,15 @@
       <span class="hint">우리 집 노래 목록 — 이 기기의 브라우저에만 저장돼요</span>
     </div>
 
+    <div class="sssBanner">
+      <span class="sb-emo" aria-hidden="true">🎵🐘</span>
+      <div class="sb-txt">
+        <h3>슈심송 90곡을 주제별로 골라 담기</h3>
+        <p>앱 안에서 재생되는 곡만 모았어요. 주제 칩과 검색으로 찾아 톡 누르면 내 노래 목록에 담겨요.</p>
+      </div>
+      <button class="btn primary" id="btnSssOpen" type="button">🎵 슈심송 90곡 골라 담기</button>
+    </div>
+
     <div class="ytAdd">
       <h3>➕ 노래 추가</h3>
       <p class="tip">유튜브에서 노래를 찾아 <b>공유 → 링크 복사</b>한 주소를 그대로 붙여 넣으세요. 영상 ID(11자리)만 넣어도 돼요.<br>
@@ -397,7 +534,7 @@
     <div id="ytEmpty" class="ytEmpty" hidden>
       <div class="e-emoji" aria-hidden="true">🎬🎤</div>
       <h4>아직 추가한 노래가 없어요</h4>
-      <p>위 입력칸에 유튜브 링크를 붙여 넣고 <b>➕ 추가</b>를 누르면 커다란 노래 카드가 생겨요.</p>
+      <p>위의 <b>🎵 슈심송 90곡 골라 담기</b>에서 마음에 드는 곡을 골라 담거나, 입력칸에 유튜브 링크를 붙여 넣고 <b>➕ 추가</b>를 누르면 커다란 노래 카드가 생겨요.</p>
       <div class="steps">
         <span>1️⃣ 유튜브 앱에서 마음에 드는 동요·MR 영상 찾기</span>
         <span>2️⃣ 공유 → 링크 복사</span>
@@ -406,6 +543,10 @@
       <p style="margin-top:10px">⚠️ 영상 주인장이 <b>다른 곳에서 재생(임베드)을 막아 둔 영상</b>은 앱 안에서 틀 수 없어요. 추가할 때 미리 알려 주고, 그 영상은 <b>유튜브로 열기</b>로 안내해요.</p>
     </div>
 
+    <div class="ytFilterRow">
+      <span class="spacer"></span>
+      <button class="btn small" id="btnYtHidden" type="button" hidden>🙈 숨긴 노래 보기</button>
+    </div>
     <div class="ytList" id="ytList"></div>
   </div>
 
@@ -440,8 +581,9 @@
         <h3 id="ytErrTitle">앱 안에서는 틀 수 없어요</h3>
         <p id="ytErrMsg">이 영상은 주인장이 다른 곳에서 재생하는 걸 막아 두었어요. 유튜브에서 직접 열어 틀어 주세요!</p>
         <div class="row">
-          <a class="ytOpenBig" id="ytErrOpen" href="#" target="_blank" rel="noopener">📺 유튜브에서 열기</a>
-          <button class="btn" id="ytErrList" type="button">📋 목록으로</button>
+          <button class="btn small" id="ytErrHide" type="button">🙈 목록에서 숨기기</button>
+          <button class="btn small" id="ytErrList" type="button">📋 목록으로</button>
+          <a class="ytOpen mini" id="ytErrOpen" href="#" target="_blank" rel="noopener">📺 유튜브에서 열기</a>
         </div>
       </div>
     </div>
@@ -469,6 +611,28 @@
     </div>
   </div>
 </section>
+
+<!-- ═══════════ 슈심송 90곡 골라 담기 모달 ═══════════ -->
+<div class="sssOverlay" id="sssModal" hidden>
+  <div class="sssSheet" role="dialog" aria-modal="true" aria-labelledby="sssTitle">
+    <div class="sssHead">
+      <div class="sh-txt">
+        <h3 id="sssTitle">🎵 슈심송 90곡 골라 담기</h3>
+        <p>유튜브 앱으로 튕기는 곡은 빼고, 앱 안에서 재생되는 90곡만 담았어요. 곡을 톡 누르면 내 노래 목록에 쏙!</p>
+      </div>
+      <button class="btn small" id="sssClose" type="button">✖ 닫기</button>
+    </div>
+    <div class="sssSearchRow">
+      <input class="ytInput" id="sssSearch" type="search" inputmode="search" autocomplete="off" placeholder="🔎 영어 제목·한국어 뜻·배우는 내용으로 찾기">
+    </div>
+    <div class="sssChips" id="sssChips"></div>
+    <div class="sssList" id="sssList"></div>
+    <div class="sssFoot">
+      <span id="sssCount">—</span>
+      <button class="btn small primary" id="sssDone" type="button">내 노래 목록 보기</button>
+    </div>
+  </div>
+</div>
 
 <!-- ═══════════ 동요 끝 오버레이 ═══════════ -->
 <div class="overlay" id="kidsEnd" hidden>
@@ -598,6 +762,80 @@ var SONGS=[
    ]}
 ];
 
+/* ═══════════════════════ 동요 v2: 그림·동작 카드 데이터 ═══════════════════════
+   PICS[songId][lineIndex] = [ [그림/글자, 한글발음힌트, 영어, 토큰시작, 토큰끝], ... ]
+   토큰 시작~끝을 한 장의 큰 카드로 묶는다. 글자 카드는 알파벳 1글자(A, B, C…). */
+var PICS={
+ abc:[
+  [['A','에이','',0,0],['B','비','',1,1],['C','씨','',2,2],['D','디','',3,3],['E','이','',4,4],['F','에프','',5,5],['G','지','',6,6]],
+  [['H','에이치','',0,0],['I','아이','',1,1],['J','제이','',2,2],['K','케이','',3,3],['L','엘','',4,4],['M','엠','',5,5],['N','엔','',6,6],['O','오','',7,7],['P','피','',8,8]],
+  [['Q','큐','',0,0],['R','알','',1,1],['S','에스','',2,2],['T','티','',3,3],['U','유','',4,4],['V','브이','',5,5]],
+  [['W','더블유','',0,0],['X','엑스','',1,1],['Y','와이','',2,2],['🤝','앤','and',3,3],['Z','지','',4,4]],
+  [['🙌','나우','Now',0,0],['🙋','아이','I',1,1],['🧠','노우','know',2,2],['👆','마이','my',3,3],['A','에이','',4,4],['B','비','',5,5],['C','씨즈',"C's",6,6]],
+  [['⏰','넥스트 타임',"Next time",0,1],['🎤','원트 유','won\'t you',2,3],['🎵','씽 위드','sing with',4,5],['🤗','미','me',6,6]]
+ ],
+ twinkle:[
+  [['💫','트윙클','Twinkle',0,1],['💫','트윙클','twinkle',2,3],['✨','리틀','little',4,5],['⭐','스타','star',6,6]],
+  [['🤔','하우 아이','How I',0,1],['🧐','원더','wonder',2,3],['❓','왓 유','what you',4,5],['🌟','아','are',6,6]],
+  [['🆙','업 어보브','Up above',0,2],['🌍','더 월드','the world',3,4],['🔭','소 하이','so high',5,6]],
+  [['💎','다이아몬드','diamond',0,3],['🌃','인 더 스카이','in the sky',4,6]],
+  [['💫','트윙클','Twinkle',0,1],['💫','트윙클','twinkle',2,3],['✨','리틀','little',4,5],['⭐','스타','star',6,6]],
+  [['🤔','하우 아이','How I',0,1],['🧐','원더','wonder',2,3],['❓','왓 유','what you',4,5],['🌟','아','are',6,6]]
+ ],
+ oldmac:[
+  [['👨‍🌾','올드 맥도날드','Old MacDonald',0,3],['🚜','해드 어','had a',4,5],['🏡','팜','farm',6,6]],
+  [['🎶','이-아이-이-아이-오','E-I-E-I-O',0,0]],
+  [['🚜','앤 온 댓 팜','And on that farm',0,3],['✋','히 해드 어','he had a',4,6],['🐮','카우','cow',7,7]],
+  [['🎶','이-아이-이-아이-오','E-I-E-I-O',0,0]],
+  [['🎤','위드 어','With a',0,1],['🐮','무 무','moo moo',2,3],['👉','히어','here',4,4]],
+  [['🎶','앤 어','and a',0,1],['🐮','무 무','moo moo',2,3],['👈','데어','there',4,4]],
+  [['👉','히어 어 무','here a moo',0,2],['👈','데어 어 무','there a moo',3,5]],
+  [['🌍','에브리웨어','Everywhere',0,2],['🐮','무 무','a moo moo',3,5]],
+  [['👨‍🌾','올드 맥도날드','Old MacDonald',0,3],['🚜','해드 어','had a',4,5],['🏡','팜','farm',6,6]],
+  [['🎶','이-아이-이-아이-오','E-I-E-I-O',0,0]]
+ ],
+ row:[
+  [['🚣','로우','Row',0,0],['🚣','로우','row',1,1]],
+  [['🚣','로우','row',0,0],['⛵','유어 보트','your boat',1,2]],
+  [['🪶','젠틀리','gently',0,1],['⬇️','다운 더','down the',2,3]],
+  [['🌊','스트림','stream',0,0]],
+  [['🎵','메리리','Merrily',0,2],['🎵','메리리','merrily',3,5]],
+  [['🎵','메리리','merrily',0,2],['🎵','메리리','merrily',3,5]],
+  [['🌈','라이프 이즈','Life is',0,1],['☁️','벗 어','but a',2,3]],
+  [['💭','드림','dream',0,0]]
+ ],
+ mary:[
+  [['👧','메리','Mary',0,1],['🐑','해드 어','had a',2,3],['🐑','리틀 램','little lamb',4,6]],
+  [['🐑','리틀 램','little lamb',0,2],['🐑','리틀 램','little lamb',3,5]],
+  [['👧','메리','Mary',0,1],['🐑','해드 어','had a',2,3],['🐑','리틀 램','little lamb',4,6],['➡️','잇','its',7,7]],
+  [['☁️','플리스','fleece',0,0],['🤍','워즈 화이트','was white',1,2],['❄️','애즈 스노우','as snow',3,4]]
+ ],
+ heads:[
+  [['🙆','헤드','Head',0,0],['🤷','숄더스','shoulders',1,2],['🦵','니즈','knees',3,3],['🦶','앤 토즈','and toes',4,5]],
+  [['🦵','니즈','knees',0,0],['🦶','앤 토즈','and toes',1,2]],
+  [['🙆','헤드','Head',0,0],['🤷','숄더스','shoulders',1,2],['🦵','니즈','knees',3,3],['🦶','앤 토즈','and toes',4,5]],
+  [['🦵','니즈','knees',0,0],['🦶','앤 토즈','and toes',1,2]],
+  [['👀','앤 아이즈','And eyes',0,1],['👂','앤 이어스','and ears',2,3]],
+  [['👄','앤 마우스','and mouth',0,1],['👃','앤 노즈','and nose',2,3]],
+  [['🙆','헤드','Head',0,0],['🤷','숄더스','shoulders',1,2],['🦵','니즈','knees',3,3],['🦶','앤 토즈','and toes',4,5]],
+  [['🦵','니즈','knees',0,0],['🦶','앤 토즈','and toes',1,2]]
+ ],
+ baa:[
+  [['🐑','바 바','Baa baa',0,1],['🖤','블랙 쉽','black sheep',2,3],['🙋','해브 유','have you',4,5],['🧶','애니 울','any wool',6,8]],
+  [['✅','예스 서','Yes sir',0,1],['✅','예스 서','yes sir',2,3],['👜','쓰리 백스','three bags',4,5],['👜','풀','full',6,6]],
+  [['1️⃣','원 포 더','One for the',0,2],['👨','마스터','master',3,4],['1️⃣','원 포 더','one for the',5,7],['👩','데임 앤','dame and',8,9]],
+  [['1️⃣','원 포 더','one for the',0,2],['👦','리틀 보이','little boy',3,5],['🏡','후 리브스','who lives',6,7],['🛣️','다운 더 레인','down the lane',8,10]],
+  [['🐑','바 바','Baa baa',0,1],['🖤','블랙 쉽','black sheep',2,3],['🙋','해브 유','have you',4,5],['🧶','애니 울','any wool',6,8]],
+  [['✅','예스 서','Yes sir',0,1],['✅','예스 서','yes sir',2,3],['👜','쓰리 백스','three bags',4,5],['👜','풀','full',6,6]]
+ ],
+ london:[
+  [['🌉','런던 브리지','London Bridge',0,2],['⬇️','이즈 폴링 다운','is falling down',3,6]],
+  [['⬇️','폴링 다운','Falling down',0,2],['⬇️','폴링 다운','falling down',3,5]],
+  [['🌉','런던 브리지','London Bridge',0,2],['⬇️','이즈 폴링 다운','is falling down',3,6]],
+  [['👸','마이 페어','My fair',0,1],['👑','레이디','lady',2,3]]
+ ]
+};
+
 /* 토큰/줄 컴파일: 글자 위치, 박자 타임라인, 자동 화음(코드) */
 var CHORD_DEFS=[
   {name:'I',  base:0, ints:[0,4,7]},
@@ -630,7 +868,21 @@ function compileSong(s){
       prevHyphen=/[-–]$/.test(text);
     });
     if(prevHyphen){ out=out.replace(/[-–]$/,''); tokens[tokens.length-1].end=out.length; }
-    lines.push({text:out, tokens:tokens, start:lineStart, end:beat, gap:(ln.gap||0)});
+    // v2: 그림·동작 카드(토큰 묶음) → 박자 구간·노트·영문표시
+    var cards=[], lineNotes=[], pl=PICS[s.id] && PICS[s.id][li];
+    tokens.forEach(function(tk){ lineNotes=lineNotes.concat(tk.notes); });
+    if(pl){
+      pl.forEach(function(c){
+        var f=c[3], t=c[4]; if(!tokens[f] || !tokens[t]) return;
+        var cnotes=[]; for(var k=f;k<=t;k++) cnotes=cnotes.concat(tokens[k].notes);
+        var pic=String(c[0]);
+        cards.push({pic:pic, hint:c[1], en:c[2], startBeat:tokens[f].startBeat, endBeat:tokens[t].endBeat, notes:cnotes, letter:/^[A-Z]{1,2}$/.test(pic)});
+      });
+    }
+    if(!cards.length){
+      tokens.forEach(function(tk){ cards.push({pic:tk.t, hint:tk.t, en:tk.t, startBeat:tk.startBeat, endBeat:tk.endBeat, notes:tk.notes, letter:false}); });
+    }
+    lines.push({text:out, tokens:tokens, cards:cards, allNotes:lineNotes, start:lineStart, end:beat, gap:(ln.gap||0)});
     beat+=(ln.gap||0);
   });
   s._lines=lines; s._notes=allNotes; s.totalBeats=beat;
@@ -733,7 +985,8 @@ function playTone(inst,midi,t0,dur,vol,live){
 var K={
   song:null, playing:false, pos:0, posAtStart:0, t0:0,
   speed:1, inst:'piano', loopOne:false, loopA:null, loopB:null,
-  raf:0, curLine:-1, offs:null, wrapW:0, fittedSize:0, baseFont:48
+  raf:0, curLine:-1, showHint:true, showEn:false,
+  lastNote:-1, lastBall:-1, cardEls:[], ballEls:[]
 };
 function effBpm(){ return K.song.bpm*K.speed; }
 function currentBeat(){
@@ -826,14 +1079,18 @@ function updatePlayBtn(){
 /* ── 가사 색칠 렌더 ── */
 function openSong(idx){
   stopYTPlayback();
-  K.song=SONGS[idx]; K.playing=false; K.pos=0; K.loopA=null; K.loopB=null; K.curLine=-1; K.fittedSize=0;
+  K.song=SONGS[idx]; K.playing=false; K.pos=0; K.loopA=null; K.loopB=null; K.curLine=-1; K.lastNote=-1; K.lastBall=-1;
   if(AE.ctx) AE.stopAll();
   $('kidsList').hidden=true; $('kidsPlayer').hidden=false;
   $('kTitle').textContent=K.song.emoji+' '+K.song.title;
   $('kEmoji').textContent=K.song.emoji;
   $('kMeta').textContent=K.song.ko+' · '+Math.round(K.song.bpm)+' BPM';
   $('stage').style.setProperty('--stageTint', K.song.tint);
-  $('lyricFill').style.color=K.song.accent;
+  $('stage').style.setProperty('--stageAccent', K.song.accent);
+  $('stage').style.setProperty('--fillBg', hexA(K.song.accent, 0.30));
+  $('stage').classList.toggle('hideHint', !K.showHint);
+  $('stage').classList.toggle('showEn', K.showEn);
+  updateTextBtns();
   updateABInfo(); updatePlayBtn();
   $('btnRepeat').classList.toggle('on',K.loopOne);
   $('btnRepeat').setAttribute('aria-pressed',K.loopOne?'true':'false');
@@ -845,81 +1102,106 @@ function backToSongList(){
   kidStop();
   $('kidsPlayer').hidden=true; $('kidsList').hidden=false;
 }
-function baseFontSize(){
-  var w=Math.min(window.innerWidth, 1000);
-  return Math.max(26, Math.min(88, w*0.082));
+/* ── v2: 큰 그림·동작 카드 렌더 ── */
+function hexA(hex, a){
+  var m=/^#([0-9a-f]{6})$/i.exec(hex||''); if(!m) return 'rgba(255,170,80,'+a+')';
+  var n=parseInt(m[1],16); return 'rgba('+((n>>16)&255)+','+((n>>8)&255)+','+(n&255)+','+a+')';
 }
-function fitLine(){
-  var area=$('lyricArea'); var avail=Math.max(160, area.clientWidth-10);
-  var base=$('lyricBase'), fill=$('lyricFill');
-  var size=baseFontSize();
-  base.style.fontSize=size+'px'; fill.style.fontSize=size+'px';
-  var guard=0;
-  while(base.scrollWidth>avail && size>15 && guard<60){ size-=1.5; guard++; base.style.fontSize=size+'px'; fill.style.fontSize=size+'px'; }
-  K.fittedSize=size;
+function nextPreviewText(next){
+  if(!next) return '🎵 노래 끝!';
+  return next.cards.map(function(c){ return c.pic + (K.showHint ? ' '+c.hint : ''); }).join(' · ');
 }
-function measureChars(){
-  var el=$('lyricBase'); var node=el.firstChild; var n=node?node.length:0;
-  var rect=el.getBoundingClientRect(); var arr=new Float64Array(n+1); var r=document.createRange();
-  for(var i=1;i<=n;i++){ r.setStart(node,i-1); r.setEnd(node,i); arr[i]=r.getBoundingClientRect().right-rect.left; }
-  arr[0]=0;
-  K.offs=arr; K.wrapW=Math.max(1,rect.width);
+function updateNextPreview(){
+  var s=K.song; if(!s) return;
+  $('nextLine').textContent=nextPreviewText(s._lines[K.curLine+1]);
+}
+function updateTextBtns(){
+  var bh=$('btnHint'), be=$('btnEn');
+  if(bh){
+    bh.classList.toggle('on', K.showHint);
+    bh.setAttribute('aria-pressed', K.showHint?'true':'false');
+    bh.textContent = K.showHint ? '🇰🇷 한글 발음 숨기기' : '🇰🇷 한글 발음 보기';
+  }
+  if(be){
+    be.classList.toggle('on', K.showEn);
+    be.setAttribute('aria-pressed', K.showEn?'true':'false');
+    be.textContent = K.showEn ? '🔤 영어 가사 숨기기' : '🔤 영어 가사 보기';
+  }
 }
 function setLine(li){
-  var s=K.song, line=s._lines[li];
-  $('lyricBase').textContent=line.text;
-  $('lyricFill').textContent=line.text;
-  fitLine(); measureChars();
+  var s=K.song, line=s._lines[li]; if(!line) return;
+  var row=$('picRow'), balls=$('beatBalls');
+  row.innerHTML=''; balls.innerHTML='';
+  row.dataset.n=String(line.cards.length);
+  K.cardEls=[]; K.ballEls=[]; K.lastNote=-1; K.lastBall=-1;
+  line.cards.forEach(function(c,ci){
+    var el=document.createElement('div');
+    el.className='picCard'+(c.letter?' letter':'');
+    el.dataset.ci=String(ci);
+    el.innerHTML='<span class="pcFill"></span><span class="pcPic" aria-hidden="true">'+esc(c.pic)+'</span>'+
+      '<span class="pcHint">'+esc(c.hint)+'</span>'+(c.en?'<span class="pcEn">'+esc(c.en)+'</span>':'');
+    row.appendChild(el); K.cardEls.push(el);
+  });
+  var beats=Math.max(1, Math.min(8, Math.round(line.end-line.start)));
+  for(var b=0;b<beats;b++){
+    var d=document.createElement('span'); d.className='ball'; balls.appendChild(d); K.ballEls.push(d);
+  }
+  $('enLine').textContent=line.text;
+  $('enLine').hidden = !K.showEn;
   K.curLine=li;
-  var next=s._lines[li+1];
-  $('nextLine').textContent=next?next.text:'🎵 노래 끝!';
+  updateNextPreview();
+}
+function pulseEl(el){
+  if(!el) return;
+  el.classList.remove('pop');
+  void el.offsetWidth;
+  el.classList.add('pop');
 }
 function renderLyricAt(b,force){
   var s=K.song; if(!s) return;
   var lines=s._lines, li=-1;
   for(var i=0;i<lines.length;i++){ if(b>=lines[i].start-1e-6 && b<lines[i].end-1e-6){ li=i; break; } }
   if(li<0){ li = (b<lines[0].start) ? 0 : lines.length-1; }
-  if(li!==K.curLine || force || !K.offs) setLine(li);
-  var line=lines[li], frac=0;
-  if(b>=line.end) frac=1;
-  else if(b<=line.start) frac=0;
-  else {
-    var tok=null, sChar=0, eChar=0, tf=0;
-    for(var t=0;t<line.tokens.length;t++){ if(b>=line.tokens[t].startBeat-1e-6 && b<line.tokens[t].endBeat-1e-6){ tok=line.tokens[t]; break; } }
-    if(tok){
-      var notes=tok.notes, len=tok.end-tok.start, i=0, nn=Math.max(1,notes.length);
-      for(i=0;i<nn-1;i++){ if(b < notes[i].start+notes[i].dur-1e-6) break; }
-      var nb=notes[Math.min(i,nn-1)];
-      tf=Math.max(0,Math.min(1,(b-nb.start)/Math.max(0.001,nb.dur)));
-      sChar=tok.start+Math.round(len*i/nn);
-      eChar=tok.start+Math.round(len*(i+1)/nn);
-      if(eChar<=sChar) eChar=Math.min(tok.end, sChar+1);
-    } else {
-      // 토큰 사이(쉼) → 직전 토큰 끝까지
-      var last=0; for(var t2=0;t2<line.tokens.length;t2++){ if(line.tokens[t2].endBeat<=b+1e-6) last=t2; }
-      tok=line.tokens[last]; sChar=tok.start; eChar=tok.end; tf=1;
-    }
-    // 글자 픽셀 위치로 변환
-    var offs=K.offs, w=K.wrapW;
-    var x0=offs[Math.min(sChar,offs.length-1)], x1=offs[Math.min(eChar,offs.length-1)];
-    var px=x0+(x1-x0)*tf;
-    applyClip(px/w*100); updateProgress(b); return;
+  if(li!==K.curLine || force || !K.cardEls.length) setLine(li);
+  var line=lines[li];
+  var activeCard=-1;
+  for(var c=0;c<line.cards.length;c++){
+    var cd=line.cards[c], el=K.cardEls[c]; if(!el) continue;
+    var span=Math.max(0.001, cd.endBeat-cd.startBeat);
+    var pct=Math.max(0, Math.min(1, (b-cd.startBeat)/span));
+    var fill=el.querySelector('.pcFill'); if(fill) fill.style.height=(pct*100).toFixed(1)+'%';
+    var isActive=(b>=cd.startBeat-1e-6 && b<cd.endBeat-1e-6);
+    var isDone=(b>=cd.endBeat-1e-6);
+    el.classList.toggle('active', isActive);
+    el.classList.toggle('done', isDone);
+    if(isActive) activeCard=c;
   }
-  // frac == 0 or 1
-  var offs2=K.offs, w2=K.wrapW;
-  applyClip(frac*w2/w2*100);
+  // 노트가 새로 시작될 때마다 지금 카드가 톡!
+  var noteIdx=-1, notes=line.allNotes||[];
+  for(var n=0;n<notes.length;n++){ if(notes[n].start<=b+0.03) noteIdx=n; else break; }
+  if(noteIdx!==K.lastNote){
+    if(noteIdx>=0 && activeCard>=0){
+      pulseEl(K.cardEls[activeCard]);
+      var nb=notes[noteIdx].start, bidx=Math.min(K.ballEls.length-1, Math.max(0, Math.floor(nb-line.start)));
+      if(bidx>=0) pulseEl(K.ballEls[bidx]);
+    }
+    K.lastNote=noteIdx;
+  }
+  // 박자 공: 지금 박자 공이 통통 튀고, 지난 공은 색칠
+  var bi=Math.min(K.ballEls.length-1, Math.max(0, Math.floor(b-line.start)));
+  for(var k=0;k<K.ballEls.length;k++){
+    K.ballEls[k].classList.toggle('on', k===bi);
+    K.ballEls[k].classList.toggle('done', k<bi);
+  }
+  if(bi!==K.lastBall){ if(activeCard>=0) pulseEl(K.ballEls[bi]); K.lastBall=bi; }
   updateProgress(b);
-}
-function applyClip(pct){
-  pct=Math.max(0,Math.min(100,pct));
-  var val='inset(0 '+ (100-pct).toFixed(2) +'% 0 0)';
-  var f=$('lyricFill'); f.style.clipPath=val; f.style.webkitClipPath=val;
 }
 function updateProgress(b){
   var s=K.song; if(!s) return;
   var pct=Math.max(0,Math.min(100,b/s.totalBeats*100));
   $('progFill').style.width=pct.toFixed(1)+'%';
 }
+
 function updateABInfo(){
   var info=$('kAbInfo');
   if(K.loopA==null && K.loopB==null){ info.textContent='A·B를 찍으면 그 구간만 반복해요'; }
@@ -962,10 +1244,110 @@ function toggleRepeatK(){
   $('btnRepeat').setAttribute('aria-pressed',K.loopOne?'true':'false');
 }
 
+var SSS_TOPICS=[["A","👋","인사 · 하루"],["B","🐘","동물"],["C","🙆","몸 · 율동"],["D","🔢","숫자 · 색 · 모양"],["E","☀️","날씨 · 자연"],["F","🎶","동요 · 자장가"]];
+var SSS_SONGS=[
+  ["tVlcKp3bWH8","Hello!","👋안녕!","인사하기 · 이름 말하기","A"],
+  ["PraN5ZoSjiY","Bye Bye Goodbye","🚪안녕, 잘 가","헤어질 때 인사하기","A"],
+  ["1Ziku4FLka4","Good Morning, Mr. Rooster","🐓좋은 아침, 수탉 아저씨","아침 인사 · 동물 소리","A"],
+  ["S4Z841ktMNQ","Brush Your Teeth","🪥이를 닦아요","양치 습관 · 위아래 안쪽","A"],
+  ["-jBfb33_KHU","Put On Your Shoes","👟신발을 신어요","옷 입기 · 준비하기","A"],
+  ["SFE0mMWbA-Y","Clean Up!","🧹정리해요!","정리 정돈 · 치우기","A"],
+  ["jpyb_uyNaEI","Are You Hungry?","🍎배고파요?","배고파요 · 음식 이름","A"],
+  ["fN1Cyr0ZK9M","Hello Hello!","🙋안녕 안녕!","인사 · 이름 묻고 답하기","A"],
+  ["UQfvAlmr5g0","See You Later, Alligator","🐊나중에 봐, 악어야","헤어질 때 인사 · 라임","A"],
+  ["n6c0LRZcxSg","The Hand Washing Song","🧼손 씻기 노래","손 씻기 순서","A"],
+  ["4XLQpRI_wOQ","This Is The Way","🪥이렇게 해요","아침 준비 · 씻고 입기","A"],
+  ["aUgy3u5Mvzk","The Bath Song","🛁목욕 노래","목욕 · 몸 부위 씻기","A"],
+  ["frN3nvhIHUk","Do You Like Broccoli Ice Cream?","🥦브로콜리 아이스크림 좋아해?","좋아요 · 싫어요 · 음식","A"],
+  ["XgTNWZMpzFo","Uh-huh!","👍응, 좋아!","좋아요 · 응 · 아니","A"],
+  ["Ir_aVUKUCQs","Apples & Bananas","🍌사과랑 바나나","과일 · 모음 소리 놀이","A"],
+  ["_6HzoUcx3eo","Old MacDonald Had A Farm","🚜맥도날드 아저씨네 농장","농장 동물 · 동물 소리","B"],
+  ["4yjpV33qHCo","Baby Shark","🦈아기 상어","가족 이름 · 상어 가족","B"],
+  ["pZw9veQ76fo","Five Little Ducks","🦆아기 오리 다섯 마리","5부터 거꾸로 세기","B"],
+  ["GoSq-yZcJ-4","Walking In The Jungle","🌴정글을 걸어요","동물 이름 · 걷기 동작","B"],
+  ["OwRmivbNgQk","Let's Go To The Zoo","🐘동물원에 가요","동물원 동물 · 흉내내기","B"],
+  ["ZhODBFQ2-bQ","Five Little Monkeys","🐒원숭이 다섯 마리","5부터 하나씩 빼기","B"],
+  ["zXEq-QO3xTg","The Animals On The Farm","🐄농장의 동물들","농장 동물 · 동물 소리","B"],
+  ["DFYoRju7NCE","The Fish Go Swimming","🐟물고기가 헤엄쳐요","바다 동물 · 세기","B"],
+  ["TjmGTbNLj6Q","10 Little Dinosaurs","🦖공룡 열 마리","1부터 10까지 · 공룡","B"],
+  ["KCLjdL8g-8s","The Bear Went Over The Mountain","🐻곰이 산을 넘어갔어요","곰 · 산 · 보다","B"],
+  ["l5NGZaQ66Cg","Down By The Bay","🦆바닷가에서","라임 · 동물 · 상상","B"],
+  ["YE7PiTwhTQk","Mary Had A Kangaroo","🦘메리의 캥거루","동물 · 어디든 따라가요","B"],
+  ["xbSSm_p782c","Walking In The Forest","🌲숲속을 걸어요","숲 동물 · 걷기 동작","B"],
+  ["Ujx2Z8Y4f2o","I'm A Baby Fish","🐠나는 아기 물고기","물고기 · 헤엄 동작","B"],
+  ["2S__fbCGwOM","The Ants Go Marching","🐜개미가 행진해요","1부터 세기 · 행진","B"],
+  ["3KdzRdrBJeM","Head Shoulders Knees & Toes","🙆머리 어깨 무릎 발","몸 이름 · 머리부터 발까지","C"],
+  ["RNUZBHlRH4Y","Open Shut Them","👐손을 펴요 쥐어요","손 동작 · 열고 닫기","C"],
+  ["P-uznC3AmaE","Walking Walking","🚶걸어요 걸어요","걷기 · 뛰기 · 멈추기","C"],
+  ["wqvQAcloTRQ","If You're Happy","😊기쁘면 손뼉을","감정 · 손뼉 발구르기","C"],
+  ["EqVHR2vIwIE","One Little Finger","☝️손가락 하나","손가락 · 위아래 방향","C"],
+  ["ALcL3MuU4xQ","Make A Circle","⭕동그라미를 만들어요","동그라미 · 크게 작게","C"],
+  ["JV-D_K4drsA","The Pinocchio","🤸피노키오","몸 동작 · 왼쪽 오른쪽","C"],
+  ["GukdT4gUlZs","Wag Your Tail","🐕꼬리를 흔들어요","동물 동작 흉내","C"],
+  ["Pbl4BNkAq_U","The Skeleton Dance","💀해골 춤","뼈 · 몸 연결 · 춤","C"],
+  ["-iMGSD_35pM","Stand Up, Sit Down","🪑일어나요 앉아요","서기 · 앉기 · 반대말","C"],
+  ["W9rX6ApYqjo","This Is A Happy Face","😄이건 행복한 얼굴","표정 · 감정 단어","C"],
+  ["iDVJZlr3LM0","Teddy Bear, Teddy Bear","🧸곰인형아 곰인형아","돌기 · 만지기 · 동작","C"],
+  ["_Ir0Mc6Qilo","Yes, I Can!","💪응, 할 수 있어!","할 수 있어요 · 동물 동작","C"],
+  ["eClGqjHz790","If You're Happy... Shout Hoo-ray","🙌기쁘면 만세!","감정 · 손뼉 · 만세","C"],
+  ["yNDuIGc_BFo","Can You Make A Happy Face?","🙂행복한 얼굴 할 수 있어?","표정 짓기 · 감정","C"],
+  ["-CJUvZM3Ix8","Seven Steps","7️⃣일곱 걸음","1부터 7까지 세기","D"],
+  ["ShqXL-zfLxY","Count Down & Move","🔟거꾸로 세고 움직여요","거꾸로 세기 · 동작","D"],
+  ["TdDypyS_5zE","Ten In The Bed","🛏️침대에 열 명","10부터 하나씩 빼기","D"],
+  ["Vr-L6q4vbWU","Counting Bananas","🍌바나나 세기","바나나 세기 · 원숭이","D"],
+  ["jYAWf8Y91hA","I See Something Blue","🔵파란 것이 보여요","색깔 찾기 · 파랑","D"],
+  ["TJhfl5vdxp4","The Shape Song #1","🔺모양 노래 1","모양 이름 · 그리기","D"],
+  ["TtX8yVEF0-w","Five Little Speckled Frogs","🐸점박이 개구리 다섯 마리","5부터 하나씩 빼기","D"],
+  ["S84fcGdEULk","Counting Up To 20","2️⃣20까지 세기","1부터 20까지 세기","D"],
+  ["Asb8N0nz9OI","I See Something Pink","🩷분홍 것이 보여요","색깔 찾기 · 분홍","D"],
+  ["03pyY9C2Pm8","The Shape Song #2","⭐모양 노래 2","별 · 타원 · 모양 이름","D"],
+  ["efMHLkyb7ho","One Potato, Two Potatoes","🥔감자 하나 감자 둘","세기 · 손 놀이","D"],
+  ["wceMsYSyNUQ","The Rainbow Song","🌈무지개 노래","무지개 색깔 순서","D"],
+  ["MgmIHtp-ZQM","The Alphabet Song","🔤알파벳 노래","A부터 Z까지","D"],
+  ["BG_B_0d5zZQ","The Alphabet Chant","🅰️알파벳 챈트","알파벳 · 리듬 · 단어","D"],
+  ["_P3ImxCda74","Let's Count To 100","💯100까지 세기","10씩 · 100까지","D"],
+  ["LFrKYjrIDs8","Rain Rain Go Away","🌧️비야 비야 그쳐라","비 · 날씨 · 부탁하기","E"],
+  ["rD6FRDd9Hew","How's The Weather?","⛅날씨가 어때요?","날씨 묻고 답하기","E"],
+  ["hlzvrEfyL2Y","Mr. Golden Sun","☀️황금빛 해님","해님 · 맑은 날","E"],
+  ["yCjJyiqpAuU","Twinkle Twinkle Little Star","⭐반짝반짝 작은 별","별 · 밤 · 자장가","E"],
+  ["tbbKjDjMDok","Little Snowflake","❄️작은 눈송이","눈 · 겨울","E"],
+  ["bWUgZm_AE64","The Bees Go Buzzing","🐝꿀벌이 붕붕","벌 · 숫자 세기","E"],
+  ["trDl36m9pgA","Five Little Pumpkins","🎃호박 다섯 개","호박 · 가을 · 5 세기","E"],
+  ["CEFL-4weVsI","Sunny Day","🌞맑은 날","맑은 날 · 나가 놀아요","E"],
+  ["uOn9jksYuFw","Days Of The Week","📅요일 노래","월요일부터 일요일","E"],
+  ["gtc4c1JlAEM","The Months Chant","🗓️열두 달 챈트","1월부터 12월","E"],
+  ["C_Sc5ZjdfFI","The Seasons Song","🍂계절 노래","봄 여름 가을 겨울","E"],
+  ["LormeVxHyQ4","Little Robin Redbreast","🐦작은 울새","새 · 봄 · 위아래","E"],
+  ["F0Fe576R7C4","Let's Make A Snowman","⛄눈사람을 만들어요","겨울 · 눈사람 · 크기","E"],
+  ["cru-dk81_i8","Over The Deep Blue Sea","🌊깊고 푸른 바다 너머","바다 · 날씨 · 여행","E"],
+  ["QQ2iFpmWaLs","I Love Shoveling The Snow","🌨️눈 치우기 좋아","겨울 · 눈 · 동작","E"],
+  ["9UasekNr8KI","The Wheels On The Bus","🚌버스 바퀴가 빙글빙글","버스 · 빙글빙글 동작","F"],
+  ["7otAJa3jui8","Row Row Row Your Boat","🚣노를 저어요","배 · 노 젓기 · 돌림노래","F"],
+  ["TbKI-jjpPx8","The Itsy Bitsy Spider","🕷️거미가 줄을 타고","거미 · 위아래 손동작","F"],
+  ["HGgsklW-mtg","Hickory Dickory...Crash!","🕰️히코리 디코리 쿵!","시계 · 동물 · 시간","F"],
+  ["9mmF8zOlh_g","BINGO","🐶빙고","철자 B-I-N-G-O","F"],
+  ["nrv495corBc","Humpty Dumpty","🥚험프티 덤프티","달걀 · 떨어지다","F"],
+  ["EFj0K38sPmA","Jack & Jill","🪣잭과 질","언덕 · 물 · 넘어지다","F"],
+  ["jdg50KzCR9w","Pat-A-Cake","🎂팻어케이크","손뼉 놀이 · 케이크","F"],
+  ["OWip7yvXukI","Star Light, Star Bright","🌟별빛 밝은 별","별 · 소원 · 밤","F"],
+  ["1jX8XyYvtWs","Rock-A-Bye Little One","🌙자장자장 우리 아기","자장가 · 흔들흔들","F"],
+  ["bebLde5kcqo","Three Little Kittens","🐱아기 고양이 세 마리","고양이 · 장갑 · 잃어버리다","F"],
+  ["fXFg5QsTcLQ","The Muffin Man","🧁머핀 아저씨","아세요? · 묻고 답하기","F"],
+  ["OKbpLQp509Y","Sweet Dreams","😴좋은 꿈 꿔","잘 자요 · 자장가","F"],
+  ["f_raDpgx_3M","Hush Little Baby","🤫쉿, 아가야","자장가 · 선물 이름","F"],
+  ["SpzLA-w1I8s","The More We Get Together","🤝우리 함께 모이면","친구 · 함께 · 행복","F"]
+];
+
+/* 파닉스 추천: 실제 YouTube IFrame 재생(state 1)을 통과한 곡만 넣는다.
+   후보(2026-12-27): saF3-f0XWAY(KidsTV123 Phonics Song), zNmh4s9un3c(Phonics Song 3), 36IBDpTRVNE(Have Fun Teaching Alphabet Song).
+   이날 점검 환경에서 YouTube 플레이어 API가 403(Sorry...)로 막혀 대조군(dQw4w9WgXcQ)까지 state 1 확인이 안 돼 → 검증 전에는 넣지 않는다. */
+var PHONICS_SONGS=[];
+var SSS_TOPIC_NAME={}; SSS_TOPICS.forEach(function(t){ SSS_TOPIC_NAME[t[0]]=t[2]; });
+
 /* ═══════════════════════ 유튜브 노래방 ═══════════════════════ */
 var STORE_KEY='karaoke.yt.v1';
 var YT={items:[], tag:'동요', cur:null, player:null, ready:false, loading:false, queue:[],
-        loopOne:false, loopA:null, loopB:null, rate:1, apiFail:false, apiReady:false, pendingVid:null, loadedVid:null, timer:0, loadTimer:null, playingState:-1};
+        loopOne:false, loopA:null, loopB:null, rate:1, apiFail:false, apiReady:false, pendingVid:null, loadedVid:null, timer:0, loadTimer:null, playingState:-1, showHidden:false, bufferStallAt:0};
 function loadItems(){
   try{ var raw=localStorage.getItem(STORE_KEY); var arr=raw?JSON.parse(raw):[]; if(Array.isArray(arr)) YT.items=arr; }catch(e){ YT.items=[]; }
 }
@@ -990,32 +1372,158 @@ function ytThumb(id){ return 'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'; }
 function renderYtList(){
   var list=$('ytList'), empty=$('ytEmpty');
   list.innerHTML='';
-  var n=YT.items.length;
+  var all=YT.items, n=all.length;
+  var hiddenCount=0; for(var h0=0;h0<n;h0++){ if(all[h0].hidden) hiddenCount++; }
+  var visibleCount=n-hiddenCount;
   empty.hidden = n>0;
-  $('ytCountChip').textContent = n>0 ? ('💾 내 노래 '+n+'곡') : '➕ 내 노래 추가';
+  $('ytCountChip').textContent = n>0 ? ('💾 내 노래 '+visibleCount+'곡'+(hiddenCount?(' · 숨김 '+hiddenCount):'')) : '➕ 내 노래 추가';
+  var bh=$('btnYtHidden');
+  if(bh){
+    bh.hidden = hiddenCount===0;
+    bh.textContent = YT.showHidden ? '🙉 숨긴 노래 접기 ('+hiddenCount+'곡)' : '🙈 숨긴 노래 보기 ('+hiddenCount+'곡)';
+    bh.classList.toggle('on', !!YT.showHidden);
+  }
+  var shown=0;
   for(var i=0;i<n;i++){
-    (function(i){
-      var it=YT.items[i];
-      var card=document.createElement('div'); card.className='ytCard'; card.dataset.id=it.id;
+    var it=all[i];
+    if(it.hidden && !YT.showHidden) continue;
+    shown++;
+    (function(it){
+      var blocked=(it.embed==='blocked');
+      var card=document.createElement('div');
+      card.className='ytCard'+(blocked?' isBlocked':'')+(it.hidden?' isHiddenItem':'');
+      card.dataset.id=it.id;
       var thumb='<div class="thumb">'+(it.thumb?'<img src="'+esc(it.thumb)+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':'🎬')+'</div>';
       var badge = it.embed==='ok' ? '<span class="badge ok">✅ 앱에서 바로 재생</span>'
-                : it.embed==='blocked' ? '<span class="badge ext">↗ 외부 재생만 가능 · 유튜브로 열기</span>'
+                : blocked ? '<span class="badge ext">🚫 앱에서 재생 막힘 · 유튜브만</span>'
                 : '<span class="badge warn">❓ 임베드 확인 필요</span>';
+      var acts='';
+      if(blocked){
+        acts += (it.hidden
+          ? '<button class="delBtn" type="button" data-act="unhide">↩ 다시 보이기</button>'
+          : '<button class="delBtn" type="button" data-act="hide">🙈 숨기기</button>');
+        acts += '<button class="delBtn" type="button" data-act="del">🗑 지우기</button>';
+        acts += '<a class="ytOpen mini" href="'+ytWatchUrl(it.id)+'" target="_blank" rel="noopener">📺 유튜브에서 열기</a>';
+      } else {
+        acts += '<button class="playBtn" type="button" data-act="play">▶ 부르기</button>';
+        acts += (it.hidden ? '<button class="delBtn" type="button" data-act="unhide">↩ 다시 보이기</button>' : '');
+        acts += '<button class="delBtn" type="button" data-act="del">🗑 지우기</button>';
+      }
       card.innerHTML = thumb +
         '<div class="info">' +
           '<div class="ytTitle">'+esc(it.title)+'</div>' +
+          (it.kr ? '<div class="ytKr">'+esc(it.kr)+'</div>' : '') +
           '<div class="ytMeta"><span class="badge tag">'+esc(it.tag||'기타')+'</span>'+badge+'</div>' +
         '</div>' +
-        '<div class="acts">' +
-          (it.embed==='blocked'
-            ? '<a class="ytOpen" href="'+ytWatchUrl(it.id)+'" target="_blank" rel="noopener">📺 유튜브로 열기</a>'
-            : '<button class="playBtn" type="button" data-act="play">▶ 부르기</button>') +
-          '<button class="delBtn" type="button" data-act="del">🗑 지우기</button>' +
-        '</div>';
+        '<div class="acts">' + acts + '</div>';
       list.appendChild(card);
-    })(i);
+    })(it);
+  }
+  if(n>0 && shown===0){
+    list.innerHTML='<div class="ytEmpty"><div class="e-emoji">🙈</div><h4>기본 목록에 보이는 노래가 없어요</h4><p>위의 <b>🙈 숨긴 노래 보기</b>를 누르면 다시 꺼낼 수 있어요.</p></div>';
   }
 }
+function hideYtSong(id, hide){
+  for(var i=0;i<YT.items.length;i++){
+    if(YT.items[i].id===id){ YT.items[i].hidden=!!hide; break; }
+  }
+  saveItems(); renderYtList();
+  if(hide) ytSetMsg('기본 재생 목록에서 숨겼어요. 위의 🙈 숨긴 노래 보기에서 다시 꺼낼 수 있어요.', true);
+  else ytSetMsg('목록에 다시 보이게 했어요.', true);
+}
+
+/* ═══════════════════════ 슈심송 90곡 골라 담기 모달 ═══════════════════════ */
+var SSS={topic:'ALL', q:'', view:[]};
+function sssTopicLabel(song){
+  var t=song[4];
+  if(t==='P') return '파닉스';
+  return SSS_TOPIC_NAME[t] || '슈심송';
+}
+function sssIsSaved(id){ for(var i=0;i<YT.items.length;i++) if(YT.items[i].id===id) return true; return false; }
+function sssPool(){ return (SSS.topic==='P') ? PHONICS_SONGS : (SSS.topic==='ALL' ? SSS_SONGS.concat(PHONICS_SONGS) : SSS_SONGS); }
+function sssFiltered(){
+  var q=(SSS.q||'').trim().toLowerCase();
+  return sssPool().filter(function(s){
+    if(SSS.topic!=='ALL' && SSS.topic!=='P' && s[4]!==SSS.topic) return false;
+    if(!q) return true;
+    var hay=(s[1]+' '+s[2]+' '+s[3]+' '+sssTopicLabel(s)).toLowerCase();
+    return hay.indexOf(q)>=0;
+  });
+}
+function renderSssChips(){
+  var box=$('sssChips'); box.innerHTML='';
+  var defs=[['ALL','🎵 전체',SSS_SONGS.length]];
+  SSS_TOPICS.forEach(function(t){ defs.push([t[0], t[1]+' '+t[2], SSS_SONGS.filter(function(s){return s[4]===t[0];}).length]); });
+  if(PHONICS_SONGS.length) defs.push(['P','🔤 파닉스 추천', PHONICS_SONGS.length]);
+  defs.forEach(function(d){
+    var b=document.createElement('button'); b.type='button';
+    b.className='sssChip'+(SSS.topic===d[0]?' on':''); b.dataset.topic=d[0];
+    b.innerHTML=esc(d[1])+'<span class="cnt">'+d[2]+'</span>';
+    box.appendChild(b);
+  });
+}
+function renderSssList(){
+  var list=$('sssList'); list.innerHTML='';
+  SSS.view=sssFiltered();
+  if(!SSS.view.length){
+    list.innerHTML='<div class="sssEmpty">찾는 노래가 없어요. 다른 낱말로 찾아보거나 🎵 전체를 눌러 보세요.</div>';
+  }
+  SSS.view.forEach(function(s,idx){
+    var id=s[0], saved=sssIsSaved(id);
+    var row=document.createElement('div'); row.className='sssRow'; row.dataset.vi=String(idx); row.dataset.vid=id;
+    row.innerHTML =
+      '<div class="sr-thumb"><img src="'+ytThumb(id)+'" alt="" loading="lazy" onerror="this.parentNode.textContent=\'🎬\'"></div>' +
+      '<div class="sr-info">' +
+        '<div class="sr-kr">'+esc(s[2])+'</div>' +
+        '<div class="sr-title">'+esc(s[1])+'</div>' +
+        '<div class="sr-learn">'+esc(s[3])+'</div>' +
+      '</div>' +
+      '<div class="sr-acts">' +
+        '<button class="btn small addBtn'+(saved?' on':'')+'" type="button" data-act="add">'+(saved?'✅ 담김':'🛒 담기')+'</button>' +
+        '<button class="btn small goBtn" type="button" data-act="play">▶ 바로 부르기</button>' +
+      '</div>';
+    list.appendChild(row);
+  });
+  var total = (SSS.topic==='P') ? PHONICS_SONGS.length : SSS_SONGS.length;
+  var label = (SSS.topic==='ALL') ? '앱에서 재생되는 슈심송 90곡' : ((SSS.topic==='P') ? '파닉스 추천 곡' : '고른 주제 곡');
+  $('sssCount').textContent = (SSS.q || (SSS.topic!=='ALL' && SSS.topic!=='P')) ? ('찾은 곡 '+SSS.view.length+' / '+total) : (label+' '+SSS.view.length+'곡');
+  if(SSS.topic==='ALL' && !SSS.q) $('sssCount').textContent = '앱에서 재생되는 슈심송 '+SSS.view.length+'곡';
+}
+function refreshSssSavedStates(){
+  var rows=$('sssList').querySelectorAll('.sssRow');
+  for(var i=0;i<rows.length;i++){
+    var saved=sssIsSaved(rows[i].dataset.vid);
+    var b=rows[i].querySelector('[data-act="add"]'); if(!b) continue;
+    b.classList.toggle('on', saved);
+    b.textContent = saved ? '✅ 담김' : '🛒 담기';
+  }
+}
+function sssAddSong(song){
+  var id=song[0];
+  if(!sssIsSaved(id)){
+    var item={ id:id, title:song[1], kr:song[2], tag:sssTopicLabel(song), learn:song[3], thumb:ytThumb(id), embed:'ok', addedAt:Date.now(), src:'sss' };
+    YT.items.unshift(item); saveItems(); renderYtList();
+  }
+  refreshSssSavedStates();
+  return id;
+}
+function sssPlaySong(song){
+  var id=sssAddSong(song);
+  closeSssModal();
+  openYtSong(id);
+}
+function openSssModal(){
+  SSS.q=''; $('sssSearch').value='';
+  renderSssChips(); renderSssList();
+  show($('sssModal'));
+  document.body.style.overflow='hidden';
+  setTimeout(function(){ try{ $('sssSearch').focus(); }catch(e){} }, 60);
+}
+function closeSssModal(){
+  hide($('sssModal'));
+  document.body.style.overflow='';
+}
+
 function ytSetMsg(text, ok){ var m=$('ytMsg'); m.textContent=text||''; m.className='ytMsg'+(ok?' ok':''); }
 
 function fetchOEmbed(id){
@@ -1052,8 +1560,8 @@ function addYtSong(){
     YT.items.unshift(item); saveItems(); renderYtList();
     $('ytUrl').value=''; $('ytTitleIn').value='';
     if(info.status==='ok') ytSetMsg('추가 완료! ✅ 앱 안에서 바로 부를 수 있어요.',true);
-    else if(info.status==='blocked' && info.missing) ytSetMsg('추가했어요. 다만 유튜브에서 영상을 찾지 못했어요(비공개·삭제?). 외부 재생만 가능해요.');
-    else if(info.status==='blocked') ytSetMsg('추가했어요. ⚠️ 이 영상은 주인장이 다른 곳에서 재생하는 걸 막아 두어서 앱 안에서는 틀 수 없고, 유튜브로 열기만 돼요.');
+    else if(info.status==='blocked' && info.missing) ytSetMsg('추가했어요. 다만 유튜브에서 영상을 찾지 못했어요(비공개·삭제?). 🚫 이 영상은 앱 안에서 재생이 막혀 있어요. 목록에서 🙈 숨기거나 🗑 지울 수 있어요.');
+    else if(info.status==='blocked') ytSetMsg('추가했어요. 🚫 이 영상은 앱 안에서 재생이 막혀 있어요. 목록에서 🙈 숨기거나 🗑 지울 수 있어요.');
     else ytSetMsg('추가했어요. 임베드 여부는 확인하지 못했어요(인터넷 연결 문제 등) — 눌러서 한번 확인해 보세요.');
   });
 }
@@ -1106,12 +1614,13 @@ function showYtError(kind, code){
   var t=$('ytErrTitle'), m=$('ytErrMsg');
   // 오류(차단·없음·시간초과) 뒤엔 플레이어 상태가 굳는 경우가 있어 다음 재생을 위해 플레이어를 새로 만든다
   if(kind!=='api'){ setTimeout(destroyPlayer, 0); }
-  if(kind==='embed'){ t.textContent='앱 안에서는 틀 수 없어요'; m.textContent='이 영상은 주인장이 다른 곳에서 재생하는 걸 막아 두었어요. 아래 버튼으로 유튜브에서 직접 열어 틀어 주세요!'; }
+  if(kind==='embed'){ t.textContent='앱 안에서 재생이 막혀 있어요'; m.textContent='이 영상은 앱 안에서 재생이 막혀 있어요. 아래 목록에서 숨기거나 지우고, 유튜브에서 직접 열어 틀어 주세요!'; }
   else if(kind==='timeout'){ t.textContent='유튜브 영상을 불러오지 못했어요'; m.textContent='인터넷이 느리거나 유튜브 재생이 막혀 있을 수 있어요. 아래 버튼으로 유튜브에서 바로 열어 주세요.'; }
   else if(kind==='notfound'){ t.textContent='영상을 찾을 수 없어요'; m.textContent='삭제되었거나 비공개 영상이에요. 유튜브에서 확인해 주세요.'; }
   else if(kind==='api'){ t.textContent='유튜브를 불러오지 못했어요'; m.textContent='인터넷 연결을 확인해 주세요. 아래 버튼으로 유튜브에서 바로 열 수도 있어요.'; }
   else { t.textContent='재생에 문제가 생겼어요'; m.textContent='잠시 후 다시 눌러 보거나, 유튜브에서 직접 열어 주세요.'; }
   ytCover('ytErr');
+  if($('ytErrHide')) $('ytErrHide').hidden = (kind!=='embed');
   if(YT.cur){ $('ytErrOpen').href=ytWatchUrl(YT.cur.id); $('ytOpenTop').href=ytWatchUrl(YT.cur.id); }
   if(kind==='embed' && YT.cur){ markEmbed(YT.cur.id,'blocked'); }
 }
@@ -1168,7 +1677,7 @@ function openYtSong(id){
   var item=null; for(var i=0;i<YT.items.length;i++) if(YT.items[i].id===id) item=YT.items[i];
   if(!item) return;
   stopKidsPlayback();
-  YT.cur=item; YT.loopA=null; YT.loopB=null; YT.rate=1;
+  YT.cur=item; YT.loopA=null; YT.loopB=null; YT.rate=1; YT.bufferStallAt=0;
   $('ytMain').hidden=true; $('ytPlayer').hidden=false;
   $('ytPTitle').textContent='🎬 '+item.title;
   $('ytOpenTop').href=ytWatchUrl(item.id);
@@ -1215,6 +1724,11 @@ function ytLoopCheck(){
       var t=YT.player.getCurrentTime();
       if(t>=YT.loopB && YT.playingState===1){ YT.player.seekTo(YT.loopA,true); }
     }
+    // 버퍼링(상태 3)만 18초 넘게 계속되고 시간이 0에 머물면 멈춤으로 보고 안내한다
+    if(YT.playingState===3 && YT.player.getCurrentTime()<0.05){
+      if(!YT.bufferStallAt) YT.bufferStallAt=Date.now();
+      else if(Date.now()-YT.bufferStallAt>18000){ YT.bufferStallAt=0; showYtError('timeout'); }
+    } else { YT.bufferStallAt=0; }
   }catch(e){}
 }
 function updateYtPlayBtn(){
@@ -1339,6 +1853,17 @@ function bind(){
   $('btnPlay').addEventListener('click', kidTogglePlay);
   $('btnRestart').addEventListener('click', kidRestart);
   $('btnRepeat').addEventListener('click', toggleRepeatK);
+  $('btnHint').addEventListener('click', function(){
+    K.showHint=!K.showHint;
+    $('stage').classList.toggle('hideHint', !K.showHint);
+    updateTextBtns(); updateNextPreview();
+  });
+  $('btnEn').addEventListener('click', function(){
+    K.showEn=!K.showEn;
+    $('stage').classList.toggle('showEn', K.showEn);
+    $('enLine').hidden = !K.showEn;
+    updateTextBtns();
+  });
   $('btnA').addEventListener('click', markA);
   $('btnB').addEventListener('click', markB);
   $('btnABOff').addEventListener('click', clearAB);
@@ -1369,6 +1894,10 @@ function bind(){
     var id=card.dataset.id;
     var play=e.target.closest('[data-act="play"]');
     if(play){ openYtSong(id); return; }
+    var hideB=e.target.closest('[data-act="hide"]');
+    if(hideB){ hideYtSong(id, true); return; }
+    var unhideB=e.target.closest('[data-act="unhide"]');
+    if(unhideB){ hideYtSong(id, false); return; }
     var del=e.target.closest('[data-act="del"]');
     if(del){
       if(del.classList.contains('confirm')){ deleteYtSong(id); }
@@ -1378,14 +1907,38 @@ function bind(){
       }
       return;
     }
-    // 카드 본문 누르면 재생
-    if(!e.target.closest('a') && !e.target.closest('button')){ openYtSong(id); }
+    // 카드 본문 누르면 재생(앱에서 재생 가능한 카드만)
+    if(!e.target.closest('a') && !e.target.closest('button') && card.querySelector('.playBtn')){ openYtSong(id); }
   });
+  $('btnYtHidden').addEventListener('click', function(){ YT.showHidden=!YT.showHidden; renderYtList(); });
+
+  // 슈심송 90곡 골라 담기 모달
+  $('btnSssOpen').addEventListener('click', openSssModal);
+  $('sssClose').addEventListener('click', closeSssModal);
+  $('sssDone').addEventListener('click', closeSssModal);
+  $('sssModal').addEventListener('click', function(e){ if(e.target===$('sssModal')) closeSssModal(); });
+  $('sssSearch').addEventListener('input', function(){ SSS.q=this.value; renderSssList(); });
+  $('sssChips').addEventListener('click', function(e){
+    var chip=e.target.closest('.sssChip'); if(!chip) return;
+    SSS.topic=chip.dataset.topic; renderSssChips(); renderSssList();
+  });
+  $('sssList').addEventListener('click', function(e){
+    var row=e.target.closest('.sssRow'); if(!row) return;
+    var song=SSS.view[parseInt(row.dataset.vi,10)]; if(!song) return;
+    if(e.target.closest('[data-act="add"]')){ sssAddSong(song); return; }
+    if(e.target.closest('[data-act="play"]')){ sssPlaySong(song); return; }
+  });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !$('sssModal').hidden) closeSssModal(); });
 
   // 유튜브 플레이어 컨트롤
   $('btnYtBack').addEventListener('click', closeYtPlayer);
   $('ytEndList').addEventListener('click', closeYtPlayer);
   $('ytErrList').addEventListener('click', closeYtPlayer);
+  $('ytErrHide').addEventListener('click', function(){
+    var id=YT.cur ? YT.cur.id : null;
+    closeYtPlayer();
+    if(id){ hideYtSong(id, true); }
+  });
   $('ytEndAgain').addEventListener('click', function(){ ytCover(null); try{ YT.player.seekTo(0,true); YT.player.playVideo(); }catch(e){} });
   $('ytPlay').addEventListener('click', function(){
     if(!YT.player || !YT.ready) return;
@@ -1433,13 +1986,18 @@ loadItems(); buildSongGrid(); bind(); renderYtList(); setView('home');
 
 /* 테스트용 공개 핸들 */
 window.__karaoke={
-  K:K, YT:YT, T:T, SONGS:SONGS, AE:AE,
+  K:K, YT:YT, T:T, SONGS:SONGS, PICS:PICS, SSS:SSS, SSS_SONGS:SSS_SONGS, PHONICS_SONGS:PHONICS_SONGS, AE:AE,
+  showYtError:showYtError, markEmbed:markEmbed, renderYtList:renderYtList,
   state:function(){
     return {
       view:VIEW, song:K.song?K.song.id:null, playing:K.playing, pos:K.playing?currentBeat():K.pos,
       speed:K.speed, inst:K.inst, loopOne:K.loopOne, loopA:K.loopA, loopB:K.loopB, curLine:K.curLine,
+      showHint:K.showHint, showEn:K.showEn, cards:(K.cardEls||[]).length, balls:(K.ballEls||[]).length,
       timerMinutes:T.minutes, timerLeft: T.minutes? Math.max(0,(T.endAt-Date.now())/1000):0,
-      ytItems:YT.items.length, ytCur:YT.cur?YT.cur.id:null, ytReady:YT.ready, ytLoopOne:YT.loopOne, ytRate:YT.rate
+      ytItems:YT.items.length, ytVisible:YT.items.filter(function(it){return !it.hidden;}).length,
+      ytHidden:YT.items.filter(function(it){return !!it.hidden;}).length, ytShowHidden:!!YT.showHidden,
+      ytCur:YT.cur?YT.cur.id:null, ytReady:YT.ready, ytLoopOne:YT.loopOne, ytRate:YT.rate,
+      sssTopic:SSS.topic, sssQ:SSS.q, sssView:SSS.view.length
     };
   }
 };

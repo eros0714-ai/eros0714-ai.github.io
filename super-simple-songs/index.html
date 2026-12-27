@@ -70,6 +70,9 @@ body.in-topic{padding-top:0}
 .btn.v:active{filter:brightness(.93);transform:scale(.98)}
 .btn.l{background:#fdf9f1;border:1.5px solid #e7ddcb;color:#565e6e}
 .btn.l:active{background:#f5eee0;transform:scale(.98)}
+.btn.b{background:#fff4ec;border:1.5px solid #f3b98f;color:#a8440c}
+.btn.b:active{background:#ffe6d3;transform:scale(.98)}
+.btn.b.full{grid-column:1/-1}
 .tt{align-self:flex-start;font-size:10.5px;font-weight:800;color:var(--c);background:var(--cs);border-radius:999px;padding:2px 8px;letter-spacing:.01em}
 .tnav{display:flex;justify-content:space-between;gap:10px;margin-top:30px;padding-top:16px;border-top:1px solid #ece3d4}
 .tnav a{font-size:12.5px;font-weight:800;color:#565e6e;text-decoration:none;padding:9px 12px;border:1.5px solid #e7ddcb;background:#fff;border-radius:11px;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;touch-action:manipulation}
@@ -209,8 +212,12 @@ body.modal-open{overflow:hidden}
 .pm-file-i{font-size:32px;line-height:1}
 .pm-file b{font-size:16px;letter-spacing:-.03em}
 .pm-file p{margin:0;font-size:12.5px;color:#565e6e;line-height:1.6;word-break:keep-all}
-.pm-link{margin-top:6px;border-color:#e2564c;background:#e2564c;color:#fff}
+.pm-file-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:6px}
+.pm-file-btns .pm-link{margin-top:0}
+.pm-link{border-color:#e2564c;background:#e2564c;color:#fff}
 .pm-link:active{background:#cf4a41}
+.pm-brave-link{border-color:#f3b98f;background:#fff4ec;color:#a8440c}
+.pm-brave-link:active{background:#ffe6d3}
 .pm-info{display:flex;align-items:center;gap:10px;padding:12px 16px 4px}
 .pm-song{flex:1;min-width:0;display:flex;align-items:center;gap:9px}
 .pm-em{flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:#fff;border:1px solid #ece3d4;display:grid;place-items:center;font-size:20px}
@@ -229,11 +236,15 @@ body.modal-open{overflow:hidden}
 .pm-end-b{display:flex;justify-content:center;gap:7px;margin-top:10px;flex-wrap:wrap}
 .pm-end-b .btn-sm{min-height:44px}
 .pm-end-b .pm-again{border-color:#e2564c;background:#e2564c;color:#fff}
+.pm-end-b .pm-again-b{border-color:#f3b98f;background:#fff4ec;color:#a8440c}
 .pm-note{margin:10px 16px 0;padding:9px 11px;border-radius:11px;background:#f7f2e8;border:1px solid #efe7d7;font-size:12px;color:#565e6e;line-height:1.5}
 .pm-ctl{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:12px 16px 12px}
-.pm-app{display:flex;align-items:center;justify-content:center;gap:4px;margin:0 16px calc(14px + env(safe-area-inset-bottom,0px));min-height:48px;padding:6px 12px;border-radius:13px;border:1.5px solid #e7ddcb;background:#fff;color:#454d5e;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+.pm-apps{display:flex;flex-direction:column;gap:8px;margin:0 16px calc(14px + env(safe-area-inset-bottom,0px))}
+.pm-app{display:flex;align-items:center;justify-content:center;gap:4px;min-height:48px;padding:6px 12px;border-radius:13px;border:1.5px solid #e7ddcb;background:#fff;color:#454d5e;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;touch-action:manipulation}
 .pm-app:active{background:#f5eee0}
-.pm.is-file .pm-app{display:none}
+.pm-app.pm-brave{border-color:#f3b98f;background:#fff4ec;color:#a8440c}
+.pm-app.pm-brave:active{background:#ffe6d3}
+.pm.is-file .pm-app,.pm.is-file .pm-apps{display:none}
 .pm-b{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;padding:4px;border-radius:13px;border:1.5px solid #e7ddcb;background:#fff;color:#454d5e;font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.02em;cursor:pointer;touch-action:manipulation}
 .pm-b:active{background:#f5eee0}
 .pm-main{border-color:#e2564c;background:#e2564c;color:#fff;box-shadow:0 6px 14px -8px #e2564c}
@@ -930,7 +941,8 @@ body.modal-open{overflow:hidden}
   이 파일은 <b>글자만으로 만든 목록</b>입니다. 그림·QR 코드 없이 텍스트로만 담아 가볍고, 인터넷 없이 열려도 그대로 보입니다. 영상·가사 링크를 누를 때만 인터넷을 씁니다.<br>
   <b>장바구니</b>에 곡을 여러 개 담고 곡별 반복 횟수(1~20회)를 정한 뒤, <b>🔀 섞어서 재생</b>과 <b>🔁 전체 반복</b>(1·2·3·5번 또는 계속), <b>⏱️ 타이머</b>를 골라 <b>▶ 재생 시작</b>을 누르면 차례대로 이어서 재생합니다. 담은 곡과 설정은 이 기기에 저장되어 다음에 열어도 그대로 남아 있어요. <b>🔀 랜덤 30분</b> 버튼을 누르면 담긴 곡(담긴 곡이 없으면 전체 91곡)을 섞어 계속 반복하며 30분 타이머로 바로 재생해요.<br>
   웹 주소(http/https)로 열면 페이지 안 플레이어에서 대기열의 곡을 한 곡씩 이어서 재생하고(최대 200곡을 준비해 두고, 끝나면 다음 묶음을 이어서 계속), 타이머가 끝나면 재생을 자동으로 멈춥니다. 파일을 아이패드·휴대폰에 내려받아 바로 열면(로컬 파일) 유튜브 연속재생목록(최대 50곡) 탭으로 열리고, 이 화면의 타이머가 시간이 다 되면 알림음과 배너로 종료 시각을 알려 줍니다.<br>
-  곡 정보 90곡은 Super Simple Songs 학습 자료를 정리한 목록이고, 파닉스 · 알파벳 주제의 파닉스송 1곡은 비비파닉스 영상이에요. 영상과 가사·활동지의 저작권은 supersimple.com과 해당 제작자에게 있습니다. 파닉스송은 영상 소유자가 다른 앱·웹에서의 재생(임베드)을 막아 두어 이 페이지의 플레이어에서는 틀 수 없고, ▶ 영상 버튼이나 ▶ 유튜브 앱으로 열기로 유튜브에서 재생돼요.
+  곡 정보 90곡은 Super Simple Songs 학습 자료를 정리한 목록이고, 파닉스 · 알파벳 주제의 파닉스송 1곡은 비비파닉스 영상이에요. 영상과 가사·활동지의 저작권은 supersimple.com과 해당 제작자에게 있습니다. 파닉스송은 영상 소유자가 다른 앱·웹에서의 재생(임베드)을 막아 두어 이 페이지의 플레이어에서는 틀 수 없고, ▶ 영상 버튼이나 ▶ 유튜브 앱으로 열기로 유튜브에서 재생돼요.<br>
+  <b>🦁 Brave로 열기</b> 버튼은 기기에 맞는 방식으로 Brave 앱에서 영상을 열어요(아이폰·아이패드는 brave://open-url, 안드로이드는 Brave 앱 intent, Brave가 없으면 기본 브라우저로 열림). PC에서는 새 탭으로 열려요.
 </div>
 
 </div>
@@ -1014,7 +1026,10 @@ body.modal-open{overflow:hidden}
       <div class="pm-file-i" aria-hidden="true">🎵</div>
       <b id="pmFileTitle">유튜브 연속재생목록으로 열었어요</b>
       <p id="pmFileDesc">유튜브 연속재생목록은 최대 50곡까지 담겨서 유튜브 앱에서 바로 열립니다.</p>
-      <a class="btn-sm pm-link" id="pmFileLink" href="#" target="_blank" rel="noopener noreferrer">▶ 유튜브에서 열기 ↗</a>
+      <div class="pm-file-btns">
+        <a class="btn-sm pm-link" id="pmFileLink" href="#" target="_blank" rel="noopener noreferrer">▶ 유튜브에서 열기 ↗</a>
+        <a class="btn-sm pm-brave-link" id="pmFileBrave" href="#" rel="noreferrer">🦁 Brave로 열기</a>
+      </div>
     </div>
     <div class="pm-info" id="pmInfo">
       <div class="pm-song"><span class="pm-em" id="pmEm">♪</span><div class="t"><b id="pmKr"></b><i id="pmEn"></i></div></div>
@@ -1033,7 +1048,10 @@ body.modal-open{overflow:hidden}
       <button class="pm-b" id="pmNext" type="button">▶<span>다음</span></button>
       <button class="pm-b pm-stop" id="pmStop" type="button">■<span>정지</span></button>
     </div>
-    <button class="pm-app" id="pmApp" type="button" hidden>▶ 유튜브 앱으로 열기 (최대 50곡)</button>
+    <div class="pm-apps" id="pmApps">
+      <button class="pm-app" id="pmApp" type="button" hidden>▶ 유튜브 앱으로 열기 (최대 50곡)</button>
+      <button class="pm-app pm-brave" id="pmBrave" type="button" hidden>🦁 Brave로 열기 (최대 50곡)</button>
+    </div>
   </div>
 </div>
 
@@ -1291,8 +1309,77 @@ section[data-topic]{margin-top:26px}
       pmInfo=$('pmInfo'), pmEm=$('pmEm'), pmKr=$('pmKr'), pmEn=$('pmEn'), pmPos=$('pmPos'), pmTitle=$('pmTitle'),
       pmTm=$('pmTm'), pmClock=$('pmClock'), pmAdd5=$('pmAdd5'), pmKill=$('pmKill'), pmMsg=$('pmMsg'), pmNote=$('pmNote'),
       pmCtl=$('pmCtl'), pmPrev=$('pmPrev'), pmToggle=$('pmToggle'), pmNext=$('pmNext'), pmStop=$('pmStop');
-  var pmApp=$('pmApp');
+  var pmApp=$('pmApp'), pmBrave=$('pmBrave'), pmFileBrave=$('pmFileBrave');
   var toastEl=$('toast');
+
+  /* ---------- 🦁 Brave로 열기 ---------- */
+  /* 기기에 맞는 Brave 열기 주소를 만든다.
+     아이폰·아이패드: brave://open-url?url=...
+     안드로이드: intent://...#Intent;scheme=https;package=com.brave.browser;S.browser_fallback_url=...;end
+     그 외(PC 등): 그냥 유튜브 주소(새 탭) */
+  function bravePlatform(){
+    var ua='';
+    try{ ua=navigator.userAgent||''; }catch(e){}
+    if(/iPhone|iPad|iPod/i.test(ua) || (navigator.platform==='MacIntel' && (navigator.maxTouchPoints||0)>1)) return 'ios';
+    if(/Android/i.test(ua)) return 'android';
+    return 'desktop';
+  }
+  function braveUrl(target){
+    var t=String(target||'');
+    var p=bravePlatform();
+    if(p==='ios') return 'brave://open-url?url='+encodeURIComponent(t);
+    if(p==='android') return 'intent://'+t.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.brave.browser;S.browser_fallback_url='+encodeURIComponent(t)+';end';
+    return t;
+  }
+  function isYoutubeUrl(href){ return /^https?:\/\/(www\.|m\.|music\.)?(youtube\.com|youtu\.be|youtube-nocookie\.com)\//i.test(String(href||'')); }
+  function applyBraveAttrs(a,target){
+    var p=bravePlatform();
+    a.setAttribute('data-brave','1');
+    a.setAttribute('data-brave-target',target);
+    a.setAttribute('data-brave-platform',p);
+    a.setAttribute('href',braveUrl(target));
+    if(p==='desktop'){ a.setAttribute('target','_blank'); a.setAttribute('rel','noopener noreferrer'); a.setAttribute('title','새 탭에서 열기'); }
+    else { a.removeAttribute('target'); a.setAttribute('rel','noreferrer'); a.setAttribute('title',p==='ios'?'Brave 앱에서 열기':'Brave 앱으로 열기 (없으면 기본 브라우저로 열림)'); }
+    return a;
+  }
+  function braveAnchorHtml(target,cls,label){
+    var p=bravePlatform();
+    return '<a class="'+cls+'" data-brave="1" data-brave-target="'+esc(target)+'" data-brave-platform="'+p+'" href="'+esc(braveUrl(target))+'" '+(p==='desktop'?'target="_blank" rel="noopener noreferrer"':'rel="noreferrer"')+'>'+esc(label)+'</a>';
+  }
+  function makeBraveAnchor(target,cls,label){
+    var a=document.createElement('a');
+    a.className=cls;
+    applyBraveAttrs(a,target);
+    a.textContent=label;
+    return a;
+  }
+  /* 곡 카드의 모든 유튜브 링크(▶ 영상, ⏱ 1:23 파닉스노래 등)마다 Brave 버튼을 하나씩 붙인다.
+     링크가 하나면 카드 아래 전체 너비, 여러 개면 한 줄에 나란히 놓는다. 주소(타임스탬프 t= 포함)는 그대로 쓴다. */
+  function applyBraveToCards(){
+    [].forEach.call(document.querySelectorAll('section[data-topic] .song .acts'),function(acts){
+      if(acts.getAttribute('data-brave-done')==='1') return;
+      var yt=[].slice.call(acts.querySelectorAll('a[href]')).filter(function(a){ return isYoutubeUrl(a.getAttribute('href')); });
+      if(!yt.length) return;
+      acts.setAttribute('data-brave-done','1');
+      var single=yt.length===1;
+      yt.forEach(function(src){
+        var target=src.getAttribute('href');
+        var label='🦁 Brave로 열기';
+        if(!single){
+          var tm=(src.textContent||'').match(/(\d+):(\d{2})/);
+          if(tm) label='🦁 Brave '+tm[1]+':'+tm[2];
+        }
+        acts.appendChild(makeBraveAnchor(target,'btn b'+(single?' full':''),label));
+      });
+    });
+  }
+  /* 모바일에서 Brave로 넘기는 버튼: 기본은 a 태그 주소 이동, PC/데스크톱은 새 탭 */
+  function openViaBrave(target){
+    var p=bravePlatform();
+    if(p==='desktop'){ try{ window.open(target,'_blank','noopener'); }catch(e){} return p; }
+    try{ window.location.href=braveUrl(target); }catch(e){ try{ window.open(braveUrl(target),'_self'); }catch(e2){} }
+    return p;
+  }
 
   /* ---------- 토스트 ---------- */
   var toastT=null;
@@ -1369,11 +1456,14 @@ section[data-topic]{margin-top:26px}
     var per=perRound(poolItems());
     var show=!!(play.active&&per);
     if(pmApp.hidden===show) pmApp.hidden=!show;
+    if(pmBrave&&pmBrave.hidden===show) pmBrave.hidden=!show;
     if(!show) return;
     var want=state.loops===0?Infinity:per*state.loops;
     var lbl=want>URL_CAP?('(최대 '+URL_CAP+'곡)'):('('+Math.min(want,URL_CAP)+'곡)');
     var label='▶ 유튜브 앱으로 열기 '+lbl;
     if(pmApp.textContent!==label) pmApp.textContent=label;
+    var blabel='🦁 Brave로 열기 '+lbl;
+    if(pmBrave&&pmBrave.textContent!==blabel) pmBrave.textContent=blabel;
   }
 
   function updateClockUI(){
@@ -1480,12 +1570,13 @@ section[data-topic]{margin-top:26px}
   function showPmEnd(title,desc,canAgain){
     if(!pmMsg) return;
     clearPmNote();
-    var reopen=(play.mode==='file'&&play.appUrl)?('<a class="btn-sm pm-again" href="'+esc(play.appUrl)+'" target="_blank" rel="noopener noreferrer">▶ 유튜브에서 다시 열기</a>'):'';
+    var reopen=(play.mode==='file'&&play.appUrl)?('<a class="btn-sm pm-again" href="'+esc(play.appUrl)+'" target="_blank" rel="noopener noreferrer">▶ 유튜브에서 다시 열기</a>'+braveAnchorHtml(play.appUrl,'btn-sm pm-again-b','🦁 Brave로 다시 열기')):'';
     var again=canAgain?('<button type="button" class="btn-sm'+(reopen?'':' pm-again')+'" data-act="again">▶ 다시 시작</button>'):'';
     pmMsg.innerHTML='<div class="pm-end"><b>'+esc(title)+'</b><p>'+esc(desc)+'</p><div class="pm-end-b">'+reopen+again+
       '<button type="button" class="btn-sm" data-act="close">닫기</button></div></div>';
     pmMsg.hidden=false; pmCtl.hidden=true;
     if(pmApp) pmApp.hidden=true;
+    if(pmBrave) pmBrave.hidden=true;
   }
   function openPlayerModal(mode){
     if(!playerModal) return;
@@ -1525,14 +1616,16 @@ section[data-topic]{margin-top:26px}
   }
   function fillFileModal(ids,noteMsg,fromApp){
     var per=perRound(poolItems());
-    var desc='유튜브 연속재생목록은 최대 50곡까지 담겨서 유튜브 앱에서 바로 열립니다.';
+    var desc='유튜브 연속재생목록은 최대 50곡까지 담겨서 유튜브 앱이나 Brave 앱에서 바로 열립니다.';
     var want=state.loops===0?Infinity:per*state.loops;
     if(want>URL_CAP) desc+=' 대기열이 '+URL_CAP+'곡을 넘어 앞의 '+URL_CAP+'곡까지만 담았어요.';
-    pmFileTitle.textContent=fromApp?'유튜브 앱으로 열었어요':'유튜브 연속재생목록으로 열었어요';
+    pmFileTitle.textContent=fromApp==='brave'?'🦁 Brave로 열었어요':(fromApp?'유튜브 앱으로 열었어요':'유튜브 연속재생목록으로 열었어요');
     pmFileDesc.textContent=(noteMsg?noteMsg+' ':'')+desc;
-    pmFileLink.href=watchUrl(ids);
+    var wurl=watchUrl(ids);
+    pmFileLink.href=wurl;
     pmFileLink.hidden=false;
     pmFileLink.textContent='▶ 유튜브에서 열기 ('+ids.length+'곡)';
+    if(pmFileBrave){ applyBraveAttrs(pmFileBrave,wurl); pmFileBrave.textContent='🦁 Brave로 열기 ('+ids.length+'곡)'; }
     pmEm.textContent='🎵';
     pmKr.textContent='총 '+ids.length+'곡 재생목록';
     pmPos.textContent='';
@@ -1635,10 +1728,10 @@ section[data-topic]{margin-top:26px}
     updateBar(); updateClockUI();
   }
 
-  /* 웹 플레이어 재생 중 '유튜브 앱으로 열기': 내장 플레이어를 멈추고 현재 장바구니 설정으로
-     watch_videos 링크(최대 50곡)를 새 창/유튜브 앱으로 연다. 타이머는 그대로 이어가고,
+  /* 웹 플레이어 재생 중 '유튜브 앱으로 열기' / '🦁 Brave로 열기': 내장 플레이어를 멈추고 현재 장바구니 설정으로
+     watch_videos 링크(최대 50곡)를 새 창·유튜브 앱 또는 Brave 앱으로 연다. 타이머는 그대로 이어가고,
      모달은 file 안내 모드로 바꿔 타이머 만료 때 알림음·종료 배너·다시 열기 링크를 보여준다. */
-  function openInYoutubeApp(){
+  function openInYoutubeApp(viaBrave){
     var items=poolItems();
     if(!items.length){ showToast('먼저 🛒 담기로 곡을 담아 주세요'); return; }
     var ids=buildFileQueue();
@@ -1653,9 +1746,20 @@ section[data-topic]{margin-top:26px}
       play.queue=buildRound(); play.idx=0; play.roundOffset=0; play.roundLen=perRound(items)||play.queue.length;
       if(!play.timer&&state.timerMin>0) play.timer={minutes:state.timerMin,label:state.timerMin,endAt:Date.now()+state.timerMin*60000};
       startTick();
-      note='웹 플레이어를 멈추고 유튜브 앱으로 열었어요.'+(play.timer?' 타이머는 그대로 이어가요.':'');
+      note='웹 플레이어를 멈추고 '+(viaBrave?'Brave로':'유튜브 앱으로')+' 열었어요.'+(play.timer?' 타이머는 그대로 이어가요.':'');
     }
     play.appUrl=url;
+    var fromApp=viaBrave?'brave':wasHttp;
+    if(viaBrave){
+      var bp=bravePlatform();
+      if(bp==='desktop'){ try{ window.open(url,'_blank','noopener'); }catch(e){} }
+      else { openViaBrave(url); }
+      openPlayerModal('file');
+      fillFileModal(ids,note,fromApp);
+      updateBar(); updateClockUI();
+      showToast(bp==='ios' ? '🦁 Brave 앱에서 열려요 · 앱이 없으면 설치해 주세요' : (bp==='android' ? '🦁 Brave로 여는 중… (Brave가 없으면 기본 브라우저로 열려요)' : ('🦁 Brave로 열었어요'+(play.timer?' · 타이머는 그대로 이어가요':''))));
+      return;
+    }
     try{ window.open(url,'_blank','noopener'); }catch(e){}
     openPlayerModal('file');
     fillFileModal(ids,note,wasHttp);
@@ -1962,7 +2066,8 @@ section[data-topic]{margin-top:26px}
     updateBar();
   });
   if(pmStop) pmStop.addEventListener('click',function(){ stopPlayback('user'); });
-  if(pmApp) pmApp.addEventListener('click',openInYoutubeApp);
+  if(pmApp) pmApp.addEventListener('click',function(){ openInYoutubeApp(false); });
+  if(pmBrave) pmBrave.addEventListener('click',function(){ openInYoutubeApp(true); });
   if(pmPrev) pmPrev.addEventListener('click',goPrev);
   if(pmNext) pmNext.addEventListener('click',function(){ nextTrack(); });
   if(pmToggle) pmToggle.addEventListener('click',togglePause);
@@ -1982,6 +2087,13 @@ section[data-topic]{margin-top:26px}
     } else if(cartModal&&!cartModal.hidden){ closeCart(); }
   });
 
+  /* ---------- 이벤트: 🦁 Brave로 열기 (모바일에서 넘기는 중 안내) ---------- */
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[data-brave]'):null; if(!a) return;
+    var p=a.getAttribute('data-brave-platform')||'desktop'; if(p==='desktop') return;
+    showToast(p==='ios' ? '🦁 Brave 앱에서 열려요 · 앱이 없으면 설치해 주세요' : '🦁 Brave로 여는 중… (Brave가 없으면 기본 브라우저로 열려요)');
+  },false);
+
   /* ---------- 검색 결과 복제본과 동기화 ---------- */
   var qEl=$('q'), resEl=$('resList');
   if(qEl) qEl.addEventListener('input',function(){ setTimeout(applyPicks,0); });
@@ -1994,6 +2106,7 @@ section[data-topic]{margin-top:26px}
   window.addEventListener('resize',syncBarH);
 
   /* ---------- 초기화 ---------- */
+  applyBraveToCards();
   applyPicks();
   updateBar();
   if(window.ResizeObserver&&bar){ try{ new ResizeObserver(syncBarH).observe(bar); }catch(e){} }
@@ -2012,6 +2125,10 @@ section[data-topic]{margin-top:26px}
     start:function(){ startPlayback(); },
     random30:startRandom30,
     openInApp:openInYoutubeApp,
+    openInAppBrave:function(){ openInYoutubeApp(true); },
+    bravePlatform:bravePlatform,
+    braveUrl:braveUrl,
+    _showPmEnd:showPmEnd,
     stop:function(){ stopPlayback('user'); },
     openCart:openCart,
     closeCart:closeCart,

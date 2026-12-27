@@ -297,6 +297,8 @@
   .ytFilterRow{ display:flex; justify-content:flex-end; align-items:center; gap:8px; margin-top:14px; flex-wrap:wrap; }
   .ytFilterRow .spacer{ flex:1 1 auto; }
   .ytOpen.mini{ font-size:12px; padding:3px 9px; min-height:30px; background:#fff; border:1.5px solid #cfe0ee; color:#3a6f9a; }
+  .ytOpen.brave, .ytOpen.mini.brave{ background:#fff4ec; border-color:#f3b98f; color:#a8440c; }
+  .ytOpen.brave:active, .ytOpen.mini.brave:active{ background:#ffe6d3; }
   .ytCard.isBlocked{ border-color:#ffd5dd; background:#fff8f9; }
   .ytCard.isHiddenItem{ opacity:.72; }
   .ytEmpty .steps small{ font-size:clamp(12px,1.5vw,14px); font-weight:800; color:#7d8fa0; }
@@ -362,6 +364,23 @@
   .ytCover p{ margin:0; font-size:clamp(13px,1.9vw,17px); font-weight:800; color:#ffe9c9; line-height:1.45; max-width:520px; word-break:keep-all; }
   .ytCover .row{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
   .ytCover .btn{ color:#4a3524; }
+  @media (max-width:420px){
+    .ytCover{ padding:10px; gap:5px; }
+    .ytCover .cv-emoji{ font-size:28px; }
+    .ytCover h3{ font-size:18px; }
+    .ytCover p{ font-size:12px; line-height:1.35; }
+    .ytCover .row{ gap:6px; }
+    .ytCover .row .btn.small{ min-height:40px; padding:4px 10px; font-size:13px; }
+    .ytCover .ytOpen.mini{ min-height:28px; padding:3px 8px; font-size:11.5px; }
+  }
+  @media (max-width:340px){
+    .ytCover{ padding:6px; gap:4px; }
+    .ytCover .cv-emoji{ display:none; }
+    .ytCover h3{ font-size:17px; }
+    .ytCover p{ font-size:11.5px; }
+    .ytCover .row .btn.small{ min-height:36px; font-size:12.5px; }
+    .ytCover .ytOpen.mini{ min-height:26px; padding:2px 7px; font-size:11px; }
+  }
   .ytOpenBig{ display:inline-flex; align-items:center; gap:6px; font-size:clamp(15px,2vw,18px); font-weight:900; color:#fff; background:#e23b3b; border-radius:999px; padding:10px 18px; min-height:48px; text-decoration:none; }
   .ytBar{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; justify-content:center; margin-top:12px; }
 
@@ -513,7 +532,7 @@
     <div class="ytAdd">
       <h3>➕ 노래 추가</h3>
       <p class="tip">유튜브에서 노래를 찾아 <b>공유 → 링크 복사</b>한 주소를 그대로 붙여 넣으세요. 영상 ID(11자리)만 넣어도 돼요.<br>
-        추가할 때 <b>앱 안에서 틀 수 있는지(임베드 가능 여부)</b> 미리 확인해요.</p>
+        추가할 때 <b>앱 안에서 틀 수 있는지(임베드 가능 여부)</b> 미리 확인해요. 외부로 여는 <b>🦁 Brave로 열기</b> 버튼은 기기에 맞춰 Brave 앱으로 열어요(PC는 새 탭).</p>
       <div class="ytForm">
         <input class="ytInput" id="ytUrl" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
                placeholder="https://www.youtube.com/watch?v=... 또는 https://youtu.be/...">
@@ -555,6 +574,7 @@
       <button class="btn small" id="btnYtBack" type="button">← 노래 목록</button>
       <div class="pTitle" id="ytPTitle">—</div>
       <a class="ytOpen" id="ytOpenTop" href="#" target="_blank" rel="noopener">📺 유튜브에서 열기</a>
+      <a class="ytOpen brave" id="ytOpenTopBrave" href="#" rel="noreferrer">🦁 Brave로 열기</a>
     </div>
 
     <div class="ytStageWrap">
@@ -584,6 +604,7 @@
           <button class="btn small" id="ytErrHide" type="button">🙈 목록에서 숨기기</button>
           <button class="btn small" id="ytErrList" type="button">📋 목록으로</button>
           <a class="ytOpen mini" id="ytErrOpen" href="#" target="_blank" rel="noopener">📺 유튜브에서 열기</a>
+          <a class="ytOpen mini brave" id="ytErrOpenBrave" href="#" rel="noreferrer">🦁 Brave로 열기</a>
         </div>
       </div>
     </div>
@@ -1367,6 +1388,41 @@ function parseYtId(str){
   return null;
 }
 function ytWatchUrl(id){ return 'https://www.youtube.com/watch?v='+encodeURIComponent(id); }
+/* ── 🦁 Brave로 열기 ──
+   아이폰·아이패드: brave://open-url?url=...
+   안드로이드: intent://...#Intent;scheme=https;package=com.brave.browser;S.browser_fallback_url=...;end
+   그 외(PC 등): 그냥 유튜브 주소(새 탭) */
+function bravePlatform(){
+  var ua='';
+  try{ ua=navigator.userAgent||''; }catch(e){}
+  if(/iPhone|iPad|iPod/i.test(ua) || (navigator.platform==='MacIntel' && (navigator.maxTouchPoints||0)>1)) return 'ios';
+  if(/Android/i.test(ua)) return 'android';
+  return 'desktop';
+}
+function braveUrl(target){
+  var t=String(target||'');
+  var p=bravePlatform();
+  if(p==='ios') return 'brave://open-url?url='+encodeURIComponent(t);
+  if(p==='android') return 'intent://'+t.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.brave.browser;S.browser_fallback_url='+encodeURIComponent(t)+';end';
+  return t;
+}
+function ytBraveAttrs(target){
+  var p=bravePlatform();
+  return 'data-brave="1" data-brave-target="'+esc(target)+'" data-brave-platform="'+p+'" href="'+esc(braveUrl(target))+'" '+(p==='desktop'?'target="_blank" rel="noopener noreferrer"':'rel="noreferrer"');
+}
+function ytBraveAnchor(target, cls, label){
+  return '<a class="'+cls+'" '+ytBraveAttrs(target)+'>'+esc(label)+'</a>';
+}
+function setBraveLink(a, target){
+  if(!a) return;
+  var p=bravePlatform();
+  a.setAttribute('data-brave','1');
+  a.setAttribute('data-brave-target',target);
+  a.setAttribute('data-brave-platform',p);
+  a.setAttribute('href',braveUrl(target));
+  if(p==='desktop'){ a.setAttribute('target','_blank'); a.setAttribute('rel','noopener noreferrer'); }
+  else { a.removeAttribute('target'); a.setAttribute('rel','noreferrer'); }
+}
 function ytThumb(id){ return 'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'; }
 
 function renderYtList(){
@@ -1404,6 +1460,7 @@ function renderYtList(){
           : '<button class="delBtn" type="button" data-act="hide">🙈 숨기기</button>');
         acts += '<button class="delBtn" type="button" data-act="del">🗑 지우기</button>';
         acts += '<a class="ytOpen mini" href="'+ytWatchUrl(it.id)+'" target="_blank" rel="noopener">📺 유튜브에서 열기</a>';
+        acts += ytBraveAnchor(ytWatchUrl(it.id), 'ytOpen mini brave', '🦁 Brave로 열기');
       } else {
         acts += '<button class="playBtn" type="button" data-act="play">▶ 부르기</button>';
         acts += (it.hidden ? '<button class="delBtn" type="button" data-act="unhide">↩ 다시 보이기</button>' : '');
@@ -1621,7 +1678,7 @@ function showYtError(kind, code){
   else { t.textContent='재생에 문제가 생겼어요'; m.textContent='잠시 후 다시 눌러 보거나, 유튜브에서 직접 열어 주세요.'; }
   ytCover('ytErr');
   if($('ytErrHide')) $('ytErrHide').hidden = (kind!=='embed');
-  if(YT.cur){ $('ytErrOpen').href=ytWatchUrl(YT.cur.id); $('ytOpenTop').href=ytWatchUrl(YT.cur.id); }
+  if(YT.cur){ $('ytErrOpen').href=ytWatchUrl(YT.cur.id); $('ytOpenTop').href=ytWatchUrl(YT.cur.id); setBraveLink($('ytErrOpenBrave'),ytWatchUrl(YT.cur.id)); setBraveLink($('ytOpenTopBrave'),ytWatchUrl(YT.cur.id)); }
   if(kind==='embed' && YT.cur){ markEmbed(YT.cur.id,'blocked'); }
 }
 function markEmbed(id,status){
@@ -1681,6 +1738,7 @@ function openYtSong(id){
   $('ytMain').hidden=true; $('ytPlayer').hidden=false;
   $('ytPTitle').textContent='🎬 '+item.title;
   $('ytOpenTop').href=ytWatchUrl(item.id);
+  setBraveLink($('ytOpenTopBrave'), ytWatchUrl(item.id));
   ytCover('ytCoverLoad');
   updateYtABInfo(); updateYtRateBtns(); updateYtPlayBtn();
   window.scrollTo(0,0);
@@ -1988,6 +2046,7 @@ loadItems(); buildSongGrid(); bind(); renderYtList(); setView('home');
 window.__karaoke={
   K:K, YT:YT, T:T, SONGS:SONGS, PICS:PICS, SSS:SSS, SSS_SONGS:SSS_SONGS, PHONICS_SONGS:PHONICS_SONGS, AE:AE,
   showYtError:showYtError, markEmbed:markEmbed, renderYtList:renderYtList,
+  bravePlatform:bravePlatform, braveUrl:braveUrl,
   state:function(){
     return {
       view:VIEW, song:K.song?K.song.id:null, playing:K.playing, pos:K.playing?currentBeat():K.pos,
